@@ -1,0 +1,174 @@
+\section{Order four: global bounds and a sevenfold vertex}\label{order4:main}
+
+The global interval in order four is
+\begin{equation}
+  2.1000407657953508\cdot10^{-5}<a(4)\leq \frac{2}{25}=0.08.
+  \label{order4:bounds}
+\end{equation}
+The lower endpoint comes from a construction with seven entries equal to \(1\). The upper endpoint holds for every multiset of sixteen labels.
+
+\subsection{A lower bound from nine singleton labels}
+
+For a rational witness, take seven copies of \(1\) and nine labels \(\widehat x_1<\cdots<\widehat x_9\) equal to the following integers divided by \(10^{18}\):
+\[
+ \begin{gathered}
+ -997770627158780027,\quad-935151215316208929,\quad-806451271659005318,\\
+ -585170966703545197,\quad-230031490560689346,\quad 70085853695834741,\\
+ 322130391939240461,\quad546908679696634833,\quad782611632165885419.
+ \end{gathered}
+\]
+One minimizing layout is
+\[
+ \widehat A=
+ \begin{pmatrix}
+ \widehat x_1&\widehat x_2&1&\widehat x_9\\
+ \widehat x_4&\widehat x_7&\widehat x_3&1\\
+ \widehat x_5&\widehat x_6&\widehat x_8&1\\
+ 1&1&1&1
+ \end{pmatrix}.
+\]
+Put \(u_i=1-\widehat x_i\). Subtract the final row of ones from the other rows, and subtract the last column from the first three. The determinant becomes
+\[
+ \det\widehat A=
+ \det\begin{pmatrix}
+ u_9-u_1&u_9-u_2&u_9\\
+ u_4&u_7&u_3\\
+ u_5&u_6&u_8
+ \end{pmatrix}.
+\]
+To prove minimality, record the nine singleton positions as a mask. Row and column permutations and transposition preserve the absolute determinant. A cell permutation with cycles \(C\) fixes \([z^9]\prod_C(1+z^{|C|})\) nine-cell masks. The fixed-mask sums with and without transposition are \(4608\) and \(25344\), so the orbit count is
+\[
+ \frac{25344+4608}{2(4!)^2}=26.
+\]
+Checking all \(9!\) singleton assignments for each representative takes \(26\cdot9!=9\,434\,880\) integer determinant evaluations and gives
+\begin{equation}
+ m(\widehat S)=|\det\widehat A|
+ =\frac{21000407657951960345017517678221923740918500644111}{10^{54}}.
+ \label{order4:rational}
+\end{equation}
+Replace the seven ones by the common integer denominator and expand along two rows into six products of \(2\times2\) minors. This makes the comparison exact. The strict lower bound in \eqref{order4:bounds} uses the slightly better algebraic construction below.
+
+\subsection{Local structure of the sevenfold vertex}
+
+Hold the seven ones fixed and vary \(x=(x_1,\ldots,x_9)\). At a nearby reference point of denominator \(2^{30}\), select layouts with absolute determinant below about \(28\cdot10^{-6}\) and orient their signs positively. There are \(57\) representatives and \(20\) distinct polynomials. Denote the ten smallest by \(p_i(x)\) and set
+\[
+ F(x,t)=\bigl(p_i(x)-t\bigr)_{i=1}^{10},\qquad
+ c_t=0.000021000407657953508986263041929759535860368996415 .
+\]
+Use the certified rational center \(c\) (last coordinate \(c_t\)), radius \(r=10^{-35}\), and \(B=F'(c)^{-1}\). On \(\|y-c\|_\infty\le r\),
+\[
+ \|B\|_\infty<2.534,\qquad
+ \|I-BF'(y)\|_\infty<3.7\cdot10^{-33},\qquad
+ \|BF(c)\|_\infty<10^{-45}.
+\]
+Hence \(y\mapsto y-BF(y)\) maps the box into itself and is a contraction, with unique root \((x_*,t_*)\). We have \(|t_*-c_t|\le r\) and \(\|x_*-\widehat x\|_\infty<10^{-18}\), so the nine integers also enclose the algebraic labels. The other ten selected polynomials are separated from \(t_*\) by at least \(84\cdot10^{-9}\). The reference cutoff and cofactor bounds give a strict gap for the remaining layouts. Thus
+\[
+  p_1(x_*)=\cdots=p_{10}(x_*)=t_*,
+  \qquad m(S_*)=t_*.
+\]
+The ten equations give equality across the active layouts; the gap checks prove their minimality.
+
+For example, one active layout is
+\[
+ \begin{pmatrix}
+ x_1&x_3&x_2&1\\ x_4&x_7&1&1\\
+ 1&1&x_9&x_5\\ 1&1&x_8&x_6
+ \end{pmatrix}.
+\]
+Put \(X=x_1-x_3\), \(Y=x_4-x_7\), \(U=x_9-x_8\), and \(V=x_5-x_6\). Subtract column two from column one and row four from row three, then expand along row three:
+\begin{equation}
+ D=(Xx_7-Yx_3)(Ux_6-Vx_8)+(X-Yx_2)V+(Y-X)U.
+ \label{order4:active-example}
+\end{equation}
+At the rational reference point this expression is negative, so the active polynomial is \(-D\). The layout is obtained from monotone rows by swapping the two middle entries of row one.
+
+For a local result in the full cube, allow the seven top entries to move inward separately. Write \(F'(x_*,t_*)=[G\mid-\mathbf1]\), with \(G\) the ten-by-nine matrix of singleton gradients. It has rank nine, and the unique normalized left dependence \(\lambda\) satisfies
+\[
+ \lambda G=0,\qquad \sum_{i=1}^{10}\lambda_i=1,\qquad \lambda_i>0.00858 .
+\]
+All ten active types are obtained from individually monotone rows using at most four adjacent swaps, modifying at most two rows, with at most one central swap. Fewer than four swaps miss one active type. Every proper row subset of \(G\) is independent: for such a subset \(I\) one can solve \(G_Iv=\mathbf1\) on the sevenfold face, increasing every retained active polynomial. Thus the local certificate needs all ten types, even though a single active layout can be attained by one swap at the point itself.
+
+Sort the seven top perturbations as \(w_1\le\cdots\le w_7\le0\) and set \(w_8=0\). Assign their ranks to the prescribed slots in the ten layouts. Undoing the swaps still leaves rows monotone by rank, so the same layouts remain available when the top labels differ. With \(f_i\) the oriented determinants on the full cube, define the weighted top cofactors \(c_j\) and their prefixes \(P_j\) by
+\[
+ c_j=\sum_i\lambda_i\frac{\partial f_i}{\partial u_j}(S_*),\qquad
+ P_j=\sum_{\ell=1}^j c_\ell .
+\]
+Rational cofactor checks give \(P_1,\ldots,P_6>1\); homogeneity of degree four gives \(P_7=4t_*\) exactly. Hence
+\begin{equation}\label{order4:prefix}
+ \sum_i\lambda_i\,df_i(v,w)
+ =\sum_jc_jw_j=-\sum_{j=1}^7P_j(w_{j+1}-w_j).
+\end{equation}
+If \(w\ne0\) the right side is strictly negative. If \(w=0\) and \(v\ne0\), then \(\lambda G=0\) and \(\rank G=9\) imply that \(Gv\) has a negative component. The descent is uniform over feasible unit directions. The quadratic remainders therefore give a strict local maximum in the full cube. The rational singleton witness, algebraic box, and prefix checks are replayed by
+\texttt{\detokenize{verification/verify_a4.js}},
+\texttt{\detokenize{verification/check_local_new.py}}, and
+\texttt{\detokenize{verification/a4_phase_prefix.js}}.
+
+\subsection{Three width branches for the universal upper bound}
+
+Sort the sixteen labels into four consecutive quartets. Write \(m\) for the least quartet width; the four widths sum to at most \(2\). For a quartet of width \(w\) with consecutive gaps \(g_1,g_2,g_3\), the orthogonal Hadamard transform gives the following contrast magnitudes:
+\[
+ w(1-x,x,v),\qquad
+ x=\frac{g_1+g_3}{2w},\quad v=\frac{|g_1-g_3|}{2w},
+ \quad 0\le v\le x\le \tfrac12 .
+\]
+Take continuity at \(w=0\). Actual within-row permutations permute the contrasts and change an even number of their signs. If the ratios in the other three rows satisfy \(x\le y\le z\), two orientations give
+\[
+ \min|\det(\text{three normalized contrast rows})|
+ \le \max\!\left\{\tfrac18,\,
+       \frac{z(1-x)(z-x)}{1+z-2x}\right\}
+ \le \tfrac16 .
+\]
+Fix the other rows and write the determinant as a mean term \(A\) plus a centered term from the narrowest row. For centered cofactor vector \(g\), put \(K=m\|g\|_2\). Then
+\[
+ |A|\le b,\quad K\le\sqrt3\,b
+ \quad\Longrightarrow\quad\text{some layout satisfies }|\det|\le b .
+\]
+This uses the realizable within-row signs and the second moment of the centered cofactor pairing under a uniform permutation. In the following branches \(b=2/25\).
+
+\begin{enumerate}
+\item \(m\le1/50\). If the remaining labels contain a disjoint pair of width at most \(1/50\), its average and signed difference give
+\[
+ 4K_0+5g_0\le2,\qquad
+ g_0K_0(2-5g_0/2)\le \frac{2}{15\sqrt3}<\frac2{25}.
+\]
+Here \(g_0\) is the designated shortest gap and \(K_0\) is the larger gap of the two complementary pairs. Adjacent label swaps connect the layouts and change the determinant by at most \(4/25=2b\) at each step, so the mean bound yields an actual layout. If there is no such pair, the other twelve labels are \(1/50\)-separated and a tighter orientation bound applies. Two positive Bernstein coefficient lists verify the final scalar inequalities.
+
+\item \(1/50<m\le3/50\). For the other widths \(a,c,d\),
+\[
+ K\le 2m(ac+cd+da-3acd/4)<.126207<\sqrt3\,b .
+\]
+It suffices to reduce the mean term to \(b\). If neither orientation works, the cofactor constraint forces a short triple. Redistribute the shortest and outer pairs between two pairs of rows and choose difference signs. Write \(\Delta\le wD\), \(s\le cD\), with \(D=2/3-800/(4967wbc)\). Extend to \(w+b+c=1.9736\) and eliminate \(c\) to obtain two univariate polynomials, each checked through 65 coefficients.
+
+\item \(m\ge3/50\). Fix the narrowest row and consider the original determinant \(D\) and determinants \(E_1,E_2,E_3\) under three legal flips. If their magnitudes exceed \(b\), orient them to have one sign. In the seven ordinary cases one can choose \(b_j\ge0\), \(\sum b_j\le8\), on each width simplex so that
+\[
+ \left|\left(1-\tfrac18\sum_jb_j\right)D+
+             \tfrac18\sum_j b_j\sigma_j E_j\right|\le b,
+\]
+contradicting the strict same-sign excess. With fixed signed weights, five masks follow by averaging and two by degree-24 Bernstein tables on the full width simplex, covering both narrowest-row positions and all midpoint signs. In the exceptional case \(A=(D-\sum E_j)/4\). First certify \(K\le.137<\sqrt3\,b\); if reorientation still leaves \(|A|>b\), redistribute shortest, outer, and middle pairs across quartets and use paired cofactors with independent signs. One simplex verifies the exceptional cofactor radius. The large-mean branch retains the original exact coverage and also admits signed constructions split by physical order.
+\end{enumerate}
+Table~\ref{tab:a4-compact-coverage} summarizes the three width ranges. The exact replay scripts are in \texttt{verification/}; the coordinate inequalities and the corrected last branch are recorded in Appendix~\ref{app:a4-tzyx} and the companion proofs.
+\input{sections/a4-compact-table.tex}
+
+\subsection{Movable block means: a second order-four bound}
+
+Partition the four rows and four columns into two groups each. Allocate labels to the four rectangles and let \(R=(\sqrt{r_i c_j}\,\overline x_{ij})\) be their weighted mean matrix, where \(r_i,c_j\) are group sizes. Let \(F\) be the Frobenius norm after subtracting each block mean. In orthonormal coordinates starting with the normalized group indicators, write \(\widetilde A=\bigl(\begin{smallmatrix}R&B\\ C&D\end{smallmatrix}\bigr)\). Then \(|\det\widetilde A|=|\det A|\) and \(\|B\|_F^2+\|C\|_F^2+\|D\|_F^2=F^2\). The block determinant identity is
+\[
+ \det\widetilde A=\det R\,\det D+\det B\,\det C
+     -\operatorname{tr}(\operatorname{adj}D\,C\,\operatorname{adj}R\,B).
+\]
+Writing \(q=|\det R|\) now gives
+\begin{equation}
+ m(S)\ \le\ \frac{qF^2}{2}
+      +\frac{\sigma_1(R)F^3}{3\sqrt3}+\frac{F^4}{16}.
+ \label{order4:movable}
+\end{equation}
+The first term uses \(|\det D|\le\|D\|_F^2/2\), the third uses a product of two \(2\times2\) minors, and the middle term uses \(\|B\|_F\|C\|_F\|D\|_F\le F^3/(3\sqrt3)\). When the four means approximately satisfy the product relation, small \(q\) reduces the quadratic term.
+
+For example, take triples \(-.775+(-.009,.002,.007)\) and \(-.775+(-.006,0,.006)\), nine labels \(.625+.003j\) for \(-4\le j\le4\), and the singleton \(.961\). Put the nine labels in a \(3\times3\) block, the triples in the two edge strips, and the singleton in the corner. Because \(.625\cdot.961=.775^2\), we have \(q=0\), \(F^2=.000746\), and \(\sigma_1(R)=2.836\).
+Even when all sixteen entries are independently perturbed by at most \(\rho=.0009\),
+\[
+ q\le3(3.136\rho+2\rho^2),\qquad
+ F\le\sqrt{.000746}+4\rho,\qquad
+ \sigma_1(R)\le2.836+4\rho .
+\]
+Substitution into \eqref{order4:movable} gives \(m(S)<2.03\cdot10^{-5}\). The governing quantities are the product of block means and within-block variance.

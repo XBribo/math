@@ -1,0 +1,572 @@
+% Compile with pdfLaTeX twice or use latexmk -pdf main.tex.
+% Layout reference: Arithmetic tensor geometry, openai/math, December 2026.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[depth=3]{bookmark}
+\hypersetup{pdftitle={Congruence exponents of divisors of Fermat numbers},
+  pdfauthor={XBribo},pdfkeywords={Fermat numbers, divisors in residue classes, Lucas sequences}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{plain}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\lgx}{\log_2}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\title[Congruence exponents of Fermat divisors]{\large Congruence exponents of divisors of Fermat numbers}
+\author{XBribo}
+\date{December 17, 2026}
+\makeatletter
+\let\originaltitle\@settitle
+\renewcommand{\@settitle}{\global\topskip18pt\relax\originaltitle}
+\g@addto@macro\@maketitle{\vskip-10pt}
+\let\manuscriptdate\@date
+\let\@date\@empty
+\renewcommand{\@setauthors}{%
+  \begingroup\centering\large\authors\par
+  \vskip4pt\normalfont\normalsize\manuscriptdate\par\endgroup}
+\makeatother
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\begin{document}
+\begin{abstract}
+Let \(m=2^n\), \(F_n=2^m+1\), and let \(D\) be a proper nonunit divisor
+of \(F_n\). Using the integer \(abc\) theorem, we show that for each
+\(\eta>0\) and all sufficiently large \(n\),
+\[
+ v_2(D-1)\le\left(\frac5{21}+\eta\right)m.
+\]
+The classical coefficient is \(1/4\). The improvement comes from exact
+identities at the first sign change of a recurrence. We also bound the
+smaller factor in terms of the deficit \(m-4v_2(D-1)\), give a finite
+residue sieve for deficit \(4\), and discuss the corresponding descent
+for other bases.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Write \(F_n=2^{2^n}+1\). For a factorization \(F_n=AB\), \(1<A\le B\),
+K\v r\'i\v zek and Chleboun \cite[Theorem~5]{KC} proved
+\[
+ n+2\le v_2(A-1)=v_2(B-1)<2^n/3.
+\]
+Badziahin \cite[Sect.~2.1]{Bad} classified factorizations of
+\(2^{4r}+1\) with both factors congruent to \(1\bmod 2^r\).
+Apart from the unit factor, only the sum-of-cubes factorization occurs,
+and it requires \(3\mid r\). Taking \(r=2^{n-2}\) and writing \(t=v_2(A-1)\), we obtain
+\begin{equation}\label{cap}
+ t=v_2(B-1)\le 2^{n-2}-1.
+\end{equation}
+For \(t\ge 2^{n-2}-k\) with \(k\) fixed, the congruence alone gives
+\(A\ge 1+2^{2^{n-2}-k}\). We show that both factors have logarithms
+within \(O_k(2^{n/2})\) of \(2^{n-1}\).
+
+\begin{theorem}[Factor size]\label{main}
+Let \(n\ge2\), \(m=2^n\), \(F_n=AB\), \(1<A\le B\), and \(t=v_2(A-1)\).
+With \(\delta=m-4t\), put
+\[
+ L(t,\delta)=\frac{\delta+1+\sqrt{1+8\delta t}}2.
+\]
+The smaller factor satisfies
+\begin{equation}\label{size}
+ 2^{m/2-L(t,\delta)}< A <2^{m/2}.
+\end{equation}
+\end{theorem}
+The bound \eqref{cap} is attained at
+\(F_5=641\cdot6700417\), where \(641=1+5\cdot2^7\).
+For \(\delta=o(m)\), both factors have size \(F_n^{1/2+o(1)}\).
+
+The main result, Theorem~\ref{thm:abc}, uses the integer \(abc\) theorem
+\cite{openaiabc} to improve the limiting coefficient to \(5/21\).
+Section~\ref{sec:boundary} treats deficit \(4\) by an explicit finite sieve.
+The last section gives the corresponding descent and boundary classification
+for other bases.
+
+\section{Descent and the binary classification}
+For \(b\ge2\) put \(\nu_b(a)=\max\{j\ge0:b^j\mid a\}\) for \(a>0\).
+We first give the reduction for an arbitrary base.
+
+\begin{lemma}\label{reduction}
+Let \(b^m+1=AB\), where \(m\ge1\) and \(1<A\le B\).
+Then \(t=\nu_b(A-1)=\nu_b(B-1)\).
+If \(t>0\), write \(X=b^t\), \(A=1+uX\), \(B=1+vX\).
+There is an integer \(s\ge1\) with
+\begin{equation}\label{sumprod}
+ u+v=sX,\quad uv+s=b^{m-2t},\quad
+ u^2+b^{m-2t}=s(uX+1),\quad m\ge3t .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put \(t=\nu_b(A-1)\). Since \(A-1<b^m\) and \(\gcd(A,b)=1\), the equality of exponents follows
+from \(A(B-1)=b^m-(A-1)\) and \(t<m\). For \(t>0\), \(b^m=uvX^2+(u+v)X>X^2\).
+Thus \(X\mid u+v\), and with \(s=(u+v)/X\) we have
+\[
+ b^{m-2t}=uv+s\ge uv+1\ge u+v=sX\ge X.
+\]
+Substitute \(v=sX-u\) to obtain the quadratic identity.
+\end{proof}
+
+\begin{lemma}\label{descent}
+Let \(x,y,R,s\) be positive integers with
+\begin{equation}\label{conic}
+ x^2+Ry^2=s(Rxy+1).
+\end{equation}
+If \(g=\gcd(x,y)\), then \(s=g^2\) or \(s=Rg^2\).
+\end{lemma}
+\begin{proof}
+The two root exchanges
+\begin{equation}\label{jump}
+ (x,y)\longmapsto(Rsy-x,y),\qquad (x,y)\longmapsto(x,sx-y)
+\end{equation}
+preserve \eqref{conic} and the gcd. If \(x>Rsy\), then
+\(s=x(x-Rsy)+Ry^2>x>Rsy\ge s\). If \(y>sx\), then
+\(s=x^2+Ry(y-sx)>s\). Both new coordinates are nonnegative.
+If neither exchange decreases \(x+y\), then \(2x\le Rsy\) and
+\(2y\le sx\). Multiplication by \(x\) and \(Ry\), followed by addition,
+contradicts \eqref{conic}. Descent ends at \((g,0)\) or \((0,g)\).
+\end{proof}
+
+When \(4t\ge m\), put \(Y=b^{m-3t}\) and \(R=b^{4t-m}\).
+Then \(X=RY\), \(uv+s=XY\), and \eqref{sumprod} becomes
+\begin{equation}\label{orbitstart}
+ u^2+RY^2=s(RuY+1).
+\end{equation}
+
+\begin{theorem}\label{binary}
+Let \(m\ge1\), \(2^m+1=AB\), \(1<A\le B\), and \(t=v_2(A-1)\).
+The pairs with \(4t\ge m\) are precisely
+\begin{align}
+ m&=3t,   & (A,B)&=(2^t+1,\,2^{2t}-2^t+1),       &&t\ge1,\label{cube}\\
+ m&=4t-2, & (A,B)&=(2^{2t-1}-2^t+1,\,2^{2t-1}+2^t+1), &&t\ge2.\label{aur}
+\end{align}
+They coincide at \((m,t)=(6,2)\).
+\end{theorem}
+\begin{proof}
+Since \(u\) is odd, \(\gcd(u,Y)=1\). Also \(s=2^{m-2t}-uv\)
+is odd. Lemma~\ref{descent} applied to \eqref{orbitstart} yields
+\(s\in\{1,R\}\), hence \(s=1\). It follows that
+\[
+ 1\le u\le X/2,\qquad v=X-u,\qquad u^2\equiv1\pmod X .
+\]
+If \(u=1\), then \(XY=uv+1=X\), giving \eqref{cube}.
+Otherwise \(t\ge3\), and exactly one of \(u-1,u+1\) is divisible
+by four. Thus \(2^{t-1}\) divides one of them. The range of \(u\)
+forces \(u=X/2-1\), whence \(v=X/2+1\) and \(XY=X^2/4\).
+This gives \eqref{aur}. Direct multiplication gives the converses.
+\end{proof}
+
+The products in \eqref{cube} and \eqref{aur} are the sum of cubes
+and the binary Aurifeuillean factorization \cite[pp.~13--14]{W}.
+For \(m=2^n\), \(n\ge2\), the conditions \(3\nmid m\) and \(4\mid m\)
+exclude both. This gives a descent proof of \eqref{cap}. For \(m\equiv1\bmod4\),
+\cite[Sect.~3.3]{Bad} also treats the case \(4t>m\).
+
+\section{Factor sizes below the threshold}
+Badziahin \cite[Sect.~3.3]{Bad} uses the first sign change of a chain
+for \(2X^4+1\) to limit a search for divisors. For \(QX^4+1\) we use
+a linear recurrence with multiplier \(Q\). The time to the first sign
+change and the two terms there give complementary bounds on \(s\).
+
+\begin{lemma}\label{balance}
+Let \(Q,X\ge2\) be even integers and
+\[
+ QX^4+1=(1+uX)(1+vX),\qquad 1\le u\le v,\quad u,v\text{ odd}.
+\]
+Write \(s=(u+v)/X\), \(t=\lgx X\), \(\delta=\lgx Q\). Then
+\begin{equation}\label{sbound}
+ \lgx s <\delta+\frac{1+\sqrt{1+8\delta t}}2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expansion gives \(s\in\Z\), \(uv+s=QX^2\) and \(s\) odd.
+For \(s\le2Q\) the claim follows at once. Suppose \(s>2Q\). Define
+\[
+ x_0=X,\qquad x_1=u,\qquad x_{j+2}=s x_{j+1}-Qx_j .
+\]
+All \(x_j\) for \(j\ge1\) are odd. Starting from
+\(sXu-QX^2-u^2=-s\), induction gives
+\begin{equation}\label{cas}
+ x_jx_{j+2}-x_{j+1}^2=-sQ^j\qquad(j\ge0).
+\end{equation}
+The ratios of successive terms decrease as long as the terms are
+positive. Since \(v\ge sX/2\) and \(uv<QX^2\),
+\[
+ \frac{x_1}{x_0}=\frac uX<\frac{2Q}s<1 .
+\]
+A strictly decreasing sequence of positive integers is finite, and oddness rules out zero.
+Let \(x_h=a>0\), \(x_{h+1}=-c<0\)
+at the first sign change. Put \(\lambda=\lgx(s/(2Q))\). Then
+\begin{equation}\label{first}
+ 1\le a<X(2Q/s)^h,\qquad h\lambda<t .
+\end{equation}
+On substituting \(x_{h+2}=-sc-Qa\) into \eqref{cas} at \(j=h\),
+we obtain the second constraint
+\begin{equation}\label{terminal}
+ s(Q^h-ac)=Qa^2+c^2.
+\end{equation}
+In particular \(ac\le Q^h-1\), so \(a+c\le ac+1\le Q^h\).
+Hence \(s\le Qa^2+c^2<Q(a+c)^2\le Q^{2h+1}\).
+Together with \eqref{first} this gives
+\[
+ \lambda+1<2h\delta,\qquad \lambda(\lambda+1)<2\delta t.
+\]
+Solving for \(\lambda\) proves \eqref{sbound}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Set \(X=2^t\), \(Q=2^\delta\). By \eqref{sumprod} and
+Lemma~\ref{balance},
+\[
+ A=\frac{u^2+QX^2}{s}>\frac{2^{m/2+\delta/2}}{s}
+ >2^{m/2-L(t,\delta)} .
+\]
+The integer \(A\) is odd and \(A^2\le 2^m+1\), giving \(A<2^{m/2}\).
+\end{proof}
+
+\section{A proportional improvement from the integer \texorpdfstring{$abc$}{abc} theorem}
+\label{sec:abc}
+We use the integer $abc$ inequality in the following form: for every $\epsilon>0$, there is a constant $K_\epsilon$ such that pairwise coprime nonzero integers $A_1+A_2=A_3$ satisfy
+\[
+ \max_i |A_i|\le K_\epsilon\,\operatorname{rad}(|A_1A_2A_3|)^{1+\epsilon}.
+\]
+This is Theorem~A of \cite{openaiabc}; the signed form follows by moving the negative term to the other side.
+
+\begin{theorem}[Proportional bound]\label{thm:abc}
+For every $\eta>0$, all sufficiently large $n$ and every proper nonunit divisor $D$ of $F_n$ satisfy
+\[
+ v_2(D-1)\le \left(\frac5{21}+\eta\right)2^n .
+\]
+\end{theorem}
+\begin{proof}
+Use the notation and recurrence of the preceding section. Since complementary factors have the same exponent, we may take $D=A$. Put $P=\log_2s$ and $\Delta=s^2-4Q$. If the conclusion fails along an infinite sequence, then $t\to\infty$ and $\delta/t\le 1/5-\epsilon_0$ for some $\epsilon_0>0$. With $y=(v-u)/2>0$ (since $F_n$ is not a square),
+\[
+ y^2=s+\Delta\,2^{2t-2}.
+\]
+Here $\Delta$ is odd. If $\Delta<0$, then $s\ge 2^{2t-2}$ but $s^2<4Q$, a contradiction for large $t$. Since $s$ is odd and $Q$ is a power of two, $\gcd(s,\Delta)=1$. The radical of the three terms is at most $2s\Delta y$. Also $\log_2 y\ge t-1+\frac12\log_2\Delta$ and $\log_2\Delta\le2P$. The inequality above gives
+\[
+ P\ge \left(\tfrac12-o(1)\right)t.
+\]
+Indeed, for each fixed $0<\epsilon<1/3$ it gives $(1-\epsilon)t\le(2+4\epsilon)P+O_\epsilon(1)$.
+
+Now $s>2Q$. The first sign change $x_h=a>0$, $x_{h+1}=-c<0$ has $h(P-\delta-1)<t$, so $h\le3$ for large $t$. The bound $P<(2h+1)\delta$ implies $\delta\gg t$. Pass to a subsequence with fixed $h$ on which the normalized logarithms used below converge. Write $q=\lim t/\delta>5$ and $p=\lim\log_Qs\ge q/2$. For a positive sequence $V$, write $\langle V\rangle=\lim\log_Q V$; ordinary $abc$ compares the limiting exponents with coefficient $1$, by applying the inequality for every fixed $\epsilon>0$ and then letting $\epsilon\downarrow0$. Adjacent odd recurrence terms are coprime, since the transition is invertible modulo every odd prime and $\gcd(X,u)=1$. Thus for $M=Q^h-ac$ the integers $a,c,M$ are pairwise coprime.
+
+\smallskip\noindent\emph{First sign change at $h=1$.}
+The backward equation $QX=sa+c$ and $sM=Qa^2+c^2$ give $XM=a^3+c$. Since $a,c<Q$, this already contradicts $q>5$.
+
+\smallskip\noindent\emph{First sign change at $h=2$.}
+Set $w=x_1$, $L=Q+aw$. The recurrence and its determinant identity give
+\[
+ sL=Qw^2+a^2,\quad QX=sw-a,\quad w^3=XL+a .
+\]
+The last three terms are pairwise coprime. Put $\omega=\langle w\rangle$, $\beta=\langle a\rangle\le2$ and $\rho=\langle M\rangle$. Since $w^3\ge XQ$, we have $\omega>2$, so $q+\beta=2\omega$. Applying $abc$ to the cubic identity gives $3\omega\le2\omega+2\beta$, hence $q\le3\beta$ and $\beta>5/3$. Thus $a>c$ for large $Q$, and $c<Q$ by $ac<Q^2$. In addition,
+\[
+ Q^2X=(s^2-Q)a+sc,\qquad
+ XM^2=a^5+E,\quad E=c^3+Qa(2Q^2-3M).
+\]
+The second identity follows by substituting $sM=Qa^2+c^2$ and $ac=Q^2-M$ into the first one. Here $E$ is odd and nonzero, the three terms are pairwise coprime, and $|E|\ll Q^3a$. Consequently
+\[
+ \max(q+2\rho,5\beta)\le 3+2\beta+\rho,\qquad
+ q\le\min(3+2\beta,6-\beta)\le5,
+\]
+a contradiction.
+
+\smallskip\noindent\emph{First sign change at $h=3$.}
+Set $w=x_2$ and $L=Q^2+aw$. The identities
+\[
+ Mw=a^3+cQ^2,\qquad cL=Q^3w-a^3,\qquad
+ sL=Qw^2+a^2,\qquad Q^2X=s^2w-2Qw+c
+\]
+follow from the recurrence and $x_2x_4-x_3^2=-sQ^2$. Multiplying the last equation by $L^2$ and substituting the preceding two gives
+\begin{equation}\label{eq:abc-quintic} w^5=XL^2+R,\qquad R=Q^3w+3Qaw^2+a^3.\end{equation}
+The three terms in \eqref{eq:abc-quintic} are pairwise coprime, as $w$ is odd and $\gcd(w,L)=1$. Set $\omega=\langle w\rangle$, $\beta=\langle a\rangle$, and $\lambda=\langle L\rangle=\max(2,\omega+\beta)$. Backward substitution gives
+\[
+ Q^3X=a(s^3-2Qs)+c(s^2-Q),
+\]
+so $\beta\le q+3-3p\le3-q/2<1/2$. From \eqref{eq:abc-quintic}, $5\omega\ge q+2\lambda>9$. The exponents of the three positive summands of $R$ are then all less than $5\omega$. Hence $q+2\lambda=5\omega$, and $p+\lambda=1+2\omega$ by $sL=Qw^2+a^2$.
+
+If $\lambda=2$, the exponent of $R$ is $3+\omega$ and $abc$ gives $5\omega\le5+2\omega$, impossible. Otherwise $\lambda=\omega+\beta$ and the exponent of $R$ is $1+\beta+2\omega$. Now $abc$ gives $\omega\le1+2\beta$, while $p=1+\omega-\beta\ge q/2$ and $q=3\omega-2\beta$ give $\omega\le2$. Therefore $q\le2\omega+1\le5$, the final contradiction. Since $m=4t+\delta$, the resulting coefficient is $5/(4\cdot5+1)=5/21$.
+\end{proof}
+
+\section{The boundary deficit \texorpdfstring{$\delta=4$}{delta=4}}
+\label{sec:boundary}
+The recurrence also gives a two-sided estimate when \(\delta=4\).
+A finite sieve provides the upper endpoint.
+
+\begin{proposition}\label{sieve}
+Suppose \(n\ge6\), \(m=2^n\), \(F_n=AB\), \(1<A\le B\), and
+\(v_2(A-1)=m/4-1\). Then \(n\ge12\) and
+\begin{equation}\label{interval}
+ 2^{m/2-(5+\sqrt{8m-31})/2}<A<2^{m/2-25}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The lower bound is \eqref{size}. Put \(X=2^{m/4-1}\). The identities
+in \eqref{sumprod} become
+\[
+ u+v=sX,\qquad uv+s=16X^2,\qquad s(uX+1)=u^2+16X^2.
+\]
+Since \(X\ge2^{15}\), we have \(s\equiv u^2\equiv1\pmod8\) and
+\(s\ge8uX/(uX+1)>7\). The discriminant gives
+\begin{equation}\label{disc}
+ (v-u)^2=(s^2-64)2^{2^{n-1}-2}+4s .
+\end{equation}
+We test \(s=9,17,\ldots,2^{27}-7\) modulo the odd primes
+\(p\le449\) with \(p-1\mid64(2^{12}-1)\). For \(n\ge7\) the
+exponent in \eqref{disc} increases by \(2^{n-1}(2^{12}-1)\) when
+\(n\) increases by 12. The residues therefore repeat with period 12.
+Testing \(n=6\) and one full period gives the following first primes
+at which no candidates remain, in increasing prime order.
+\[
+\setlength{\arraycolsep}{2.85pt}
+\begin{array}{c|rrrrrrrrrrrrr}
+ n&6&7&8&9&10&11&12&13&14&15&16&17&18\\ \hline
+ p&337&211&181&181&193&157&211&241&281&211&157&449&337
+\end{array}
+\]
+Start each row with \(S=\{s:8<s<2^{27},\ s\equiv1\bmod8\}\).
+For each prime, take \(z_p=2^{2^{n-1}-2}\bmod p\) and replace
+\[
+ S\ \longleftarrow\
+ \{s\in S:(s^2-64)z_p+4s\equiv j^2\pmod p
+                   \text{ for some }0\le j<p\}.
+\]
+Thus \(s\ge2^{27}+1\). Since \(v\ge sX/2\), we have \(u<32X/s\)
+and hence
+\[
+ A=\frac{u^2+16X^2}{s}
+ <\frac{16X^2}{s}\left(1+\frac{64}{s^2}\right)
+ <\frac{16X^2}{2^{27}}=2^{m/2-25}.
+\]
+For \(m\le256\) we have \(8m-31<45^2\), so the interval
+in \eqref{interval} is empty. For \(n=9,10,11\), Brent's table
+\cite[p.~431]{B} gives prime factors of \(99,252,564\) decimal digits,
+respectively. Put \(E=m/2+(5+\sqrt{8m-31})/2\). In these three cases
+\(E<291,560,1091\), respectively. For the corresponding digit count \(d\),
+\(10^{d-1}>2^E+1\). But \eqref{interval} gives
+\(B=2^m/A+1/A<2^E+1\), whereas each prime divisor of \(F_n\) divides
+\(A\) or \(B\) and hence is at most \(B\).
+\end{proof}
+
+\paragraph{Scope of the sieve.}
+Let \(\mathcal D_X(s)=(s^2-64)X^2+4s\). The sieve tests necessary
+square-residue conditions for \(\mathcal D_X(s)\); its finite computation is
+specified in \texttt{verification/verify\_sieve.py}. It gives a lower bound on \(s\), hence an
+upper bound on \(A\). The recurrence gives an upper bound on \(s\), hence a lower
+bound on \(A\). For any fixed odd modulus \(M\), the Chinese remainder theorem gives
+a progression of step \(8M\) with \(s\equiv16X^2\pmod M\) and \(s\equiv1\pmod8\).
+For this progression \(\mathcal D_X(s)\equiv(sX)^2\pmod M\). In particular a positive
+representative above \(2^{27}\) occurs by \(2^{27}+8M\) and passes all these odd-modulus
+square tests. The integer-square test in \eqref{disc} is the condition still
+needed after these local tests.
+
+\begin{corollary}
+If \(F_n\) is composite and \(k=2^{n-2}-1\), squaring permutes the
+subgroup of \(2^k\)-th powers in \((\Z/F_n\Z)^\times\).
+For every unit \(a\) modulo \(F_n\),
+\[
+ a^{F_n-1}\equiv1\pmod{F_n}
+ \quad\Longleftrightarrow\quad a^{2^k}\equiv1\pmod{F_n}.
+\]
+For \(6\le n\le11\) one may take \(k=2^{n-2}-2\).
+For each fixed \(\eta>0\), for sufficiently large \(n\) one may take
+\(k=\left\lceil(5/21+\eta)m\right\rceil\).
+\end{corollary}
+\begin{proof}
+For \(p^e\Vert F_n\), the unit group modulo \(p^e\) has order
+\(p^{e-1}(p-1)\) with \(v_2(p-1)\le k\) by \eqref{cap},
+Proposition~\ref{sieve}, and Theorem~\ref{thm:abc}, respectively. Its subgroup of \(2^k\)-th powers has odd
+order. Apply the Chinese remainder theorem and use \(F_n-1=2^{2^n}\).
+\end{proof}
+
+\section{Arbitrary bases}
+
+For an integer \(P\ge0\) define the sequence
+\begin{equation}\label{rec}
+ U_0(P)=0,\qquad U_1(P)=1,\qquad
+ U_{i+1}(P)=P U_i(P)-U_{i-1}(P)\quad(i\ge1).
+\end{equation}
+We measure \(t\) in the given base, including perfect powers. Part~(2)
+below expresses Badziahin's classification for \(X^4+1\)
+\cite[Sect.~2]{Bad} in Lucas notation, with \(X=b^t\) and the
+additional requirement that the exponent be exact. See also
+\cite[Sect.~4.1]{Cont} for the corresponding integer solutions.
+
+\newpage
+\begin{theorem}\label{general}
+Let \(b\ge2\), \(m\ge1\), \(AB=b^m+1\), \(1<A\le B\), and
+\(t=\nu_b(A-1)\).
+\begin{enumerate}
+\item If \(4t>m\), one of the following descriptions holds for
+an integer \(z\ge2\).
+\begin{align}
+ b^m&=z^3, & (A,B)&=(z+1,z^2-z+1),\label{gc}\\
+ b^m&=4z^4, & (A,B)&=(2z^2-2z+1,2z^2+2z+1).\label{ga}
+\end{align}
+In \eqref{ga}, \(b\) and \(z\) are powers of two.
+\item If \(m=4t\), all possibilities are given by integers
+\(g\ge2\), \(i\ge2\) with
+\begin{equation}\label{params}
+ b^t=g U_i(g^2),\qquad b\nmid g.
+\end{equation}
+More precisely, writing \(U_j=U_j(g^2)\), we have
+\begin{equation}\label{boundarypair}
+ A=1+b^t g U_{i-1},\qquad B=1+b^t g U_{i+1}.
+\end{equation}
+Conversely, for \(m=4t\) these formulas give a factorization with the indicated
+value of \(t\) for every choice satisfying \eqref{params}.
+\end{enumerate}
+\end{theorem}
+
+\begin{lemma}\label{support}
+Suppose \(C\ge5\), \(P=C-2\), and \(z=U_i(P)>1\). If every
+prime dividing \(z\) divides \(C\), then \(z\) is a power of two
+and \(C-2\) is a power of two.
+\end{lemma}
+\begin{proof}
+Write \(U_j=U_j(P)\). The recurrence gives
+\(U_j\equiv(-1)^{j-1}j\pmod C\) for \(j\ge1\), and
+\[
+ U_{h+k}=U_h U_{k+1}-U_{h-1}U_k\qquad(h\ge1,\ k\ge0)
+\]
+by induction on \(k\). In particular \(U_h\mid U_i\) if \(h\mid i\).
+If an odd prime \(p=2a+1\) divides \(z\), it divides \(C\), hence
+also \(i\). But
+\[
+ U_p=(U_{a+1}-U_a)(U_{a+1}+U_a),\qquad
+ U_{a+1}+U_a\equiv(-1)^a\pmod C.
+\]
+The second factor exceeds one and is coprime to \(C\), contradicting
+\(U_p\mid z\). Thus \(z\) is a power of two. Now \(2\mid C\)
+implies \(2\mid i\) by the same congruence, so \(C-2=U_2\mid z\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{general}, part (1)]
+Use \eqref{orbitstart} and put \(g=\gcd(u,Y)\).
+Here \(b\mid R\). Descent cannot end at \((0,g)\), since reversing
+the moves in \eqref{jump} would keep the first coordinate divisible
+by \(R\), contrary to \(b\nmid u\). Thus the endpoint is \((g,0)\)
+and \(s=g^2\).
+
+Reverse the descent. The first move changes the second coordinate and
+the moves then alternate, as each is an involution. Writing \(y_i\)
+for the second coordinate after its \(i\)-th change, we have
+\[
+ y_0=0,\qquad y_1=sg=g^3,\qquad
+ y_{i+1}=(Rs^2-2)y_i-y_{i-1}.
+\]
+Indeed the consecutive values of the first coordinate are
+\((y_{i-1}+y_i)/s\) and \((y_i+y_{i+1})/s\), whose sum is \(Rsy_i\).
+Consequently, for some \(i\ge1\),
+\begin{equation}\label{orbit}
+ C=Rg^4,\qquad Z=Y/g^3=U_i(C-2),\qquad
+ gX=CZ,\qquad b^m=C^3 Z^4.
+\end{equation}
+For \(C=2\) the recurrence is understood with parameter zero.
+Set \(a=u/g\) and \(c=v/g\). From \eqref{sumprod},
+\begin{equation}\label{ac}
+ a+c=CZ,\qquad ac+1=CZ^2,\qquad
+ (c-a)^2=C(C-4)Z^2+4.
+\end{equation}
+If \(Z=1\), then \(a=1\), \(c=C-1\), giving \eqref{gc}
+with \(z=C\). Suppose \(Z>1\). The discriminant in \eqref{ac}
+forces \(C\ge4\). If \(C=4\), then \(a,c=2Z\mp1\) and
+\eqref{ga} follows with \(z=2Z\). Here \(b\mid R\mid C\) and
+\(Z\mid Y\), so both \(b\) and \(z\) are powers of two.
+
+Finally suppose \(C\ge5\). Every prime of \(Z\) divides \(b\)
+and hence \(C\). By Lemma~\ref{support}, \(Z\) is a power of two
+and \(C=2+2^h\) with \(h\ge2\). Thus \(v_2(C)=1\), and
+\eqref{orbit} makes \(m\) odd. Since \(Z>1\), we have \(m>3t\)
+and in particular \(m>3\). Taking odd parts in \eqref{orbit} gives
+\[
+ B_0^m=(C/2)^3,
+\]
+where \(B_0\) is the odd part of \(b\). Hence \(C/2=w^e\) for some
+odd integer \(w>1\) and \(e=m/\gcd(m,3)>1\) odd. This is impossible
+because \(C/2-1=2^{h-1}\), whereas
+\((w^e-1)/(w-1)\) is an odd factor greater than one.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{general}, part (2)]
+In \eqref{orbitstart} we have \(R=1\) and \(Y=X\). The descent gives \(s=g^2\) for
+\(g=\gcd(u,X)\). Dividing \eqref{orbitstart} by \(g^2\) yields
+\[
+ a^2+c^2=g^2ac+1,\qquad (a,c)=(u/g,X/g).
+\]
+If \(g=1\), then \((a-c)^2+ac=1\) forces \(a=c=1\), impossible
+since \(X\ge2\). For \(g\ge2\), reversing the descent from
+\((1,0)\) or \((0,1)\) after scaling shows that the two coordinates
+are consecutive terms of \eqref{rec} with parameter \(g^2\).
+Write \(X/g=U_i\). Since \(b\nmid u\), we have \(b\nmid g\), so \(X=g\)
+is impossible and \(i\ge2\). By \(u+v=g^2X\) and the recurrence,
+\(\{u/g,v/g\}=\{U_{i-1},U_{i+1}\}\). The positive terms increase strictly,
+so \(u\le v\) gives \eqref{boundarypair}.
+
+Conversely, consecutive terms are coprime and the recurrence gives
+\(U_{i-1}U_{i+1}=U_i^2-1\) by induction. Thus
+\(u+v=g^2X\) and \(uv+g^2=X^2\), giving \(AB=X^4+1\).
+Since \(\gcd(u,X)=\gcd(v,X)=g\), condition \(b\nmid g\)
+ensures both exponents are exactly \(t\).
+\end{proof}
+
+To identify the two parametrizations, write \(f_j=gU_j(g^2)\).
+Then \(f_0=0\), \(f_1=g\), \(f_{j-1}+f_{j+1}=g^2 f_j\) and
+\(f_{j-1}f_{j+1}=f_j^2-g^2\). Hence
+\[
+ (f_{j-1}f_j+1)f_{j+1}=f_j^3-f_{j-1},
+\]
+which is precisely the recursion of \cite[Sect.~2]{Bad}.
+
+\begin{example}
+Taking \(t=1\), \(i=3\) gives \(b=g(g^4-1)\) for every \(g\ge2\).
+For \(g=2\) we recover \(30^4+1=241\cdot3361\) from \cite[Sect.~2]{Bad}.
+For a prime base, equality is impossible, since \(g\mid b^t\)
+and \(g>1\) would imply \(b\mid g\).
+\end{example}
+
+\section*{Declaration of generative AI use}
+Starting from the author's initial idea, ChatGPT (OpenAI) was used for
+exploratory mathematical discussions and to generate a preliminary draft.
+The author used this draft in writing the manuscript, with subsequent AI
+assistance for review of arguments, bibliographic checks, language editing,
+and proofreading. The author takes responsibility for the paper.
+
+\begin{thebibliography}{9}
+\bibitem{Bad}
+D.~Badziahin, \emph{Finding special factors of values of polynomials at integer points},
+Int. J. Number Theory \textbf{13} (2017), no.~1, 209--228.
+\href{https://doi.org/10.1142/S1793042117500129}{doi:10.1142/S1793042117500129}.
+Section references follow the
+\href{https://durham-repository.worktribe.com/OutputFile/1390540}{author's manuscript}.
+\bibitem{Cont}
+D.~Badziahin, \emph{Continuant Diophantine equations},
+\href{https://arxiv.org/abs/1607.07212}{arXiv:1607.07212} (2016).
+\bibitem{B}
+R.~P.~Brent, \emph{Factorization of the tenth Fermat number},
+Math. Comp. \textbf{68} (1999), no.~225, 429--451.
+\href{https://doi.org/10.1090/S0025-5718-99-00992-8}{doi:10.1090/S0025-5718-99-00992-8}.
+\bibitem{KC}
+M.~K\v r\'i\v zek and J.~Chleboun,
+\emph{A note on factorization of the Fermat numbers and their factors
+of the form \(3h2^n+1\)}, Math. Bohem. \textbf{119} (1994), no.~4,
+437--445. \href{https://doi.org/10.21136/MB.1994.126115}{doi:10.21136/MB.1994.126115}.
+\bibitem{openaiabc}
+OpenAI, \emph{The \(abc\) conjecture}, preprint, December 11, 2026, Theorem~A.
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf}{Manuscript};
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/383.md}{Lean formalization}.
+\bibitem{W}
+S.~S.~Wagstaff, Jr.,
+\emph{Algebraic factors of \(b^n-1\) and \(b^n+1\)---more than you might expect},
+lecture slides, Purdue University, March 5, 2016.
+\url{https://www.cs.purdue.edu/homes/ssw/aurif/mark.pdf}.
+\end{thebibliography}
+\end{document}

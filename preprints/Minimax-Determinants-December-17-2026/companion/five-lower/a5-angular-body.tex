@@ -1,0 +1,105 @@
+\section{An angular small-ball certificate in order five}
+\label{sec:a5-angular-certificate}
+
+Choose nine copies of \(1\) and sixteen independent \(U[-1,1]\) entries. A \emph{mask} \(S=(N_1,\dots,N_5)\) specifies the free column set \(N_i\) in each row. Write \(D_S\) for the determinant with that mask. The argument below refines the one-arrangement estimates on the masks satisfying
+\[
+ \left|\bigcup_{i\in I}N_i\right|\ge |I|+1
+ \qquad(\varnothing\ne I\subsetneq[5]).
+ \tag{A1}\label{eq:a5-strict-hall}
+\]
+The enumeration combines these refinements with the path and Schur bounds. It certifies the existential bound
+\[
+ a(5)>1.896\cdot10^{-16}.
+ \tag{A2}\label{eq:a5-peakedness-bound}
+\]
+In particular, the certificate does not specify sixteen witness entries.
+
+\subsection{The angular estimate}
+
+Let \(u\in S^4\). For row \(i\), let \(\rho_i(u,s)\) be the scalar density at \(s\) of its dot product with \(u\). Choose the root \(r\) of maximum free degree after transposing if the column maximum is larger than the row maximum, and let \(\pi_r(u)\) be its maximum scalar density. The centered free-row sum is symmetric unimodal, so the maximum is its centered value and does not depend on the deterministic shift. For a mask satisfying \eqref{eq:a5-strict-hall},
+\[
+  \Pr(|D_S|\le t)\le t\,A_S,\qquad
+  A_S=\int_{S^4}\pi_r(u)\prod_{i\ne r}\rho_i(u,0)\,dS(u).
+  \tag{A3}\label{eq:a5-angular-ineq}
+\]
+Here \(dS\) is unnormalized spherical surface area.
+
+To see \eqref{eq:a5-angular-ineq}, omit row \(r\) and call the resulting matrix \(B\). It has rank four almost surely: a full free matching exists by \eqref{eq:a5-strict-hall}, and one of its four-minors has a nonzero highest-degree matching monomial. Put \(V=\sqrt{\det(BB^{\mathsf T})}\) and take a unit normal \(x\). Conditioning on \(B\) bounds the desired probability by \(2t\,\mathbb E[\pi_r(x)/V]\). For the angular comparison, put a product approximate delta at \(Bu=0\) and integrate against \(\pi_r(u)\). For each full-rank \(B\), a neighborhood of zero has two sphere preimages
+\[
+ u=w\pm \sqrt{1-\|w\|^2}\,x,\qquad
+ w=B^{\mathsf T}(BB^{\mathsf T})^{-1}z,\quad z=Bu,
+\]
+with tangent Jacobian \(V\sqrt{1-\|w\|^2}\). The integral tends locally to \(2\pi_r(x)/V\). In the other order, row independence gives convergence to the product in \eqref{eq:a5-angular-ineq}, by continuity of the scalar row densities for almost every \(u\). For domination put \(m_i(u)=\max_{j\in N_i}|u_j|\): both the approximate-delta row expectations and the root peak are bounded by \(1/(2m_i(u))\). The product is integrable as shown by the ordered chart power count below. Thus Fatou in \(B\) and dominated convergence in \(u\) prove \eqref{eq:a5-angular-ineq}. The root peak is continuous locally at the two normals, since each root has at least two available cofactor coordinates nonzero almost surely. Indeed an available edge extends to a perfect matching under strict Hall, by deleting its row and column and using Hall; its cofactor polynomial is therefore nonzero.
+
+In each projective chart set the largest-magnitude coordinate to \(+1\), and write the other four as signed coordinates of magnitudes in \([0,1]\). Sign reversal accounts for a factor two. Row densities have degree \(-1\), and their total homogeneity cancels the sphere-chart Jacobian, so the integrand in \eqref{eq:a5-angular-ineq} becomes the product of the five scalar densities evaluated on these unnormalized coordinates. Sum over the five choices of largest coordinate and the sixteen sign choices.
+
+\subsection{Rational upper values on the grid}
+
+Subdivide each varying magnitude into \(L=8\) equal parts. In units \(1/(2L)\), a grid interval has lower endpoint \(2k\), midpoint \(2k+1\), and upper endpoint \(2k+2\). The chart's largest coordinate has all three values \(2L\). A cell is covered if in every row some free coefficient has positive lower endpoint; omitted cells are estimated in the next subsection.
+
+In a covered cell choose a free pivot of maximal lower endpoint \(a>0\), with upper endpoint \(b\). Let \(q\) be a lower bound on the magnitude of the signed fixed-row shift: take the magnitude of its signed midpoint sum, subtract the number of varying fixed coefficients, and truncate at zero. For the root peak put \(q=0\). Write \(S_-\) and \(S_+\) for the sums of the other free uniforms multiplied by their lower and upper coefficient endpoints respectively, and put \(F_-(y)=\Pr(S_-\le y)\). The row density is bounded throughout the cell interior by
+\[
+ \frac{L}{a}\bigl(F_-(q+b)-G(q-b)\bigr),\qquad
+ G(y)=
+ \begin{cases}
+   \Pr(S_+<y),&y\ge0,\\
+   \Pr(S_-<y),&y<0.
+ \end{cases}
+ \tag{A4}\label{eq:a5-row-grid}
+\]
+First condition on every free entry except the pivot. Increase the interval radius to \(b\), reduce the center magnitude to \(q\), and use the lower pivot coefficient in the density factor. For the CDF comparison, the centered interval mass of a sum of independent symmetric uniforms decreases when any nonnegative coefficient increases. Indeed with the other summands fixed in law, their symmetric unimodal distribution gives a centered interval probability decreasing with the magnitude of its translate; couple the magnitude of the remaining uniform as its coefficient varies. This gives the stated comparisons separately for the upper endpoint and for a lower endpoint of either sign. All actual nonpivot laws are continuous on covered cell interiors by \eqref{eq:a5-strict-hall}; boundaries have measure zero. When an endpoint coefficient list is all zero, its strict CDF is used at zero.
+
+For a nonempty list of positive integer coefficients \(v_1,\ldots,v_d\), \(d\le4\), the CDF at integer \(s\) is
+\[
+ \frac{\sum_{J\subseteq[d]}(-1)^{|J|}
+       [s+\sum_jv_j-2\sum_{j\in J}v_j]_+^d}
+      {d!\prod_j(2v_j)}
+\]
+on the support, and zero or one outside. This follows by inclusion--exclusion on the simplex intersected with the coordinate box. Remove zero coefficients before using the formula. Round the upper CDF up and lower CDF down to multiples of \(10^{-6}\). Then round each row-density upper value and every successive multiplication up to multiples of \(10^{-5}\). If \(I_S\) is the resulting integer sum over the covered cells of all charts and signs, their contribution is at most \(2 I_S/(10^5 8^4)\). The intermediate integer products in the CDF and grid arithmetic are below \(2^{53}\); the final rational tests use exact integers.
+
+\subsection{Boundary cells}
+
+In a chart sort magnitudes as \(y_1\le \cdots\le y_4\le y_5=1\), with the column order fixed. Let \(e_j\) count rows for which \(y_j\) is the largest free magnitude, and set \(d_j=j-\sum_{a\le j}e_a\) for \(j\le4\). By \eqref{eq:a5-strict-hall}, \(d_j\ge1\). The peak envelope is the monomial \(\prod_j y_j^{-e_j}\) after the common sign/density normalization. Its integral on this ordered sector is \(W=\prod_{j=1}^4 d_j^{-1}\): in the ratio variables \(y_j/y_{j+1}\) the normalized factors are independent \(\mathrm{Beta}(d_j,1)\). This also supplies the integrability used above.
+
+Put \(h=1/8\), let \(k\) be the earliest rank of any row maximum, and let \(\ell\) be the earliest such rank outside the root. The omitted cells in this ordered sector are \(y_k<h\). Write \(T_j\) for the survival at \(\log(1/h)\) of the sum of independent exponential variables with rates \(d_j,\ldots,d_4\), and \(T_5=0\). The part \(y_k<h\le y_\ell\) contributes at most \(W(T_k-T_\ell)\). On \(y_\ell<h\), the corresponding nonroot row has fixed entries at every coordinate of rank \(>\ell\). Nonzero density forces
+\[
+ \left|1+\sum_{\ell<j\le4}\varepsilon_jy_j\right|
+ \le \ell y_\ell .
+ \tag{A5}\label{eq:a5-boundary-slab}
+\]
+This is impossible at \(\ell=4\); at \(\ell=5\) the domain is empty. For \(\ell=3\), only the negative sign for \(y_4\) is possible, with \(y_4\ge1-3h\) and allowed interval length at most \(3y_3\). Integrating the monomial gives the cap
+\[
+ \frac{3(1-3h)^{-e_4}h^{d_3+1}}
+ {2(d_3+1)d_1d_2}.
+\]
+For \(\ell=2\), only signs \(+-\) and \(--\) for \(y_3,y_4\) are possible. In the first case \(y_3\le2y_2\), \(y_4\ge1-2h\), and the \(y_4\) interval has length at most \(2y_2\). In the second case \(y_4\ge(1-2h)/2\), and the length is at most \(4y_2\). Their combined averaged cap is
+\[
+ \frac{1}{4d_1}
+ \left[
+ \frac{2(1-2h)^{-e_4}h^{d_3+1}}{d_3+1}
+ +4\left(\frac{1-2h}{2}\right)^{-e_4}J
+ \right],
+\]
+where \(J=h^{d_2+1}/(d_2+1)\) if \(e_3=0\),
+\(J=h^{d_2+1}(\log(1/h)/(d_2+1)+(d_2+1)^{-2})\) if \(e_3=1\),
+and \(J=h^{d_3+1}/((e_3-1)(d_3+1))\) otherwise. These formulas follow by integrating \(y_3^{-e_3}\) from \(y_2\) to \(1\) and then integrating in \(y_2\); the factor \(1/4\) accounts for the signs. Take the smaller of this split bound and \(WT_k\). Each exponential survival is a sum of powers of \(h\) times polynomials in \(\log 8\), by convolving at most three exponentials. The verifier uses \(2.0794<\log 8<2.0795\), certified by a truncated geometric-logarithm series, with interval endpoints chosen according to the sign of each coefficient. Let \(B_S\) be the integer numerator after rounding the summed boundary cap upwards on scale \(10^6\).
+
+\subsection{The finite union}
+
+Write \(J_S/15288000\) for a fallback bound for
+\(\Pr(|D_S|\le t)/t\) at \(t=1896/10^{19}\), as proved in Section~\ref{sec:a5-fallback}. The use of \(J_S\) here is independent of the angular grid, and the strictly-Hall and other masks may both use this fallback. For a strict-Hall mask the new cap is
+\[
+ \frac{10I_S+2048B_S}{2048000000}.
+ \tag{A6}\label{eq:a5-grid-cap}
+\]
+Use its minimum with the fallback, and use the fallback alone otherwise. The ancillary program \texttt{verify_a5_angular.js} reconstructs the mask orbits, fallback numerators, grid sums, and boundary terms. The \(198\) mask orbits have labelled-mask weights summing to \(\binom{25}{9}\); \(93\) satisfy strict Hall. The angular grid improves \(88\) orbits, of aggregate labelled-mask weight \(1{,}150{,}350\). The exact weighted cap sum is
+\[
+  W_{\rm fin}=
+  \frac{227218081648188192000000}{31309824000000000}.
+\]
+A filled arrangement with distinct free labels has no nontrivial stabilizer under row and column relabeling and transpose. A nontrivial row/column relabeling fixes at most \(5(5-2)=15\) slots; a transpose-containing element fixes at most five. The sixteen singleton locations would all have to be fixed. Accordingly the small-ball union probability is at most
+\[
+ \frac{1896}{10^{19}}\frac{16!}{2(5!)^2}W_{\rm fin}
+ =\frac{499801673410447457709}{500000000000000000000}<1 .
+\]
+All free labels are distinct and different from \(1\) almost surely. The strict union inequality therefore gives \eqref{eq:a5-peakedness-bound}.

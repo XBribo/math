@@ -1,0 +1,356 @@
+% Compile with pdfLaTeX twice or run bash build.sh.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage[depth=3]{bookmark}
+\newcommand{\biblatin}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Span}{span}
+\newcommand{\R}{\mathbb R}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\mS}{m(S)}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\U}{\mathcal U}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\renewcommand{\labelitemii}{\ensuremath{\circ}}
+
+\hypersetup{pdftitle={Minimax Determinants under Entry Rearrangement},
+  pdfauthor={XBribo},pdfkeywords={determinants, rearrangements, minimax, second differences}}
+\setlength{\emergencystretch}{2em}
+\title[Minimax determinants]{\large Minimax Determinants under Entry Rearrangement}
+\author{XBribo}
+\date{December 17, 2026}
+\makeatletter
+\let\originaltitle\@settitle
+\let\manuscriptdate\@date
+\let\@date\@empty
+\def\shortauthors{Minimax determinants}
+\renewcommand{\@settitle}{%
+  \global\topskip18pt\relax\originaltitle
+  \begingroup\centering\normalfont\normalsize
+  Exact order three, bounds in orders four and five, and the first four critical break counts\par
+  \vskip6pt\large\authors\par
+  \vskip4pt\normalsize\manuscriptdate\par\endgroup}
+\let\@setauthors\@empty
+\g@addto@macro\@maketitle{\vskip-10pt}
+\makeatother
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\begin{document}
+\begin{abstract}
+Given \(n^2\) real numbers, we study the minimum absolute determinant over all rearrangements. We classify supports of the second differences of the sorted entries. At most \(n(n-3)\) breaks force a singular rearrangement, and the threshold is sharp. At each of the next four break counts we classify every support in every order. Beyond pure arithmetic rectangles, the third and fourth critical layers each contain a rank-three family with a common hinge. We determine \(a(3)=0.18591384905735\ldots\) exactly, prove \(a(4)\le2/25\), and obtain \(a(5)\le99/8000\) by paired averaging and \(a(5)\le261/26624\) by joint cofactor averaging.
+\end{abstract}
+\maketitle
+
+\section{Definitions and critical classification}\label{sec:intro}
+For a multiset \(S=\{x_1\le\cdots\le x_{n^2}\}\) in \([-1,1]\), write
+\[
+ m(S)=\min_{\pi}|\det A_\pi(S)|,\qquad
+ a(n)=\max_{S}m(S),\qquad
+ d_i=x_{i-1}-2x_i+x_{i+1}.
+\]
+Bacher asked for bounds on \(a(n)\) \cite{bacher}. We also ask when the break support \(\mathcal B=\{2\le i\le n^2-1:d_i\ne0\}\) alone forces \(m(S)=0\). Put \(C=n^2-2-|\mathcal B|\). A maximal run of \(g\) zero second differences defines a \emph{raw arithmetic block} of \(g+2\) labels. Blocks separated by one break share one endpoint.
+
+Let \(G\) count disjoint consecutive arithmetic triples chosen greedily from left to right. For intervals of equal length, choosing the earliest finishing interval is optimal. Write
+\[
+ k_j=n(n-3)+j,\qquad G<n\ \Longleftrightarrow\ \text{residual support}.
+\]
+A support is \emph{universally singular} if every realization has a singular rearrangement. It is \emph{generically nonsingular} if every rearrangement is nonsingular on an open dense subset of the admissible strictly increasing realizations.
+
+\begin{definition}\label{def:apertures}
+Write \(\A\) for the existence of \(p\) disjoint consecutive segments of length \(q\), each lying in a raw arithmetic block, with
+\[
+ 3\le p,q\le n,\qquad p+q=n+3 .
+\]
+These segments form a \emph{pure arithmetic rectangle}; any shared endpoint is used at most once. Let \(s\) be the number of center runs and \(x\) the number of shared endpoints. Put
+\[
+ U=C+2s-x.
+\]
+Here \(U\) counts the distinct labels in the raw arithmetic blocks. In the third and fourth critical layers, \emph{hinge saturation} means \(U=5(n-1)\) and \(n\ge5\).
+\end{definition}
+
+\begin{theorem}[The first two critical layers]\label{thm:classification}
+For every \(n\ge3\), \(|\mathcal B|\le n(n-3)\) forces \(m(S)=0\), and the threshold is sharp. At \(k_1,k_2\) a residual support is universally singular exactly when it satisfies \(\A\); all other residual supports are generically nonsingular.
+\end{theorem}
+\begin{theorem}[The third and fourth critical layers]\label{thm:layer34}
+For every \(n\ge3\), at \(k_3,k_4\),
+\[
+ \boxed{\ \text{universally singular}\ \Longleftrightarrow\ G\ge n\ \text{or}\ \A\ \text{or}\ (n\ge5,\ U=5(n-1))\ }.
+\]
+All other supports are generically nonsingular. Among residual supports, hinge saturation at \(k_3\) consists of two joined pairs of arithmetic triples and \(n-3\) isolated arithmetic quintets; at \(k_4\) it consists of three pairs and \(n-4\) quintets. Neither family contains a pure arithmetic rectangle.
+\end{theorem}
+
+\section{Proof of the structural classification}\label{sec:proofcore}
+\subsection{Threshold, label inventory, and sufficient conditions}
+For \(G\ge n\), use \(n\) triples in the first three columns, so \(C_1-2C_2+C_3=0\). Each greedy step consumes at most three centers, giving
+\[
+ |\mathcal B|\le n(n-3)\ \Longrightarrow\ C\ge3n-2
+ \ \Longrightarrow\ G\ge\lceil C/3\rceil\ge n .
+\]
+For sharpness, take \(k_1\) independent labels and an arithmetic tail of \(3n-1\) labels \(A+j\). In any layout, a maximum row--column matching \(M\) on the independent positions satisfies, by K\H{o}nig's theorem \cite{konig},
+\[
+ |M|\ge n-2,\qquad
+ \left[\prod_{e\in M}y_e\right]\det A_\pi=\pm\det T,
+ \qquad \dim T\le2.
+\]
+The remaining block has no independent variables. For \(A>(3n-2)^2\), every \(2\times2\) minor is nonzero:
+\[
+ (A+i)(A+j)-(A+k)(A+\ell)
+ =A(i+j-k-\ell)+ij-k\ell \ne0 .
+\]
+If the coefficient of \(A\) is zero, the constant term is still nonzero because the unordered offset pairs differ. Avoid the finitely many zeros of the layout polynomials and unintended second differences, then rescale.
+
+Let \(c\) count greedy windows crossing a break, with pattern \(101\) where \(1\) marks an arithmetic center. Counting window by window gives
+\begin{equation}\label{eq:inventory}
+ C\le3G-c,\qquad s\le G+c,\qquad x\ge c
+ \quad\Longrightarrow\quad U=C+2s-x\le5G.
+\end{equation}
+Equality requires each center run to meet just one window and forbids extra shared endpoints. Thus
+\[
+ U=5G\ \Longleftrightarrow\ \text{the blocks are isolated arithmetic quintets }(111)
+ \text{ or hinged quintets }(101).
+\]
+For residual supports with \(U=5(n-1)\), we have \(G=n-1\) and \(c=3(n-1)-C=j-1\). In each quintet, the entries in order have the form
+\begin{equation}\label{eq:hinge}
+ f(\ell)=\alpha+\beta\ell+\gamma(\ell-2)_+,
+ \qquad \ell=0,1,2,3,4.
+\end{equation}
+A straight quintet has \(\gamma=0\). The resulting \((n-1)\times5\) rectangle has rank at most three, whereas a pure arithmetic rectangle has rank at most two. Completing either rectangle gives
+\[
+ \rank A\le
+ \begin{cases}
+ 2+(n-p)+(n-q)=n-1,&\A,\\
+ 3+1+(n-5)=n-1,&U=5(n-1),\ n\ge5 .
+ \end{cases}
+\]
+A hinged quintet supplies at most one disjoint arithmetic triple. A segment of width \(q\ge4\) must come from an isolated quintet. There are at most \(n-3\) such quintets, fewer than the \(n-1\) or \(n-2\) required for \(q=4\) or \(5\).
+
+\subsection{Necessity: matching, centering, and rank constraints}
+In each connected chain of shared endpoints, express the labels linearly in a common translation and independent segment slopes. Each free label outside the chains has its own parameter. Put \(h=U-3n\). For a matching \(M\) in a layout \(A\), the complementary matrix \(A_{\overline M}\) satisfies
+\begin{equation}\label{eq:matching}
+ \left[\prod_{ij\in M}y_{ij}\right]\det A
+ =(-1)^{\sigma(M)}\det A_{\overline M}.
+\end{equation}
+A matching of size \(n-2\) leaves order at most two; independent slopes and label positions distinguish the minors. For smaller matchings, use a vertex cover. If the cover uses \(r\) rows and \(c\) columns, with \(q=r+c\), it covers at most \(nq-rc\) free cells. For an isolated free cell \(y_{ij}\) of the residual block,
+\[
+ \rank B\le t,quad \rank B_{\setminus j}=t
+ \quad\Longrightarrow\quad
+ e_i\in\operatorname{col}B
+ \quad\Longrightarrow\quad
+ \rank B_{\setminus i}\le t-1.
+\]
+The first implication follows by extracting the coefficient of \(y_{ij}\). Thus deleting its row or column reduces the rank bound. Counting arithmetic labels and using \eqref{eq:matching}, nonparallel covers and residual blocks of order at most three reduce to the rank-two purity criterion:
+\[
+ \text{rank-two arithmetic rectangle with side sum }n+3
+ \ \Longrightarrow\ \A
+\]
+This criterion uses the label budgets of the first four layers; see the companion proofs. In the absence of \(\A\), the remaining branch has high coverage \(h\ge n\) and a \(4\times n\) arithmetic tail \(B\).
+
+If \(B\) has symbolic rank at most three, extracting the common translation from its \(4\times4\) minors yields
+\[
+ B^{\circ}_{ij}=B_{ij}-B_{i1}-B_{1j}+B_{11},
+ \qquad 2\le i\le4,\ 2\le j\le n,
+ \qquad \rank B^\circ\le 2.
+\]
+Normalize a rank-two element to \(\operatorname{diag}(I_2,0)\) and write a second element as \(\left(\begin{smallmatrix}C&T\\ r&D\end{smallmatrix}\right)\). Comparing degrees in the \(3\times3\) minors yields
+\[
+ D=0,\quad rT=0,\quad rCT=0.
+\]
+If \(r=0\), there is a common left kernel. If \(\dim\Span r=1\), take \(r=(0,y)\); then \(T_2=0\) and \(C_{21}T_1=0\), giving a fixed right space or mixed compression. If the coordinates of \(r=(x,y)\) are independent, then \(T_j=t_j(-y,x)^{\mathsf T}\), and \(rCT=0\) gives at most one right direction or a three-dimensional alternating type.
+It suffices to test the following four types. Let \(S_0\) be the longest raw arithmetic block length, \(c_0\) the shortest selected complete block length, and \(\delta=n-c_0\).
+\begin{center}
+\small
+\begin{tabular}{@{}p{.25\linewidth}p{.63\linewidth}@{}}
+\toprule
+Centered matrix type & Test on the raw arithmetic paths\\
+\midrule
+Common left kernel & A zero-sum row contrast. A single-block triple yields \(n\) disjoint triples; a nonzero shift can repeat only along one raw segment.\\
+Fixed right space & A complete short block is absent from at least \(\delta\) columns. Repeating the same shift or four-point trace requires \(4\delta\le S_0\).\\
+Alternating type & The two end slopes give distinct rank-two directions. Collinearity puts disjoint end arms in one four-cell column; check the saturation boundary directly.\\
+Mixed compression & Two row contrasts share a parameter \(z\); an absent block fixes one root. A singleton occurs at most once off the root. The short-block test is often \(3\delta>S_0\).\\
+\bottomrule
+\end{tabular}
+\end{center}
+When the length inequalities alone do not suffice, use label occupancy and injectivity of projection. For example, at \(n=6\) each root occupies three columns and the relevant quintet has occupancy \((1,2,2)\) off the root. Let \(i\) be the singleton row and \(S\) the two doubly occupied rows. Equal column projections give
+\[
+ e_i-\mathbf1_S\in\Span(\mathbf1,u)
+ \ \Longrightarrow\ i\notin S,quad
+ S\text{ is the unique repeated level of }u.
+\]
+Both double occupancies use \(S\), and projection is injective on its two-row coordinate plane. The two columns would therefore reuse labels, a contradiction.
+
+\subsection{Window types and boundary cases}\label{sec:thirdcounterexample}
+Write a center-run length as \(3p+r\). A residual support at \(k_3\) has \(G=n-1\), and the last two slots of the greedy windows have a total deficit of two centers. The patterns \(100,101,110,111\) give
+\[
+\begin{array}{c|c|l}
+ &\text{Nonzero remainders; underlining joins endpoints}&\text{Universal singularity}\\ \hline
+ A &1&\A\ (q=5\text{ or }n)\\
+ B &2,2&\A\ (q=4\text{ or }n)\\
+ C &2,\underline{1,1}&\text{none}\\
+ D &\underline{1,2,1}&\text{none}\\
+ E &\underline{1,1},\underline{1,1}&n\ge5,\quad U=5(n-1)
+\end{array}
+\]
+The width \(q\) must satisfy Definition~\ref{def:apertures}; coincident widths at small orders count once. With \(\delta=n-c_0\), the matching reduction gives the following complete-resource counts and length tests.
+\[
+\begin{array}{c|c|l}
+ &\#\text{ complete resources}&\text{Short-block tests}\\ \hline
+ A/B&\ge5&\delta\ge n+1-s,\ S_0\le3(n-1-s)+5\\
+ C&\ge4&c_0\le x+4,\ \delta\ge2(n-s)+1\\
+ D&\ge4&\delta\ge n-x-3\ge2,\ S_0\le\tfrac32(n-x)-\tfrac52\\
+ E&\ge4&c_0\le x+3\quad(\text{nonsaturated})
+\end{array}
+\]
+Excess quotients of ordinary runs, special blocks, and labels deleted by the matching each remove at most one complete resource. Joining a shared-endpoint pair costs none. When the short-block tests fail in C or E, use independent intercepts, slopes, and end arms.
+At \(k_4\), \(G=n-2\) or \(n-1\). In the former case all windows are \(111\); in the latter the tail deficit is three, split as \(2+1\) or \(1+1+1\). Let \(\epsilon_i\) indicate that the preceding window takes the first slot of run \(i\). Then
+\[
+ \widetilde g_i=g_i-\epsilon_i,\quad
+ \epsilon_{i+1}=\mathbf1_{\widetilde g_i\equiv1\ (3)}
+           \mathbf1_{i\text{ and }i+1\text{ share an endpoint}},\qquad
+ G=\sum_i\Bigl\lceil\frac{\widetilde g_i}{3}\Bigr\rceil .
+\]
+In the nonsaturated high-coverage case \(G=n-1\), separate \(s\le n\), \(s=n+1\), and \(s=n+2\). For \(s\le n\), \(x\le n-6\) and at least four complete resources remain. With \(c\) counting \(101\) windows,
+\[
+ c_0\le x-c+5,\qquad
+ S_0\le \tfrac32(n-x)-7+3c,qquad
+ 3(n-c_0)-S_0\ge\tfrac32(n-x)-8>0.
+\]
+When many endpoints are shared, complete blocks are assembled from arithmetic quintets and clean \(101\) joins, with \(S_0\le8\). Let \(b_0\) count joined chains. The remaining inventories are
+\[
+\begin{array}{c|c|c|l}
+ &s&(c,b_0)&\text{Distinguishing inventory}\\\hline
+ X&n+1&(2,2)&\text{Two hinges and one arithmetic quartet}\\
+ Y&n+1&(3,2)&\text{A }(3,4,3)\text{ chain and one hinge}\\
+ Z&n+1&(3,3)&\text{Three hinges and one excess unit}\\
+ W&n+2&(3,3)&\text{Three hinges; nonsaturated }x\ge4.
+\end{array}
+\]
+If the short-block tests fail, use row and column contrasts from eight independent end arms. For \(n\ge11\), \(4(n-8)>S_0\). For \(n=6,7,8,9,10\), use, respectively, hinged-quintet occupancy, independent slopes, \(4\delta\ge12\), hinged nine-point end arms, and \(S_0=8\Rightarrow c_0=5\). At \(n=4\) the four saturated supports have three joined pairs of arithmetic triples and one free label; a \(5\times(n-1)\) rectangle does not fit. Extract the coefficient of the free cell. If the residual block \(B_0\) has rank two, \(r\operatorname{adj}(B_0)c=0\) forces one side to have rank two, requiring three four-term arithmetic segments. This is impossible, so all four supports are generically nonsingular.
+Each layout polynomial on an excluded support is thus nonzero. The complement of the finite union of its zero sets is open and dense.
+
+\section{Exact counts and proportions}\label{sec:enumeration}
+Let \(R_j\) count residual supports at \(k_j\) and \(G_j\) count the generically nonsingular ones among them. Let \(U_q\) count the pure rectangles of width \(q\) (coincident widths are counted once), and \(S_j\) count admissible hinge saturation.
+\begin{theorem}[Support counts]\label{thm:census}
+For \(j=3,4\),
+\[
+ S_j=\mathbf1_{n\ge5}\binom{n-1}{j-1}\binom{(n-2)^2}{n-1},
+ \qquad
+ G_j=R_j-U_4-U_5-U_n-S_j.
+\]
+The proportions for the first four layers are
+\begin{align*}
+ \frac{G_1}{R_1}&=\frac{1-e^{-2}}n-\frac{5/2+7e^{-2}}{n^2}+O(n^{-3}),&
+ R_1&=\binom{k_1+n-1}{n-1},\\
+ \frac{G_2}{R_2}&=\frac{1-e^{-2}}2+\frac{1-2e^{-2}}n+O(n^{-2}),&
+ R_2&=(2k_2+1)\binom{k_2+n-2}{n-2},\\
+ \frac{G_3}{R_3}&=\frac{3-e^{-2}}4+\frac{7-e^{-2}}{8n}
+       -\frac{37/16+95e^{-2}/48}{n^2}+O(n^{-3}),&&\\
+ \frac{G_4}{R_4}&=\frac{7-e^{-2}}8+\frac{11+5e^{-2}}{16n}+O(n^{-2}).&&
+\end{align*}
+\end{theorem}
+\begin{center}
+\begin{tabular}{@{}c rr rr@{}}
+\toprule
+ &\multicolumn{2}{c}{Third critical layer}&\multicolumn{2}{c}{Fourth critical layer}\\
+ \(n\)&\(R_3\)&\(G_3\)&\(R_4\)&\(G_4\)\\ \midrule
+ 3 &31&31&34&34\\
+ 4 &1016&896&1589&1554\\
+ 5 &41965&32200&90035&85945\\ \bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}[Counting formulas]
+Put \(g=n-1\), \(B=k_j\), \(m=n-j\), and \(N=B+m=n^2-2n\). Group the fourth layer by window count and the number \(0,1,2\) of tail completions:
+\begin{align*}
+ R_3&=\binom{N}{m}\left(2B^2-B+\frac{(B+1)(n-1)^2}{n-2}\right) &&(B=k_3),\\
+ R_4&=\binom{B+n-2}{n-2}
+    +\binom{2g}3\binom Ng
+    +\binom{2g-1}2\binom N{g-1}
+    +(2g-2)\binom{N+1}{g-1} &&(B=k_4).
+\end{align*}
+A saturated support has \(j-1\) hinged quintets, in \(\binom g{j-1}\) possible positions. The \(s=n+j-2\) runs leave \(\binom{B-s+2}{g}=\binom{(n-2)^2}{g}\) break allocations. A width-four rectangle has \(j-1\) rigid short runs; with \(D=B-n+3\), its count is
+\[
+ U_4=\mathbf1_{n\ge4}\binom D{j-1}[z^m]
+          \frac{(1-z^2)^{n-3}}{(1-z)^{B+1}}
+ \qquad(j=3,4).
+\]
+The dominant fourth-layer term is \(R_{4,0}=\binom{2g}{3}\binom Ng\), and
+\[
+ \frac{R_4}{R_{4,0}}=1+O(n^{-2}),\qquad
+ \frac{U_4}{R_4}=\frac18\left(1-\frac{11}{2n}+O(n^{-2})\right),\qquad
+ \frac{S_4}{R_4}=\frac{e^{-2}}8\left(1-\frac{5}{2n}+O(n^{-2})\right).
+\]
+In the fourth layer we also have
+\[
+ U_5=\mathbf1_{n\ge5}\binom{B-n+4}{n-2},\qquad
+ U_n=\mathbf1_{n\ge7,\ n\equiv1,2\ (3)}\binom{B-1}{3}.
+\]
+Hence \(U_5/R_4=O(n^{-4})\), and the full-width term decays faster than every fixed inverse power. For the third layer retain the quadratic term of the same coefficient extraction. The full width-five and full-width counts and the error estimates are given in the companion proofs. The table uses residual supports as denominators.
+\end{proof}
+
+\section{Finite-order results}\label{sec:bounds}
+\begin{theorem}\label{thm:finite}
+\[
+\begin{array}{c|l}
+ n&\text{Exact value or proved interval}\\ \hline
+ 2&a(2)=2\\
+ 3&a(3)=r_*=0.18591384905735\ldots\quad\text{(Theorem~\ref{thm:order3-exact})}\\
+ 4&2.1000407657953508\cdot10^{-5}<a(4)\le2/25\\
+ 5&1.896\cdot10^{-16}<a(5)\le261/26624
+\end{array}
+\]
+\end{theorem}
+The next sections give the candidates, their local structure, and the global bounds in order of increasing matrix size. The critical break counts retain the notation \(k_j\).
+
+\input{sections/order3.tex}
+\input{sections/order4.tex}
+\input{sections/order4-methods.tex}
+\input{sections/order4-final-extra.tex}
+\section{Order five: ordered pairing and joint cofactors}\label{sec:order5}
+\input{sections/a5-core.tex}
+\input{sections/a5-joint-core.tex}
+\input{sections/a5-structure.tex}
+\input{sections/general.tex}
+
+\appendix
+\input{supplements/a5-joint.tex}
+\input{supplements/a4-tzyx-correction.tex}
+\section*{Computational materials}
+The source package contains the replay scripts, exact certificate data, a build guide, and the companion proof volume.
+
+\section*{Declaration of generative AI use}
+Starting from the author's initial idea, ChatGPT (OpenAI) was used for
+exploratory mathematical discussions and to generate a preliminary draft.
+The author used this draft in writing the manuscript, with subsequent AI
+assistance for review of arguments, bibliographic checks, language editing,
+and proofreading. The author takes responsibility for the paper.
+
+\begin{thebibliography}{9}
+ \bibitem{bacher} R. Bacher, MathOverflow question 82721, 2011.
+ \url{https://mathoverflow.net/q/82721}.
+ \bibitem{orrick} W. Orrick, answer to MathOverflow question 82721, 2011.\par
+ \url{https://mathoverflow.net/a/84070}.
+\bibitem{konig} {\biblatin D. K\H{o}nig, \emph{Gr\'afok \'es m\'atrixok}},
+Matematikai \'es Fizikai Lapok \textbf{38} (1931), 116--119.
+ English translation: G. Sz\'arny\'as, \url{https://arxiv.org/abs/2009.03780}.
+\bibitem{atkinson} M. D. Atkinson, Primitive spaces of matrices of bounded
+rank. II, \emph{J. Austral. Math. Soc. Ser. A} \textbf{34} (1983), 306--315.
+ \url{https://doi.org/10.1017/S1446788700023740}.
+\end{thebibliography}
+\end{document}

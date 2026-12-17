@@ -1,0 +1,103 @@
+\section{Signed endpoint estimates for the order \texorpdfstring{\(TZYX\)}{TZYX}}
+\label{app:a4-tzyx}
+Let \(T\) be the narrowest quartet, of width \(m\), and let \(X,Y,Z\) have widths \(a,b,c\) and ordered exterior-gap ratios \(x\le y\le z\). Under the exceptional-branch entrance conditions in Section~\ref{order4:main}, set
+\[
+ \eta=2-a-b-c=m+G,quad H=\frac1{25abc},\quad K=\frac H{1-x},\quad P=2ax .
+\]
+The entrance estimates used below are
+\[
+\begin{gathered}
+ abc>.24,\quad .06\le m<.136,\quad a,b,c\in(.4,.93),\quad
+ a+b,a+c,b+c>1,\\
+ \eta<.136,\quad G<.076,\quad \eta+P<.152,\quad P<.092,\quad
+ K>.1479,\quad x+1-2z\le4(1/6-H).
+\end{gathered}
+\]
+Both outer gaps of \(Y\) are at least \(2Kb\), and all three gaps are at most \(.4084b\).
+
+\paragraph{Layout and signed cofactors.}
+For rows \(T,Z,L,B\), take the shortest \(T\) pair, the middle \(Z\) pair, the smaller outer \(X\) pair, and the larger outer \(X\) pair. The other two columns are
+\[
+\begin{array}{c|cccc}
+ &T&Z&L&B\\\hline
+ s&Z_1&T\text{ remaining smaller label}&T\text{ remaining larger label}&Y_4\\
+ v&Z_4&Y_1&Y_2&Y_3 .
+\end{array}
+\]
+Transform each pair to its mean \(p_i\) and full difference \(d_i\). Expanding along the difference column and choosing its signs independently gives \(m(S)\le\max_i d_i|C_i|\), where \(C_i\) is the row-deletion minor of \([s,p,v]\). The physical order gives
+\[
+ A=|Z_4|\le1-m-c\le.94-c,\qquad V=|Y_1|\le.6-m,\qquad Z_a=|p_Z|\le.94.
+\]
+\(s_Z\le s_L\le s_T<0\), \(p_T\le s_T\le p_Z<0\);
+Also \(p_L,p_B>0\) and \(0<s_B\le1-a<\min(.6,b)\).
+
+Delete one \(X\) row and denote the remaining one by \(X'\). With \(v_T=-A\) as reference, exact expansion gives
+\begin{align*}
+ C&=A(s_T-s_Z)(p_{X'}-p_Z)+A(s_{X'}-s_Z)(p_Z-p_T)
+         +(Y_1-Z_4)b_1+(v_{X'}-Z_4)b_2,\\
+ b_1&=s_{X'}p_T-s_Tp_{X'},\qquad b_2=s_Tp_Z-s_Zp_T\le0.
+\end{align*}
+The first two terms are nonnegative and \(|b_2|\le1\). For each surviving \(X'\), bound the positive and negative term sums separately:
+\[
+\begin{array}{c|cc|c}
+ X' & C^+\text{ upper bound} & C^-\text{ upper bound} &\text{Full gap upper bound}\\\hline
+ L&2(.54)\eta+.54m+2G<.373&G+.4084b<.456&.092\\
+ B&2(.54)\eta+.54(1+.6)+G<1.09&2G+.7042b<.808&.046
+\end{array}
+\]
+The two products are below \(.043\) and \(.051\).
+
+\paragraph{Deleting row \(Z\): use \(c\) for positive terms and \(b\) for negative terms.}
+Set \(\Delta s=s_B-s_L\), \(\Delta p=p_B-p_L\), and \(\Delta v=Y_3-Y_2\). Expansion gives
+\[
+ C_Z=\Delta p(v_Ts_L-s_Tv_L)
+     +\Delta s(p_Tv_L-v_Tp_L)
+     +\Delta v(s_Tp_L-p_Ts_L).
+\]
+The first bracket is nonnegative and at most \(K_1=\max(A,G+.4084b)\). The third is nonpositive with absolute value at most two. The positive part of the second is at most \(A+\max(0,A-.2958b)\); the negative part is at most \(.4084b\). Using \(\Delta s\le1.6\) and \(|\Delta p|\le a<.93\),
+\[
+ C_Z^+\le .93\max(A,.456)+1.6[A+\max(0,A-.11832)],\qquad
+ C_Z^-\le .93\cdot.54+3.6\cdot.4084b .
+\]
+Apply two different upper bounds:
+\[
+ d_Z\le\min\left\{.051,\space{}
+ \tfrac23c-\frac{.64}{(1.94-c)^2}, \tfrac23(1.94-b)-2\sqrt{\frac8{75b}}\right\}.
+\]
+The first is the global AM--GM bound. The second increases for \(c\le.6\). The third increases for \(b\le.6\) and decreases for \(b\ge.70\). The endpoint estimates are
+\[
+\begin{array}{c|rrrr}
+ c\text{ interval}&[.4,.5]&[.5,.55]&[.55,.6]&[.6,.93]\\\hline
+ d_Z\text{ upper bound}&.025&.036&.044&.051\\
+ d_ZC_Z^+\text{ upper bound}&.051023&.059140&.065242&.067462
+\end{array}
+\]
+\[
+\begin{array}{c|rrrrr}
+ b\text{ interval}&[.4,.5]&[.5,.6]&[.6,.70]&[.70,.75]&[.75,.93]\\\hline
+ d_Z\text{ upper bound}&.0363&.0502&.051&.046&.0391\\
+ d_ZC_Z^-\text{ upper bound}&.044915&.069495&.078100&.073825&.073099
+\end{array}
+\]
+All reported decimals are rational upper bounds. Comparisons involving radicals can be squared.
+
+\paragraph{Deleting row \(T\).}
+Relative to row \(Z\), set \(P_L=p_L-p_Z\), \(P_B=p_B-p_Z\), \(\ell=s_L-s_Z\), \(S=s_B-s_Z\), \(u=Y_2-Y_1\), \(w=Y_3-Y_2\), and \(s_a=|s_Z|\). Exact expansion gives
+\[
+ C_T=(VS-s_aw)P_L+s_a u(P_B-P_L)+(Z_a(u+w)-VP_B)\ell-Z_aSu.
+\]
+First combine \(VSP_L-Z_aSu\le S[V+Z_a(V-u)]\), then use \(S\le1.6\), \(\ell\le m\), \(u\ge.11832\), \(u,w\le.4084b\), \(u+w\le.7042b\), \(P_L,P_B\le1.94\), and \(|P_B-P_L|\le a\). With \(ab\le1.54^2/4\) and \(mb\le.111\), obtain
+\begin{align*}
+ d_TC_T^+
+ &\le \tfrac{1.6}{3}\cdot.136(1.0527792-1.94\cdot.136)
+     +\tfrac{.136}{3}\cdot.4084\frac{1.54^2}{4}
+     +\tfrac{.136^2}{3}\cdot.94\cdot.7042\cdot.93<.072,\\
+ d_TC_T^-
+ &\le\tfrac{.111}{3}\cdot.4084(1.94+.93+.94\cdot1.6)
+        +\tfrac{.136^2}{3}(.6-.136)\cdot1.94<.072 .
+\end{align*}
+Since \(d_T\le m/3\), all four cofactor products are below \(2/25\).
+\medskip
+
+\noindent
+The original exact coverage script remains the common replay for all six physical orders.

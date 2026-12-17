@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}p{.22\linewidth}p{.42\linewidth}p{.28\linewidth}@{}}
+\hline
+Least width \(m\) and branch & Layout or scalar condition & Exact replay\\ \hline
+\(m\le 1/50\) & Layout orbits on four consecutive labels; univariate quintic if no disjoint short pair & Two lists of \(6\) coefficients\\
+\(1/50<m\le3/50\) & Mean and pivot, then signed pairing with \(\Delta\le wD,\ s\le cD\) & Two lists of \(65\) coefficients\\
+\(m\ge3/50\), ordinary mask & Five cases by averaging; two by fixed signed convex combinations & Small shape tables; degree \(24\), \(20\,475\) simplex indices\\
+\(m\ge3/50\), exceptional, small reoriented mean & \(\mathcal K\le137/1000<\sqrt3(2/25)\), then permute narrowest quartet & Degree \(28\), \(4\,495\) simplex indices\\
+\(m\ge3/50\), large reoriented mean & Nonconsecutive pairs; signed estimates for six physical orders & Exact coverage and analytic refinement\\
+\hline
+\end{tabular}
+\caption{Coverage for \(a(4)\le2/25\). The ordinary masks, exceptional entrance, and middle-width branch require no adaptive width subdivision. The large reoriented mean branch retains the original exact replay.}
+\label{tab:a4-compact-coverage}
+\end{table}

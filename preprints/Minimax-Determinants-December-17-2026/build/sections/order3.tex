@@ -1,0 +1,141 @@
+\section{Exact order three: an equiactive candidate and global exclusion}\label{sec:order3-exact}
+
+For \(3\times3\) matrices, Costello first considered the case of five entries equal to \(1\). Orrick then gave a numerical candidate and four layouts attaining the same minimum \cite{orrick}. These layouts yield the algebraic equations for the candidate. An analytic neighborhood estimate and an integer certificate cover the full domain.
+
+\begin{theorem}[Exact order three]\label{thm:order3-exact}
+The exact value in order three satisfies
+\[
+ a(3)=r_*=0.185913849057346968\ldots,
+ \qquad r_*\in(0.18591384905,0.18591384906).
+\]
+In this interval, \(r_*\) is the unique root of
+\begin{align*}
+ P(r)={}&216r^8-9580r^7+175680r^6-1673856r^5+8834084r^4\\
+        &-31023416r^3+108437217r^2-194030208r+32514048
+\end{align*}
+
+\end{theorem}
+
+\subsection{Nine entries and four active determinants}
+Write
+\[
+ S_*=\{1,1,1,1,1,\ 1-a,\ 1-b,\ 1-c,\ 1-d\},
+ \qquad
+ (A,B,C,D)=(1-a,1-b,1-c,1-d).
+\]
+Here \(a,b,c,d\) are the distances of the four entries from \(1\). Take the following layouts:
+\[
+ \begin{array}{c@{\quad}c@{\quad}c@{\quad}c}
+ \begin{pmatrix}A&1&1\\1&B&C\\1&D&1\end{pmatrix}&
+ \begin{pmatrix}A&B&1\\1&1&C\\D&1&1\end{pmatrix}&
+ \begin{pmatrix}A&B&C\\D&1&1\\1&1&1\end{pmatrix}&
+ \begin{pmatrix}A&B&1\\1&1&C\\1&1&D\end{pmatrix}
+ \end{array}
+\]
+Near the candidate the determinant signs are \(-,+,-,-\), respectively. Their absolute values are
+\begin{align}
+ F&=-ab+ac+ad+cd-acd, & G&=-ac+bc+bd+cd-bcd,\notag\\
+ H&=d(b-c), & I&=(a-b)(c-d).\label{eq:order3-active}
+\end{align}
+
+For the exact coordinates of \(S_*\), put \(u=2-b\), \(t=c-d\). From \(G=H\) obtain \(a=b+ud\), and from \(I=H\) obtain \(b-c=ut\). Thus
+\begin{equation}\label{eq:order3-coordinate}
+ b=2-u,\qquad d=2-u-(1+u)t,\qquad c=d+t,\qquad a=(1+u)c .
+\end{equation}
+After substitution \(H=utd\) and \(F=H\) is equivalent to \(K=0\). Define
+\[
+ K=d(a+c-ac)-ut(a+d),\qquad
+ W=H_uK_t-H_tK_u .
+\]
+A stationary point of \(H\) on \(K=0\) satisfies \(K=W=0\). Take the unique solution in the closed box
+\begin{equation}\label{eq:order3-root-box}
+ (u,t)\in x_0+[-2\cdot10^{-14},2\cdot10^{-14}]^2,\qquad
+ x_0=(0.520015874758150,\ 0.444406012306411).
+\end{equation}
+Equation~\eqref{eq:order3-coordinate} now defines all nine entries exactly. The four entries distinct from \(1\), in increasing order, are approximately
+\[
+ -0.8983264606,\quad -0.4799841252,\quad -0.2488859440,\quad 0.1955200683 .
+\]
+
+Existence and uniqueness in the box follow by contraction. Write \(\Phi=(K,W)^{\mathsf T}\) and take the rational matrix
+\[
+ B_0=\begin{pmatrix}.341303&.732783\\-.779596&-.259116\end{pmatrix}.
+\]
+At \(x_0\) the residuals have absolute values less than \(2\cdot10^{-16}\) and \(8\cdot10^{-17}\). On the box, \(\|I_2-B_0D\Phi\|_\infty<10^{-4}\) and \(\|B_0\|_\infty<1.1\). Polynomial expansion suffices: on \([0,1]^2\), the second derivatives \((uu,ut,tt)\) of \(K,W\) are bounded in modulus by \((188,111,40)\) and \((2538,1226,408)\), respectively. Hence \(x\mapsto x-B_0\Phi(x)\) is a contraction of the box into itself.
+Interval substitution gives
+\[
+ 0.1859138490572716\le H\le0.1859138490574224.
+\]
+Put \(R(u,r)=\operatorname{Res}_t(K,H-r)/[-u^3(u+1)^2]\). In the box \(K_t\ne0\). Differentiate \(R(u,H)=0\) along \(K=0\); \(W=0\) gives \(R_u=0\). The elimination identity is
+\[
+ \operatorname{Res}_u(R,R_u)
+  =r^{10}(r^4-7r^3-17r^2+195r+343)^2P(r).
+\]
+The factors other than \(P\) are nonzero on the isolating interval. The endpoint signs of \(P\) differ and \(P'<0\) there, so the common value is \(r_*\).
+
+Now check \emph{all} layouts of the candidate. The four entries distinct from \(1\) can occupy \(9\cdot8\cdot7\cdot6=3024\) ordered sets of cells. Expanding their determinants, fixing signs in the root box, and merging identical polynomials gives \(42\) absolute-value polynomials. The four in \eqref{eq:order3-active} are in \((0.185,0.186)\); the other \(38\) are greater than \(0.252\), by rational interval substitution from \eqref{eq:order3-root-box}. Therefore \(m(S_*)=F=G=H=I=r_*\).
+
+\subsection{An upper bound on the full nine-dimensional neighborhood}
+Let \(q=(a,b,c,d)\) be the candidate and \(z\) the perturbation of the four distances. Put
+\[
+ \rho=\|z\|_\infty\le0.0033,\qquad
+ \Delta=\max\{|F-H|,\ |G-H|,\ |I-H|\}.
+\]
+Write \(z=\tau v+s\), where \(v\) is the tangent to the equiactive curve \(K=0\) parametrized by \(u\). Then \(\tau=-z_b\) and \(s_b=0\). Choose the positive weighted average \(L=\lambda_FF+\lambda_GG+\lambda_HH+\lambda_II\) with \(\sum\lambda_j=1\) and \(dL(q)=0\); its weights are approximately
+\[
+ (.04419266,.19337696,.17610386,.58632652).
+\]
+Let \(J=D_{(a,c,d)}(F-H,G-H,I-H)(q)\) and \(M=D^2L(q)\). Differentiation and rational intervals in the root box give
+\[
+\begin{gathered}
+ \min_j\lambda_j>.044,\quad \|J^{-1}\|_\infty<3.6,\quad
+ \|v\|_\infty<1.27,\\
+ \sum_{ij}|M_{ij}|<6,\quad
+ \|Mv\|_1<.8,\quad v^{\mathsf T}Mv<-.88 .
+\end{gathered}
+\]
+The quadratic remainders of the three differences are bounded by \(4.1\rho^2\); the cubic remainder of \(L\) is bounded by \(.24\rho^3\). The differences have zero directional derivative along \(v\), so
+\[
+ \|s\|_\infty\le3.6\Delta+14.8\rho^2,\qquad
+ \min(F,G,H,I)\le L-.044\Delta .
+\]
+Put \(e=\Delta/\rho\) for \(\rho>0\). If \(e\ge.226\), then
+\[
+ \frac{\min(F,G,H,I)-r_*}{\rho^2}
+ \le3+.24\rho-.044e/\rho<0 .
+\]
+For \(0\le e\le.226\), set \(s_0=3.6e+14.8\rho<1\). Using \(|\tau|\le\rho\) and \(|\tau|/\rho\ge(1-s_0)/1.27\), decompose the quadratic form to obtain
+\[
+ \frac{\min(F,G,H,I)-r_*}{\rho^2}
+ \le-.44\left(\frac{1-s_0}{1.27}\right)^2
+       +.8s_0+3s_0^2+.24\rho-.044e/\rho .
+\]
+The right side is nondecreasing in \(\rho\) and convex in \(e\). Substitution of \((\rho,e)=(.0033,0)\), \((.0033,.226)\) gives two strictly negative values.
+
+The five unit entries may move inward independently. For each active layout fix its sign and average over the \(5!\) permutations of these positions. At the candidate the five partial derivatives agree and each exceeds \(.1859/5\). In the radius-\(.0033\) neighborhood each cofactor varies by at most \(4(.0033)\) and the determinant by at most \(18(.0033)\). Thus the partial derivatives stay positive and the signed determinants keep their signs. Returning the five entries to \(1\) increases each average. The actual minimum is at most any of these averages, so the local bound holds in all nine coordinates.
+
+\subsection{Global exclusion: 5,040 layout types and a rational box certificate}
+Divide a nonzero input by an entry of largest absolute value. This sets one label to \(1\) without lowering the objective. Sort the remaining eight labels in decreasing order. Fix label \(0\) in the upper left corner, then quotient by swaps of rows \(2,3\), swaps of columns \(2,3\), and transposition. Each labeled orbit has size \(2\cdot2\cdot2=8\), leaving
+\[
+ 8!/8=5040
+\]
+representatives. The labeled reduction also applies when numerical entries coincide.
+
+The certificate splits boxes recursively on the grid \(2^{-24}\mathbb Z\). Choose a longest coordinate interval. For a consecutive run of coordinates with that interval, split at the midpoint and enumerate all possible lengths of the prefix above it. Closed child boxes include equality. There are two types of leaves:
+\begin{enumerate}
+ \item A representative layout is provided. If \(|\det|\le0.18591384905<r_*\) at all \(2^8\) vertices, separate affinity in each input makes every interior value a convex combination of vertex values.
+ \item The whole box is contained in the analytic neighborhood. The verifier compares integers using radius \(.00329\) and a rational center, allowing for center rounding.
+\end{enumerate}
+For an integer corner matrix \(M\) obtained by scaling by \(Q=2^{24}\), the first test is
+\[
+ 10^{11}|\det M|\le18591384905\,Q^3 .
+\]
+The independent verifier reconstructs the branches from the root box, checks all corners, and rejects missing or extra data. The certificate has \(10\,955\,801\) nodes, \(7\,143\,037\) determinant leaves and \(2\,760\) analytic-neighborhood leaves. Replay:
+\begin{verbatim}
+gzip -dc verification/certificate.tree.gz > certificate.tree
+c++ -O3 -std=c++17 verification/verify_a3.cpp -o verify-a3
+./verify-a3 certificate.tree
+\end{verbatim}
+Every normalized input has \(m(S)\le r_*\); the construction \(S_*\) attains equality.
+
+Two reductions close the order-three argument: three active equalities reduce the four free distances to a curve, and the global search has eight ordered coordinates and 5,040 layout representatives. In order four, fixing just one label already leaves \(15!/[2(3!)^2]=18\,162\,144\,000\) labeled representatives. Both the local active geometry and the global exclusion require more structure.

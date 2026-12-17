@@ -1,0 +1,123 @@
+\section{Analytic fallback coefficients}
+\label{sec:a5-fallback}
+
+This section proves the fallback coefficients \(J_S/15288000\) used in the finite union. All free entries in a fixed arrangement are independent \(U[-1,1]\), and all frozen entries are \(1\). Every bound is a bound on \(\Pr(|D_S|\le t)/t\) at \(t=1896/10^{19}\), unless stated for all \(t>0\). We take the smallest eligible bound. A deletion bound used below needs only \(1+\log(1/t)<39\); the verifier checks this by the Taylor sum for \(e^{38}\).
+
+\subsection{Paths and terminal variables}
+
+If \(X\) is uniform on an interval of length two, \(|aX+b|\) stochastically dominates \(|a|U\), where \(U\) is uniform on \([0,1]\). Consequently, conditioning off a row and choosing a free pivot with the larger of two cofactor magnitudes gives a determinant small-ball slope at most the expectation of the reciprocal of that larger magnitude.
+
+For an order-\(m\) alternating free path \(v_{-m+1},\ldots,v_{m-1}\), with unused opposite-side vertex \(w\), expand at \(v_0\) along the two path edges. At stage \(j\) the two sibling minors have common vertices except for \(v_j\) and \(v_{-j}\). Their free private pivots \(v_jv_{j+1}\) and \(v_{-j}v_{-j-1}\) are absent from the other minor. Conditional stochastic domination gives one independent uniform magnitude factor on each side, times the two next minors, interchanged. This iteration is a bound against coordinatewise decreasing tests of the magnitudes: apply the conditional bound to the private variables and use new independent uniform factors at each stage. No assumption of independence of the original sibling minors is needed. At the last stage the two entries at \(w\) are independent if free, and otherwise are \(1\). If \(h_\pm\) records whether the respective endpoint-to-\(w\) entry is free, the two products have \(m-2+h_+\) and \(m-2+h_-\) uniform factors. The mean reciprocal maximum of two independent products with factors of lengths \(d,e\) is \(\binom{d+e}{d}\): take negative logarithms and integrate the product of the two gamma survival functions. In particular the \(h=h_++h_-=1\) slopes are \(35\) in order five and \(10\) in order four.
+
+When \(h=0\), keep the last \(2\times2\) minors intact. Each is a difference of its outer path entry and the cross entry in the same column; they share only fixed cells, so the terminal magnitudes are independent. A fixed cross yields \(2U\); a free cross yields \(2T\), where \(T\) has density \(2(1-t)\) on \([0,1]\). The latter law is that of the minimum of two \(U[0,1]\) variables. Divide the terminal products by \(2\) and take negative logarithms; the two types give \(\mathrm{Gamma}(m-2,1)\) and \(\mathrm{Gamma}(m-2,1)+\mathrm{Exp}(2)\), the summands in the second law independent. For order five the respective survivals are
+\[
+ e^{-s}(1+s+s^2/2),\qquad e^{-s}(2+s^2)-e^{-2s};
+\]
+for order four they are \(e^{-s}(1+s)\) and \(2se^{-s}+e^{-2s}\). If \(S_1,S_2\) are the survivals, the slope is bounded by
+\(\tfrac12(1+\int_0^\infty e^s S_1(s)S_2(s)\,ds)\). Elementary integrals give
+\[
+\begin{array}{c|ccc}
+m&\text{zero free crosses}&\text{one free cross}&\text{two free crosses}\\
+\hline
+5&10&209/16&209/12\\
+4&3&31/8&31/6 .
+\end{array}
+\tag{F1}
+\]
+
+If no order-five path exists, the census selects a free entry whose complementary order-four mask has a path, first minimizing \(h\) and then free crosses, whenever possible. Conditioning the free pivot gives the factor \(1+\log(1/t)<39\) on any order-four slope \(C\ge1\): the resulting probability bound is
+\(\int_0^1\min(1,Ct/u)\,du\le Ct(1+\log(1/t))\).
+The only masks not covered in this way, up to row/column permutations and transpose, have row bit masks \((0,15,15,15,15)\) and \((3,3,3,31,31)\), where a set bit denotes a free cell; this is tested by the verifier. In the first, subtract the all-ones row and expand at the fixed column. The dense \(4\times4\) residual entries are independent uniforms on \([-2,0]\). In the path argument their terminal magnitudes are \(2U\) on both sides, so the dense path slope is \(20/2=10\). In the second, subtract the third of the first three rows from the preceding two and expand along their two free columns. The determinant magnitude factors into two independent three-row affine factors, each with one row of ones and two independent uniform rows. The first factor is the determinant of the two-column differences, equivalently a three-row affine factor after transposing. The slope of each factor is at most \(\mathbb E[1/\operatorname{range}(X_1,X_2,X_3)]=3/2\), by choosing the largest pivot cofactor in a free row; the range density is \(3w(2-w)/4\) on \([0,2]\). The product slope is thus bounded by \((9/4)(1+\log(1/t))\le(9/4)39\).
+
+\subsection{The order-five paired path with \(h=0\)}
+
+Write the path as \(R_0,C_0,R_1,C_1,R_2,C_2,R_3,C_3,R_4\), with unused column \(w\). After expansion in \(R_2\), the sibling order-four minors have common columns \(C_0,C_3,w\) and private columns \(C_2,C_1\), respectively. In these private columns the designated free pivots are at \(R_3,R_1\). The only optional upper pivots used are \((R_1,C_2)\), \((R_3,C_1)\); let \(u_i\) indicate them, and \(u=u_1+u_2\). The two lower minors then have private rows \(R_1,R_3\), common rows \(R_0,R_4\), and columns \(C_0,C_3,w\). Their designated pivots use \(C_0,C_3\), with optional lower cross pivots at \((R_1,C_3),(R_3,C_0)\), indicators \(b_1,b_2\). Let \(w_i\) indicate that the \(i\)-th private row is free in \(w\).
+
+Each upper or lower pair uses disjoint private random groups after common data are conditioned. At either level a single optional pivot replaces that side's selected cofactor by the larger of the two \emph{available} corresponding cofactor magnitudes; then both sides acquire independent uniform factors by stochastic domination. Monotonicity of the reciprocal-max functional in the cofactor magnitudes allows this replacement even when both sides deliberately use the same maximum. The two lower terminal scales are the independent magnitudes in (F1). If both exterior cross entries \((R_0,C_3),(R_4,C_0)\) are fixed, they are iid \(2U\); otherwise both stochastically dominate iid \(2T\). Only in the former case use the \(w_i\) options.
+
+For given lower scales \(A,B>0\), put \(M=\max(A,B)\), \(\lambda=\log(M/\min(A,B))\). Let \(K_u\) be the bound obtained after the lower uniform factors, any optional upper maxima, and the two final uniform factors. If only the first side has an upper alternate, the exact formulas are
+\[
+\begin{aligned}
+ K_0(A,B)&=(6+3\lambda+\lambda^2/2)/M,\\
+ K_2(A,B)&=(4+2\lambda)/M,\\
+ K_1(A,B)&=
+ \begin{cases}
+ (5+3\lambda+\lambda^2/2)/A,& A\ge B,\\
+ (5+2\lambda)/B,& A\le B .
+ \end{cases}
+\end{aligned}
+\tag{F2}
+\]
+For \(K_0\) integrate the two product-uniform CDFs against \(ds/s^2\). In the ranges below the smaller scale and between the two scales their contributions multiplied by \(M\) are \(5+2\lambda\) and \(\lambda+\lambda^2/2\), with the range above \(M\) contributing \(1\). With two alternates one conditions on the common maximum of the lower pair; its subsequent inverse-max factor is \(2\), giving \(K_2\). With one upper alternate and lower draws \(x,y\), the remaining expectation is \(2/y\) if \(x\le y\), and \((2+\log(x/y))/x\) otherwise; integrate first in \(x\), then in \(y\) on the rectangles of lengths \(A,B\). These arguments also show coordinatewise monotonicity.
+
+The corresponding terminal tables, indexed by number \(u\) of upper alternates and number \(l\) of lower crosses, are
+\[
+ F=\begin{pmatrix}10&8&6\\8&8&5\\6&5&4\end{pmatrix},
+ \qquad
+ 48F_T=\begin{pmatrix}836&658&480\\666&658&400\\496&408&320\end{pmatrix}.
+ \tag{F3}
+\]
+For completeness their evaluation reduces to the one-stage reciprocal maximum with no alternates (respectively \(3,31/6\) on iid \(2U,2T\) terminals), the two-stage no-alternate values in (F1), and \(\mathbb E[1/\max(a,b)]=1,5/3\) respectively on the terminal pair. A full alternate at the lower stage shares \(\max(a,b)\), leaving the upper one-stage expectations \(6,5,4\) for \(u=0,1,2\); at the upper stage it doubles the one-stage lower expectation. For a single alternate at either stage separate the unchanged half of the exchangeable input and the changed half in which the two selected coefficients agree. With \(u=l=1\) the loose table ignores one alternate; instead the verifier uses the following orientation-sensitive correction. With terminal scales \(a,b\) let \(I_j=\mathbb E[(\log(a/b))^j/a\,;\,a\ge b]\). From (F2), a same-side pair of alternates gives \(10I_0+3I_1+I_2/2\); opposite sides give \(10I_0+2I_1\). For iid \(2U\), \(I_j=j!/2\), giving \(7,6\). For iid \(2T\), substitution \(a=2x,b=2xr\) gives \(I_j=j![1-(3\cdot2^{j+1})^{-1}]\), hence \(289/24,61/6\). We call these the oriented values of (F3).
+
+When both exterior crosses are fixed, the extra lower cofactor at \(w\) has magnitude \(g=a+b-ab\) on \(a,b\sim U[0,2]\). In either ordering put \(m=\max(a,b)\), \(r=\min(a,b)/m\) and \(q=g/m=1+r(1-m)\). Normalizing by \(m\) leaves ordered integration measure \(dm\,dr/4\) for the homogeneous reciprocal integrals. On \(m\le1\) one may treat each \(w_i\) as a further lower cross, so the first baseline is the half-sum of the oriented \(F\) with original and augmented lower options. The verifier then subtracts these valid gains:
+\begin{enumerate}
+\item On \(m\le1\), two \(w\) pivots give improvement \((6-u)(1-1/q)\). With only one \(w\), that side's scale increases \(1\) to \(q\) while the other is at most \(1\). Writing (F2) as \(P(\lambda)/M\), its negative derivative in \(M\) is \((P-P')/M^2\). Thus the gain is at least \(C(1-1/q)\), where \(C=3\) for \(u=0\), \(2\) for \(u=2\), and for \(u=1\) it is \(2\) if the enlarged side has the upper alternate and \(3\) otherwise. For both \(w\) pivots set \(C=6-u\). Under uniform \(r,1-m\in[0,1]\), Jensen with weight \(r(1-m)\) gives \(\int(1-1/q)\ge 9/52\) (first two moments \(1/4,1/9\)). Both orders together yield gain \(9C/104\).
+\item On \(m\ge1\), restrict to \(r\le1/2\). If the side with the smaller original terminal coefficient has a \(w\) pivot and no lower cross, its normalized scale increases from \(r\) to \(q\ge1-r\), while the maximum stays \(1\). The derivative \(P'\) in (F2) is at least \(C'=3\) for \(u=0\), \(2\) for \(u=2\), and for \(u=1\) is \(3\) if the other (larger) side has the upper alternate and \(2\) otherwise. This yields gain \(C'/6\) for this ordering from \(\int_0^{1/2}\log((1-r)/r)\,dr=\log2>2/3\) and weight \(1/4\). The two side tests refer to disjoint orders.
+\end{enumerate}
+Thus on scale \(312\), subtract \(27C\) and \(52\) times the sum of the applicable \(C'\) from \(156\) times the sum of the two oriented table entries. With one or two exterior crosses free, use the oriented \(F_T\) and ignore \(w\).
+
+\subsection{Centering two free terms}
+
+For independent \(X,Y\sim U[-1,1]\), \(|aX+bY+c|\) stochastically dominates \(|aX+bY|\), which itself increases stochastically with \(|a|,|b|\). Both facts follow from symmetry and unimodality of centered uniform convolution, by conditioning one term for the monotonicity in its scale. Hence both available terms may be kept in a private group. The other free coordinates can be conditioned as offsets; the two groups at each stage retain the private-group independence above.
+
+For \(0\le r\le1\) write \(F_r\) for the CDF of \(|X+rY|\) and \(F_0(s)=\min(s,1)\) on \(s\ge0\). Their difference is \((r-|s-1|)^2/(4r)\) on \([1-r,1+r]\) and zero otherwise. Define
+\[
+ \delta_1(r)=\int_0^\infty (F_0-F_r)F_0\frac{ds}{s^2},
+ \qquad
+ \delta_2(r)=\int_0^\infty(F_0^2-F_r^2)\frac{ds}{s^2}.
+\]
+These are inverse-max gains when one or both final normalized uniform factors are replaced by two-term convolutions; a smaller-scale unchanged factor only increases its CDF. Since \(F_r\ge (1-r/4)F_0\), direct integration gives
+\[
+ \delta_1\ge5r^2/48,\qquad
+ \delta_2\ge(7/4)\delta_1,\qquad
+ \int_0^1\delta_1(r)\,dr>1/19.
+ \tag{F4}
+\]
+For the last inequality, splitting at \(s=1\) gives \(\delta_1=r^2/4\) times the sum of
+\(\int_0^1 z^2/[1-r(1-z)]\,dz\) and \(\int_0^1(1-z)^2/(1+rz)^2\,dz\).
+Jensen with weights \(r^2,z^2\) or \(r^2,(1-z)^2\) yields
+\(\int\delta_1\ge [16/13+(16/19)^2]/36>1/19\).
+
+For upper alternates, conditional on lower scales \(A,B\), the two lower draws have independent uniforms of scales \(A,B\). If \(M_1\) is their maximum and \(R\) their min/max ratio, then
+\(\mathbb E[\delta(R)/M_1]\ge2\int_0^1\delta(r)\,dr/\max(A,B)\):
+on each ordering the radial interval length after cancellation of the Jacobian is at least \(\min(A,B)\). Thus upper gains for \(u=1,2\) are at least \(0.10,0.18\) divided by the larger lower scale. Its reciprocal expectation is at least \(1\) for fixed exterior crosses without \(w\) options, at least \(0.9\) with one or more \(w\) options by Jensen on \(q^{-1}\) on the lower half, and \(5/3\) for the beta surrogate. With both upper and both lower crosses, use the better concurrent gain. If \(M_0\) is the terminal maximum, normalized lower convolution has density at least \(1-s/2\) on \([0,1]\). Two independent such lower outputs therefore give
+\[
+ \mathbb E[R^2/M_1]\ge\frac{2}{M_0}\int_0^1
+ \frac{1-y/2}{y^3}\int_0^y (1-x/2)x^2\,dx\,dy
+ =\frac{5}{12M_0}.
+\]
+The combined gain is at least \(\bigl(2\delta_2(r)+175/2304\bigr)/M_0\). For fixed crosses average using the uniform ratio and (F4), giving \(0.25\) with no \(w\) option. With \(w\) use it only on \(m>1\), where \(w\) cannot exceed the old max, and use the ordinary upper gain on the other half, giving \(0.25/2+0.18\cdot0.4=0.197\). For beta terminals the ratio density weighted by \(1/M_0\) is \(2(1-r/3)\); hence the double-level gain exceeds \(0.37\). These values replace rather than supplement the ordinary upper gain.
+
+If \(u=0\), a lower convolution is followed by an extra uniform factor. With \(G_r(s)=\int_0^1 F_r(s/v)\,dv\), change variables in \(\int(G_0-G_r)G_0\,ds/s^2\). The resulting inner weight \(\int_0^1G_0(vz)\,dv/v\) equals \(z(2+\log(1/z))\) for \(z\le1\), and \(2+\log z\) for \(z\ge1\), so is at least \(2F_0(z)\). The gain is at least \(2\delta_1(r)/M_0\) for one lower convolution, and \(2(7/4)\delta_1(r)/M_0\) for two (since \(G_r\ge3G_0/4\)). For fixed crosses without \(w\) this gives \(0.10,0.18\) for one and two lower crosses. With \(w\), take these gains only on \(m\ge1\), and on \(m\le1\) use the \(w\) term on the side with the larger original terminal coefficient whenever available. Its two coefficients can be \(q\) and \(1\), in normalized units, and its gain is at least \(5/(24q^3)\). One ordering's weight \(1/4\) and Jensen give \(2/75\) for each eligible \(w_i\). For the beta surrogate the weighted angular density is at least \(4/3\), yielding conservative \(0.14,0.24\).
+
+These rational gains are precisely the integer adjustments in the verifier: fixed-cross coefficients use scale \(312000\), while beta coefficients use scale \(1200\) and also allow the unmodified terminal bound (F1) when smaller. The verifier first minimizes \(h\), then the exterior-cross count to choose the cohort, testing all eligible path orientations inside that cohort. In the beta cohort it may use either positive exterior-cross count.
+
+\subsection{Schur estimates}
+
+A fixed \(1\) pivot gives, after conditioning the exterior row and column, an order-four residual with independent translated free uniforms and deterministic shifts. Its determinant small-ball probability is bounded above by that of the centered residual. Indeed condition the other rows: the current row gives a symmetric unimodal centered scalar linear form plus a fixed offset; centering the row increases the zero-centered interval mass. Repeat row by row. This also centers residual frozen slots at zero. For any centered mask of order \(m\) satisfying strict Hall, the coarea envelope in the angular proof (with \(m\) in place of five) yields slope
+\[
+ C(S)=\sum_{\pi\in\mathfrak S_m}
+       \prod_{k<m}\bigl[k-\#\{i:N_i\subseteq\pi([k])\}\bigr]^{-1}.
+ \tag{F5}
+\]
+Here the peak envelope for all rows is integrated by the ordered chart ratio variables. The exact order-four program computes (F5) for each eligible residual, with common denominator \(12\), and takes the best fixed pivot.
+
+For a \(2\times2\) crossed pivot, whose two free entries and two fixed \(1\)'s each occupy opposite corners, Schur yields a translated order-three residual and determinant multiplier \(g=1-XY>0\), with \(X,Y\) independent \(U[-1,1]\). Its inverse mean is \(\pi^2/8<121/98\), by averaging signs, expanding \(1/(1-X^2Y^2)\) and summing the reciprocals of odd squares. It is enough to prove each residual slope uniformly in all translations before taking this expectation.
+
+For nine, eight, seven, or six free residual entries with every row and column degree at least two, the missing positions form a matching; (F5) gives \(3,4,5,6\), respectively. Indeed the first denominator in each column order is \(1\), and the second is \(2\) except when the two-column prefix is a row neighborhood, when it is \(1\). The six-free rational slope \(6\pi^2/8<7.41\) is valid in particular by rowwise centering.
+
+For the sharper eight- and seven-free crossed-pivot estimates, expand at a completely free residual row and take the maximum \(M\) of its three cofactor magnitudes. The cofactors are the three wedges of the two-dimensional columns in the other rows. Each free column component is a translated uniform. For each fixed pair of columns the sublevel \(\{M\le s\}\) for the remaining column is an origin-symmetric convex intersection of strips, or empty. Its intersection with a translated square is maximized by centering: take the midpoint of opposite reflected intersections and use Brunn--Minkowski. For a translated axis segment, the centered parallel slice of the strip intersection has maximal length by the same midpoint argument in one dimension, and its interval is centered. Sequentially center each independent column; this bounds \(\mathbb E[1/M]\) by its centered value.
+
+With at least eight residual free slots the other two rows have two square columns and a square or axis segment. Condition one coordinate of the third column when needed, so it is a translated axis segment; the preceding centering argument then removes that translation. In the centered model put \(Z=\max(|Y_1|,|Y_2|)\), \(r=\min(|Y_1|,|Y_2|)/Z\) from the square columns' coordinates perpendicular to the segment. Then \(\mathbb E[1/Z]=2\), \(r\) is iid uniform independently of \(Z\), and the normalized wedge maximum is \(\max(|U|,|X-rY|)\) in law with iid \(U,X,Y\sim U[-1,1]\). Its inverse-max mean is \(2-\delta_1(r)\). Thus the final slope is \(< (74/19)\pi^2/8<4.81\). With seven free slots whose two anchors differ in both row and column, the centered other two rows give two perpendicular axis segments and one square. With four independent absolute uniform coordinates \(R,S,A,B\) the wedge maximum is \(\max(RS,RB,SA)\). On \(R\ge S\) its conditional inverse mean is \((2-R+\log(R/S))/R\); integrate its CDF on the intervals \(RS\le t\le S\) and \(S\le t\le R\). Integrating in \(R,S\) with the two orientations gives mean \(5\), hence slope \(<5\pi^2/8<6.2\). This proof uses precisely the stated distinct-row and distinct-column hypotheses.
+
+Together the path, deletion, and Schur estimates prove all the fallback numerator recipes. The common integer scale \(15288000\) accommodates the path scale \(312000\), the crossed-pivot factor \(121/98\), and the order-four slopes on denominator \(12\). The program's exact fallback sum before the angular refinement is \(154350860275200/15288000\); no higher numerical claim from the preceding version of the manuscript is needed.

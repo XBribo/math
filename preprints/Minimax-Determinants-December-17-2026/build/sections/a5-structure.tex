@@ -1,0 +1,59 @@
+% v11 main-ready.
+\subsubsection{Same-direction pairing and near-duplicate stability}\label{a5structure:main}
+The global bound is \(261/26624\approx0.009803\). Here we give stronger shape-dependent bounds and a near-equality criterion. Retain the five sorted quintets, folded singletons, and joint averages of \eqref{a5joint:expand}. Let \(t_1\ge\cdots\ge t_5\) be the decreasing \(|a_i|\) and put \(t_6=0\).
+
+\paragraph{Same-direction quintets.}
+Write the normalized oriented gaps as \((a,b,c,d)\), with \(b+d\le1/2\). Let \(K\) count quintets arranged with \(b\le d\), the rest with \(d\le b\); ties permit either. Number the normalized vertices from \(0\) as in \eqref{a5joint:vertices}. The two classes are \(\{0,1,2,3,4,5\}\) and \(\{1,6,7,8,9,10\}\). For fixed \(K\), the same sign law gives maxima \(M_j^{(K)}\) at each signed layer. For the two common-direction cases:
+\begin{equation}\label{a5structure:pure}
+\begin{array}{c|rrrrrr}
+K\backslash j&0&1&2&3&4&5\\ \hline
+0&0&32&64&64&65&65\\
+5&0&32&64&64&64&64
+\end{array}
+\qquad\text{(units of \(1/256\))}.
+\end{equation}
+The script \texttt{verification/verify\_a5\_branches.js} checks \(3003\) unordered vertex quintets, \(243\) signed weight vectors, and \(16\) sign representatives. A quintet with \(\ell\) first-class-only vertices and \(h\) copies of the shared vertex \(1\) contributes precisely to \(\ell\le K\le\ell+h\). Summing the layers with \(t_1+t_2\le1/16\) and \(t_4\le1/32\) gives
+\begin{equation}\label{a5structure:pure-bound}
+ K=0:\quad m(S)\le\frac{t_1+t_2}{8}+\frac{t_4}{256}
+ \le\frac{65}{8192}<0.008,\qquad
+ K=5:\quad m(S)\le\frac{t_1+t_2}{8}\le\frac1{128}.
+\end{equation}
+In particular, if the four gaps of each consecutive quintet are monotone, take \(K=0\), even if the directions differ by group. For gaps \(g_1\le g_2\le g_3\le g_4\), fold from the larger end to get pair gaps \(g_3,g_1\); for decreasing gaps fold from the smaller end to get \(g_2,g_4\). Both permit \(d\le b\).
+
+\paragraph{Near-duplicate criterion.}
+Let \(\beta_k(S)\) be the minimum largest within-pair gap over all choices of \(k\) disjoint labeled pairs in \(S\). Distinct occurrences of an equal value retain distinct labels. Then
+\begin{equation}\label{a5structure:near-pair}
+ m(S)\le \min\left\{
+ \frac{80}{27}\beta_5,\space{}
+ \frac{33t_1+32t_2+31t_3}{256}
+ -\frac{\beta_6\,(t_2+7t_3-5t_4)}{256(2+\beta_6)}
+ \right\}.
+\end{equation}
+
+The first term comes from a separate layout. Place five pairs in the first two rows and sort columns by pair midpoint. Fill the remaining rows with consecutive sorted blocks of the fifteen unused labels. Replace the first two rows by their midpoint and full-difference rows. The four rows other than the difference row are monotone, with widths \(r_0,r_1,r_2,r_3\) satisfying \(r_0\le2\), \(r_1+r_2+r_3\le2\). Keep the first column of a difference-row cofactor and replace the other three by consecutive differences. Expansion along the first column bounds its modulus by
+\[
+ r_1r_2r_3+r_0(r_1r_2+r_1r_3+r_2r_3)
+ \le \frac8{27}+\frac83=\frac{80}{27}.
+\]
+Swap the entries of each pair independently. At each step choose the sign opposing the accumulated sum. Its final modulus is at most the largest single term, proving the first bound.
+
+For the second bound, fix a weight vector with \(j\ge2\) nonzero signs. The vertex equality patterns and their fixed columns are
+\[
+\begin{array}{c|l|l}
+j&\text{Equality pattern}&\text{Fixed vertices}\\\hline
+2&\{0,4,7,8,p\},\ p\in\{9,10\}&\{0,4,7,8\}\\
+3,4,5&\{0,1,6,q,p\},\ q\in\{2,3,7,8\},\ p\in\{4,5,9,10\}&\{0,1,6\}\\
+4,5&\{0,2,7,8,p\},\ p\in\{4,5,9,10\}&\{0,2,7,8\}.
+\end{array}
+\]
+Each pattern's fixed vertices supply six disjoint zero-gap pairs. Changing any one fixed vertex destroys equality. The script \texttt{verification/verify\_a5\_saturation.js} gives the gaps between the largest and second-largest values:
+\[
+ (\Delta_2,\Delta_3,\Delta_4,\Delta_5)=\frac1{256}(1,8,3,3).
+\]
+
+Sample a virtual vertex \(V_i\) independently for each column from its convex decomposition, using that vertex for all cofactors and sign terms. Let \(\delta\) be the probability of missing the maximum on this layer, and \(\lambda_{i,V_i}\) the selected vertex weight. Resample column \(i\). The distribution stays the same, and from a maximizing tuple, changing a fixed vertex loses equality. Consequently
+\[
+ \mathbb E\!\left[\mathbf 1_{\rm equality,\ fixed\ column\ }i
+                  (1-\lambda_{i,V_i})\right]\le\delta.
+\]
+Multiply by \(w_i\) and sum, using \(\sum_i w_i\le2\). If \(\delta<1\), some maximizing tuple has fixed-column sum of \(w_i(1-\lambda_{i,V_i})\) at most \(2\delta/(1-\delta)\). The corresponding physical gaps of its six virtual zero-gap pairs are bounded by their column contributions. Hence \(\beta_6\le2\delta/(1-\delta)\), or \(\delta\ge\beta_6/(2+\beta_6)\), which also holds for \(\delta=1\). The layer average is at most \(M_j-\Delta_j\delta\). Weighting by \(t_j-t_{j+1}\) and summing yields the second bound in \eqref{a5structure:near-pair}.

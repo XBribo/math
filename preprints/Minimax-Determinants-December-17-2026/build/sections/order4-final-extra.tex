@@ -1,0 +1,19 @@
+\subsection{Block centers and two cancellation mechanisms}\label{order4:final-mixed}
+For order three, the preceding block decomposition has scalar \(D=(d)\). The identity becomes
+\[
+ \det A'=(\det R)d-C\operatorname{adj}(R)B,\qquad
+ |\det A|\le |\det R|F+\tfrac12\sigma_1(R)F^2 .
+\]
+Thus if \(R\) is singular, block fluctuations contribute a quadratic term in order three and a cubic term in order four. In order four, pairwise row differences can also be combined with an actual Schur complement. Let \(w_j\) be the gap of the two paired entries in column \(j\). Use the mean of the two paired rows and the two remaining rows to make a three-row matrix with columns \(p-e,p+e,u,v\), and put \(G=\det(p,u,v)\), \(\eta=\|e\|_1\). For entries in \([0,1]\), swapping entries within their pairs realizes
+\[
+ m(S)\le
+ \max\bigl\{|w_1-w_2|\,|G|+(w_1+w_2)\eta,\ 2w_3\eta,\ 2w_4\eta\bigr\}.
+ \tag{\ref{order4:final-mixed}a}
+\]
+In the expansion along the difference row, the first two unsigned cofactors have expressions \(G+\det(e,u,v)\) and \(G-\det(e,u,v)\) up to orientation. Fix the relative signs to cancel the common contribution as much as possible, then choose a sign for that combined term and signs for the other two terms. Expanding along \(e\) gives \(|\det(e,u,v)|\le\eta\). If \(p_1\ne0\), \(G\) equals \(p_1\) times the corresponding \(2\times2\) Schur-complement determinant.
+
+Let \(a,b,c,d\) be the centers and let \(XYZ\) denote a column \(X,X,Y,Z\) from top to bottom. For multiplicities \((11,2,2,1)\), take \(\mathrm{AAA},\mathrm{AAA},\mathrm{ABD},\mathrm{CAB}\); for \((7,5,2,2)\), take \(\mathrm{BAC},\mathrm{BAC},\mathrm{AAA},\mathrm{DBA}\). Both center layouts give
+\[
+ |G|=|aR_{\rm c}|,\qquad R_{\rm c}=a^2+b^2-ab-bc-d(a-c).
+\]
+If each label is within \(\rho\) of its center, then \(|G|\le|aR_{\rm c}|+9\rho\) and \(\eta\le3\rho\). For \(A_0=|w_1-w_2|\), we have \(A_0\le2\rho\) and \(A_0+w_1+w_2\le4\rho\). Thus \(9\rho A_0+3\rho(w_1+w_2)\le24\rho^2\) and \(m(S)\le2\rho|aR_{\rm c}|+24\rho^2\). For example, when each center is within \(0.02\) of the corresponding coordinate of \((0.4,0.6,0.2,0.8)\) and \(\rho=0.0005\), both multiplicity patterns give \(m(S)\le2.0448\times10^{-5}\), including all-distinct labels within the four bands.

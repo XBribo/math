@@ -1,0 +1,76 @@
+% v10 Chinese supplement of the joint-cofactor theorem.
+\section{Exact calculations for the order-five joint bound}\label{a5joint:supp}
+This appendix gives the vertex calculation and width bound used in Section~\ref{a5joint:core}.
+
+\paragraph{Vertices of the normalized quintets.}
+After orienting the quintet, write the four normalized gaps from the singleton as \(a,b,c,d\). They satisfy
+\[
+ a+b+c+d=1,\qquad b+d\le \frac12 .
+\]
+The latter inequality follows by comparing the pair-gap sums \(b+d\) and \(a+c\) for the two possible singletons. The vector of paired midpoints relative to the singleton and full differences is
+\[
+ (a+b/2,\,1-d/2,\,b,d) \quad (b\le d),\qquad
+ (1-d/2,\,a+b/2,\,d,b) \quad (d\le b).
+\]
+Put \(p=\min(b,d)\), \(q=\max(b,d)\). The feasible triangle has vertices \((0,0),(0,1/2),(1/4,1/4)\), and \(0\le a\le1-p-q\). Interpolate \(a\) between its endpoints and then use barycentric coordinates in the triangle. Each midpoint order gives six vertices, eleven after deduplication. In units of \(1/16\):
+\begin{equation}\label{a5joint:vertices}
+\begin{array}{rrr}
+ (0,16,0,0)&(16,16,0,0)&(0,12,0,8)\\
+ (8,12,0,8)&(2,14,4,4)&(10,14,4,4)\\
+ (16,0,0,0)&(16,4,0,8)&(16,12,0,8)\\
+ (14,2,4,4)&(14,10,4,4)&
+\end{array}
+\end{equation}
+
+\paragraph{Integer sign table.}
+For fixed \(a\in\mathbb R^5\), \eqref{a5joint:expand} is affine in the last four coordinates of each column: its omitted-column term is constant and the others are linear in those coordinates. Fix the signs, expand all column mixtures, and apply the triangle inequality. Permuting columns permutes signs and weights and changes only a common orientation. It suffices to choose the vertices in nondecreasing index order, giving \(\binom{15}{5}=3003\) quintets. Reversing all signs negates both difference rows, so fix the fifth sign at \(+1\) and enumerate sixteen choices for the first four.
+
+For a vertex quintet \(v\) and \(z\in\{-1,0,1\}^5\), let \(Q_i(v,\sigma)\) be its signed order-four cofactor in the integer coordinates of \eqref{a5joint:vertices}. For each \(j\) maximize
+\[
+ N_j=\max_{v,z}\ \sum_{\sigma_1,\ldots,\sigma_4=\pm1}
+   \left|\sum_{i=1}^5 z_i Q_i(v,(\sigma_1,\ldots,\sigma_4,+1))\right|.
+\]
+over \(|\operatorname{supp}z|=j\). Enumerating the \(3^5\) vectors and expanding the order-four determinants gives the table. The denominator \(16\cdot16^4=1048576\) accounts for averaging and coordinate scaling. Run \texttt{node verification/verify\_a5\_joint.js} to recompute the table with integers.
+\begin{equation}\label{a5joint:supp-m}
+\begin{array}{c|rrrrrr}
+ j&0&1&2&3&4&5\\ \hline
+ N_j&0&135168&266240&393216&393216&393216\\
+ 256M_j&0&33&65&96&96&96
+\end{array}
+\end{equation}
+
+\paragraph{Width bound for three singleton weights.}
+The group intervals do not overlap. Singleton \(i\) belongs to \([-1+P_i,1-S_i]\), so \(|m_i|\le1-\min(P_i,S_i)\). Of the three selected positions in physical order keep only the penalty at the middle one. Write
+\[
+ 4\phi_R(a)=R^2+2Ra-(3+2R)a^2+2a^3+a^4,\qquad
+   a\in[0,R/2],\quad R\in[0,2].
+\]
+The derivative is convex for \(a\ge0\), with values at \(R/3\) and \(R/2\) given by
+\[
+  2R^2(-9+2R)/27,\qquad R(R-2)(R+1)/2.
+\]
+Both are nonpositive, so the maximum is attained with \(a\le R/3\). If \(R\ge9/10\), its value \(R(8-10R+R^2)/16\) at \(R/4\) is also nonpositive; the range reduces to \(a\le R/4\). Hence
+\[
+  3+2R-2a-a^2\ge
+  J(R):=\begin{cases}
+  3+4R/3-R^2/9,& 0\le a\le R/3,\\
+  3+3R/2-R^2/16,&0\le a\le R/4\quad\text{(stronger bound)}.
+  \end{cases}
+\]
+From \(2Ra-Ja^2\le R^2/J\), we have \(\phi_R(a)\le R^2(1+1/J(R))/4\). For each interval use an upper bound on \(R(2-R)\) and the left-endpoint lower bound on \(J\). In the first row use
+\[
+ \phi_R(a)\le a(R-a)+(R-a)^2/4
+   =(R^2+2Ra-3a^2)/4\le R^2/3,
+\]
+since \(0\le R-a-a^2\le R-a\) for \(a\le R/2\le1\).
+\begin{equation}\label{a5joint:supp-width}
+\begin{array}{c|c|c|c}
+ R & R(2-R)\text{ upper bound} & J\text{ lower bound} &
+ \text{Bound on three }u_i\\ \hline
+ {[0,\,4/5]} &24/25 & \text{--}&48/625\\
+ {[4/5,\,9/10]}&99/100&899/225&11016324/143840000\\
+ {[9/10,\,47/50]}&2491/2500&6879/1600&52612881799/687900000000\\
+ {[47/50,\,2]}&1&174191/40000&214191/2787056
+\end{array}
+\end{equation}
+Cross-multiplication bounds every entry of the last column by \(1/13\). Thus the largest three \(u_i\) sum to at most \(1/13\).

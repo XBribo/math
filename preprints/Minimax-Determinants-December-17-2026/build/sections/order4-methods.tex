@@ -1,0 +1,39 @@
+\subsection{Width coverage, arithmetic defects, and signed layouts}
+\label{sec:order4-methods}
+The bound \(a(4)\le2/25\) covers every sorted input. Arithmetic differences and a movable column give two further layout formulas: the first uses the angle between defects and the second uses cancellation between cofactors.
+
+\paragraph{Full coverage by separating means and contrasts.}
+Divide the sixteen sorted labels into four consecutive quartets. Orthogonal Hadamard coordinates give one mean and three contrasts per row. Fix the other three rows. The selected row contributes
+\[
+ D=A+r_1+r_2+r_3,\qquad
+ E_j=-A-r_j+\sum_{i\ne j}r_i\quad (j=1,2,3),
+ \qquad A=\frac{D-E_1-E_2-E_3}{4}.
+\]
+Here \(A\) is the mean term and the \(r_i\) are contrasts. The \(E_j\) can be realized by within-quartet permutations, up to an overall sign. Align the determinant signs. Signed Bernstein coefficients control seven ordinary relative sign patterns. If all three \(E_j\) have the opposite sign to \(D\), the identity reduces the problem to the mean. Reorient the other quartets: in the small-mean branch use the contrast cofactor radius; in the large-mean branch pair nonadjacent labels and align the largest difference with the large difference omitted in its complementary cofactor. For small widths, row differences come from consecutive narrow quartets and disjoint short pairs. These branches together give \(2/25\).
+
+\paragraph{Two arithmetic defects in one layout.}
+For a fixed four-by-four layout \(A\), put
+\[
+ U=\begin{pmatrix}1&-2&1&0\\0&1&-2&1\end{pmatrix},\qquad
+ \binom{h_1}{h_2}=UA,\qquad
+ m_0=\tfrac14(1,1,1,1)A,\quad d_0=(-3,-1,1,3)A.
+\]
+The rows \(h_1,h_2\) are arithmetic defects on overlapping triples. Since \(\det(UU^\mathsf{T})=20\) and \(2m_0,d_0/\sqrt{20}\) arise from orthonormal row transforms spanning \(\ker U\), we obtain
+\[
+ |\det A|=\frac1{10}
+ \left|\det\begin{pmatrix}h_1\\h_2\\m_0\\d_0\end{pmatrix}\right|
+ \le \frac1{10}\|h_1\wedge h_2\|\,\|m_0\wedge d_0\|.
+\]
+Parallel defects give zero on the right; otherwise the area term uses both defect lengths and their angle.
+
+\paragraph{A movable column with signed cofactor selection.}
+Choose a consecutive quartet \(v_1\le\cdots\le v_4\) for the last column, starting at rank \(1,4,7,10,\) or \(13\). Split the labels before and after it into consecutive triples, ordered increasingly below the quartet and decreasingly above it. Any permutation of the last column preserves row monotonicity. Taking adjacent differences in the triples gives
+\[
+\begin{gathered}
+ D_\pi=\sum_i g_i v_{\pi(i)},\qquad
+ m(S)\le Q\max\{|\bar v|L,R\Delta(v)\},\\
+ Q=\sum_{i<j}w_iw_j|\theta_i-\theta_j|
+ \le \frac{(\sum_i w_i)^2}{4}\operatorname{range}(\theta).
+\end{gathered}
+\]
+Here \(g_i\) are cofactors absorbing row signs, \(w_i\) denotes a triple width and \(\theta_i\) the first oriented gap divided by its width. Let \(L,R\) denote the range and the maximum absolute value of the triple starting entries, and let \(\Delta(v)\) be the largest adjacent movable-column gap. If all \(D_\pi\) have the same sign, their mean bounds the smallest modulus; otherwise follow adjacent-rank swaps to a sign-changing edge, where the smaller modulus is at most half the jump. Alternatively split the movable column into an outer and an inner pair. Each assignment of pairs to rows requires only four tests \(A_0\pm U_0\pm V_0\), where \(U_0,V_0\) are half-gaps times cofactor differences.

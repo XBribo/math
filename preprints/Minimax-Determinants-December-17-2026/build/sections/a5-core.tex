@@ -1,0 +1,73 @@
+\subsection{A paired upper bound}
+\paragraph{Pairing and a common sign law.}
+Divide the 25 sorted entries into consecutive quintets of widths \(w_i\), with \(\sum w_i\le2\). Select an endpoint \(z_i\) and pair the other four entries consecutively. The two possible sums of pair gaps add to \(w_i\), so one is at most \(w_i/2\). Put the smaller gap first. Apply the following transform to each row:
+\[
+ (z,u_1,v_1,u_2,v_2)\mapsto
+ \left(z,\frac{u_1+v_1}{2}-z,\frac{u_2+v_2}{2}-z,v_1-u_1,v_2-u_2\right),
+ \qquad |\det T|=1.
+\]
+If the right endpoint is selected, negate the whole row to orient it. Multiply the two difference coordinates together by an independent sign \(\sigma_i\in\{-1,1\}\), a simultaneous flip of the two pairs. With normalized gaps \(p,q,r,s\), we have \(p+q+r+s=1\) and \(q+s\le1/2\). The first two coordinates are \((p+q/2,1-s/2)\), the last two \((q,s)\); exchange the pairs if required by gap order. The constraints
+\[
+ (\min(q,s),\max(q,s))\in
+ \operatorname{conv}\{(0,0),(0,1/2),(1/4,1/4)\},
+ \qquad 0\le p\le1-q-s
+\]
+give the following eleven vertices, in units of \(1/16\).
+\[
+\begin{array}{c|l|r}
+\text{Type}&\text{First two coordinates}&\text{Last two coordinates}\\\hline
+ Z&(0,16),(16,16),(16,0)&(0,0)\\
+ Q&(0,12),(8,12),(16,4),(16,12)&(0,8)\\
+ P&(2,14),(10,14),(14,2),(14,10)&(4,4)
+\end{array}
+\]
+
+\paragraph{The ten-row cofactor check.}
+The order-four cofactors are multilinear in the rows, so convexity of absolute value bounds the sign averages by vertex mixtures. The exterior product of the last two columns is nonzero only on a \(Q\)--\(P\) edge and has integer scale \(32\). For one edge the coefficient modulus is at most \(256\); for two the mean is \(\max(u,v)\); for three the mean is \(\max(u,v,w,(u+v+w)/2)\). The three same-class wedge moduli sum to at most \(512\) for \(Q\) and \(480\) for \(P\), giving mean integer coefficient at most \(256\). For the remaining case \(2Q+2P\), let \(X_{ij}=Q_i\wedge P_j\) in the first two coordinates and \(L^\pm_{k\ell}=\max_i|X_{ik}\pm X_{i\ell}|\). Average over the two \(Q\) signs and then the relative \(P\) sign:
+\[
+ X=\begin{pmatrix}
+ -24&-120&-168&-168\\88&-8&-152&-88\\
+ 216&184&-24&104\\200&104&-136&-8
+ \end{pmatrix},\qquad
+ \mathbb E|D_4|\le\frac{32}{16^4}
+                 \max_{k\le\ell}\frac{L^+_{k\ell}+L^-_{k\ell}}2 .
+\]
+\[
+\begin{array}{c|rrrrrrrrrr}
+ k\ell&11&12&13&14&22&23&24&33&34&44\\\hline
+ L^++L^-&432&496&528&528&368&528&400&336&464&336
+\end{array}
+\]
+The expected normalized cofactor is therefore at most \(33/256\).
+
+\paragraph{Width constraints and completing squares.}
+Split the groups by midpoint sign, and let \(s_i\) be the sum of widths farther out on the same side. Under the common sign law, expand along the singleton column and use \(|z_i|\le1-s_i\):
+\begin{equation}\label{eq:v9H}
+ \mathbb E|\det A|\le\frac{33}{256}H,\qquad
+ H=\sum_i(1-s_i)\prod_{j\ne i}w_j .
+\end{equation}
+Let \(P_0=\prod w_i\), so \(H=P_0(\sum_i 1/w_i-\sum_{i,j\text{ on same side},\,i\text{ outer}} w_i/w_j)\). Sorting from outside to inside by increasing width minimizes the ratio loss. A \(0+5\) split reduces loss by moving two groups. In a \(1+4\) split choose two of the four on the same side of the singleton width \(c\) in log coordinates; moving the more distant one adds no more than the removed loss. Thus take a \(2+3\) split with widths \((a,b,c,d,e)\), \(a\le b\), \(e\le d\), \(A=a+b\), \(D=d+e\). Exchanging the outer pairs reduces \(a/b+e/d+D/c\) if needed to achieve \(A\ge D\). Before and after this exchange \(B_5/A_4\le4W/25\), where \(H=A_4-B_5\) and \(W=\sum w\). Scaling \(H(\lambda w)=\lambda^4A_4-\lambda^5B_5\) thus permits \(W=2\).
+
+Put \(T=A+D=2-c\), \(P_1=ab\), \(Q_1=de\), \(z=(A-D)/2\ge0\), \(\alpha=A/2-a\), and \(\beta=D/2-e\). Expansion gives
+\begin{align*}
+ H&=c[Q_1(A-a^2)+P_1(D-e^2)]+(1-D)P_1Q_1,\\
+ H&\le H(\alpha=\beta=0)+c\left(\frac{D^2A}4\alpha+\frac{A^2D}4\beta-D\alpha^2-A\beta^2\right),\\
+ H&\le\frac{cADT}{4}+\frac{(AD)^2}{16}\left(z-c-\frac{c^2}4\right)
+ \quad\left(AD=\frac{T^2}4-z^2\right).
+\end{align*}
+In the second step the higher terms are at most \((1-D)\alpha^2\beta^2\), absorbed by the two nonpositive quadratic terms. The third step completes squares in \(\alpha,\beta\). For \(0\le c\le1/5\), the last expression is at most \(729/10000+1/(25\sqrt5)<12/125\). For \(c>0\), drop the nonpositive higher terms and complete a square in \(z\):
+\[
+ H\le f_0(c)+\frac{T^7}{49152c},\qquad
+ f_0(c)=\frac{cT^3}{16}\left(\frac78+\frac c{32}+\frac{c^2}{64}\right).
+\]
+\[
+\begin{array}{c|rrrrr}
+ c &[.2,.3]&[.3,.4]&[.4,.5]&[.5,.6]&[.6,2]\\\hline
+ 10^4 f_0\ \text{upper bound}&816&912&944&949&926\\
+ 10^4T^7/(49152c)\ \text{upper bound}&63&28&14&7&4
+\end{array}
+\]
+Take monotone endpoints for the factors: \(cT^3\) peaks at \(c=1/2\), and \(f_0\) decreases for \(c\ge .6\). Each column sums to less than \(960\), so \(H\le12/125\). Include zero widths by continuity. Equation~\eqref{eq:v9H} guarantees a sign choice with
+\[
+ m(S)\le\frac{33}{256}\frac{12}{125}=\frac{99}{8000}.
+\]

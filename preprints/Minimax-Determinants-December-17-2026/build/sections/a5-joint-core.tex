@@ -1,0 +1,37 @@
+% v10 Chinese main-ready: order-five joint-cofactor core.
+\subsubsection{Joint cofactor sign averaging}\label{a5joint:core}
+Transpose the preceding quintet layout and use the same signs \(\sigma_i\) to average all five cofactors jointly. With width \(w_i\) and transformed singleton \(m_i\), put \(a_i=m_i\prod_{j\ne i}w_j\). Divide the last four coordinates of each column by its width and expand along the singleton row to obtain
+\begin{equation}\label{a5joint:expand}
+ D(a,\sigma)=\sum_{i=1}^5 a_i C_i(\sigma).
+\end{equation}
+Here \(C_i\) are signed normalized order-four cofactors; allow zero widths by continuity. The four coordinates lie in the eleven-vertex hull above. Multilinearity and the triangle inequality applied to the column decompositions reduce the joint average to sixteen equally weighted sign representatives. Let \(M_j\) maximize this average over all vertex quintets and vectors \(a\) with exactly \(j\) nonzero entries in \(\{-1,1\}\).
+\begin{equation}\label{a5joint:core-m}
+  (M_0,M_1,M_2,M_3,M_4,M_5)
+    =\frac1{256}(0,33,65,96,96,96).
+\end{equation}
+The same \(\sigma\) is used for all cofactors. Let \(t_{(i)}\) be the decreasing values of \(|a_i|\). Decompose \(a\) into nested indicator vectors with its original signs and put \(t_{(6)}=0\). Then
+\begin{equation}\label{a5joint:core-layer}
+ \min_\sigma |D(a,\sigma)|
+ \le \sum_{j=1}^5 M_j(t_{(j)}-t_{(j+1)})
+ =\frac{33t_{(1)}+32t_{(2)}+31t_{(3)}}{256}.
+\end{equation}
+
+With \(P_i=\sum_{j<i}w_j\), \(S_i=\sum_{j>i}w_j\), we have
+\[
+  |a_i|\le u_i=(1-\min(P_i,S_i))\prod_{j\ne i}w_j,
+  \qquad \sum_{i=1}^5w_i\le2.
+\]
+Take any three widths \(a,b,c\) in physical order and let \(d,e\) be the remaining widths. The corresponding sum of the three \(u_i\) is at most
+\[
+  de[ab+bc+ac(1-\min(a,c))].
+\]
+If \(a\le c\) and \(R=a+b+c\), the parenthesized expression is at most
+\[
+ \phi_R(a)=a(R-a)+\frac{(R-a-a^2)^2}{4},
+ \qquad de\le\frac{(2-R)^2}{4}.
+\]
+Completing the square in \(a\) and splitting the range of \(R\) into four intervals gives \((2-R)^2\phi_R(a)/4\le1/13\) for \(0\le a\le R/2\); see Appendix~\ref{a5joint:supp}. The sum of any one or two \(u_i\) is at most \(1/16\): for two positions of total width \(R\), the sum of the omitted-column products is at most \(R((2-R)/3)^3\), and the one-position bound is AM--GM. Substitute in \eqref{a5joint:core-layer} to obtain
+\begin{equation}\label{a5joint:conclusion}
+ a(5)\le\frac{31/13+1/16+1/16}{256}
+       =\frac{261}{26624}.
+\end{equation}

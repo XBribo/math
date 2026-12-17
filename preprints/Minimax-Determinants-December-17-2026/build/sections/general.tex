@@ -1,0 +1,52 @@
+\section{General-order bounds and nearly arithmetic inputs}\label{gen9:section}
+
+\paragraph{Unrestricted bounds.}
+Write
+\[
+  Q_n=\frac{(n^2)!}{2(n!)^2(2n-1)!}.
+\]
+The upper bound comes from consecutive pairing. The lower bound uses \(2n-1\) entries fixed at \(1\) and independent random signs with small continuous perturbations. For sufficiently large \(n\),
+\begin{equation}
+  e^{-o(n)}\,\frac{\sqrt{n!}}{Q_n}
+       \ \leq\ a(n)\ \leq\ (Cn^{-3/2})^n,
+  \label{gen9:range}
+\end{equation}
+where \(C\) is absolute. Stirling's formula gives the logarithmic scale
+\begin{equation}
+ \log a(n)\ \geq\
+ -\log((n^2)!)+\tfrac92 n\log n
+       +(\log 4-\tfrac92)n-o(n).
+ \label{gen9:lowerlog}
+\end{equation}
+The same model gives a first-moment ceiling. If \(b(n)\) is the largest threshold for which the expected number of layout classes with small determinant can be shown to be less than \(1\), then \(b(n)\le C\sqrt{n!}/Q_n\).
+
+\begin{conjecture}\label{gen9:factorial}
+\[
+  \log a(n)=-\log((n^2)!)+O(n\log n)
+           =-2n^2\log n+n^2+O(n\log n).
+\]
+\end{conjecture}
+Equation~\eqref{gen9:lowerlog} gives the conjectured \(n^2\)-scale term from below; the corresponding universal upper bound is open.
+
+\paragraph{Nearly arithmetic inputs.}
+Sort \(S\) as \(x_1\le\cdots\le x_{n^2}\), put \(d_i=x_{i-1}-2x_i+x_{i+1}\), and define
+\begin{equation}
+ D_n(S)=
+ \min_{\substack{2\leq i_1<\cdots<i_n<n^2\\ i_{j+1}-i_j\geq3}}
+       \sum_{j=1}^n |d_{i_j}|.
+ \label{gen9:def-nearap}
+\end{equation}
+Choose any such collection of disjoint consecutive triples. In triple \(i\) let \(R_i\) be the half-range, \(M_i\) the endpoint mean, and \(E_i\) the second difference. Order the rows by \(M_i\), and fill the remaining entries into \(n-3\) monotone columns \(F\). If \(B_{ij}\) is the minor of \([M,F]\) obtained by deleting rows \(i,j\), then
+\begin{equation}
+ \begin{gathered}
+ m(S)\leq\max_i R_i\sum_{j\ne i}|E_j|\,|B_{ij}|
+       \ \leq\ \Gamma_n\sum_{j=1}^n|E_j|,\\
+ \Gamma_n=\begin{cases}
+   1,&n=3,\\
+   2,&n=4,\\
+   (2/(n-3))^{n-3}+2(n-3)(2/(n-3))^{n-4},&n\geq5 .
+ \end{cases}
+ \end{gathered}
+ \label{gen9:nearap}
+\end{equation}
+Transform the three columns to \([M,R,E]\). Swapping the two endpoints in each row changes the sign of \(R_i\) independently. Expand along \(R,E\), then choose the signs of \(R_i\) in succession so the modulus of their sum does not exceed the largest term; this proves the first bound. Consecutive row differences in the monotone columns bound the minors for the second inequality, using that the widths of the columns of \(F\) sum to at most \(2\). Minimizing over the triples in \eqref{gen9:def-nearap} gives \(m(S)\le\Gamma_nD_n(S)\). The first power of \(D_n(S)\) in this uniform bound is sharp for each fixed \(n\).
