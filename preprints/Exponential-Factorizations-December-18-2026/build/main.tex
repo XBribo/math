@@ -1,0 +1,851 @@
+% Compile with pdfLaTeX twice, or run latexmk -pdf main.tex.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage[depth=3]{bookmark}
+\hypersetup{pdftitle={Congruence exponents in factorizations of exponential integers},
+ pdfauthor={XBribo},pdfkeywords={Fermat numbers, shifted factors, cyclotomic polynomials, truncated Vojta inequality}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\Gm}{\mathbf G_m}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\setlength{\emergencystretch}{2em}
+\title[Congruence exponents in exponential factorizations]{\large Congruence exponents in factorizations of exponential integers}
+\author{XBribo}
+\date{December 18, 2026}
+\makeatletter
+\let\originaltitle\@settitle
+\renewcommand{\@settitle}{\global\topskip18pt\relax\originaltitle}
+\g@addto@macro\@maketitle{\vskip-10pt}
+\let\manuscriptdate\@date
+\let\@date\@empty
+\renewcommand{\@setauthors}{%
+ \begingroup\centering\large\authors\par
+ \vskip4pt\normalfont\normalsize\manuscriptdate\par\endgroup}
+\makeatother
+\raggedbottom
+\begin{document}
+\begin{abstract}
+For the factorization \(DE=B^M+1\) we measure the valuations
+of \(D-1,E-1\) at primes of \(B\), together with the repeated
+prime factors away from \(B\). Under the truncated Vojta inequality
+we characterize the exponent sequences on which this defect is
+uniformly sublinear, and classify all exceptional dyadic
+factorizations and their exact slopes. The effective inequality
+gives, even for \(DE=B^M+AC\) with fixed shifts \(D-A,E-C\),
+computable periodic approximations to the normalized maximum.
+Their limit on the profinite integers is rational and locally
+constant away from zero. The shifted valuations at the primes of \(B\) synchronize after normalization.
+For shifts \(1,1\) we determine the zero set of the profile
+and an exact formula on the fibre \(z_2=0\).
+\end{abstract}
+\maketitle
+
+\section{Results}
+
+Fix an integer \(B\ge2\), and let \(S\) be the set of primes dividing
+\(B\). For a positive integer \(z\), write
+\[
+ R_S(z)=\prod_{\substack{p\mid z\\p\notin S}}p ,
+ \qquad
+ \ell_{\rm odd}(M)=\min\{p:p\mid M,\ p\text{ an odd prime}\},
+\]
+where the minimum is \(\infty\) if there are no odd prime divisors.
+For \(DE=B^M+1\) with \(D,E>1\) put
+\begin{equation}\label{eq:def}
+ a=D-1,\qquad b=E-1,\qquad g=\gcd(a,b),\qquad
+ \Lambda_B(D,E)=\log\frac{ab}{gR_S(ab)} .
+\end{equation}
+All logarithms are natural. The relation \(a+b+ab=B^M\) implies
+\(g\mid B^M\), so
+\begin{equation}\label{eq:cost}
+ \Lambda_B(D,E)=
+ \sum_{p\in S}\max\{v_p(a),v_p(b)\}\log p+
+ \sum_{\substack{p\mid ab\\p\notin S}}
+             \bigl(v_p(ab)-1\bigr)\log p .
+\end{equation}
+When taking the maximum of \(\Lambda_B\) over factorizations, we give
+an empty maximum the value zero.
+
+\begin{theorem}[Exponent sequences]\label{thm:sequences}
+Assume the truncated Vojta inequality. Let \(\mathcal M\) be an
+unbounded set of positive integers. As \(M\to\infty\) in \(\mathcal M\),
+\(\Lambda_B(D,E)=o(M)\) uniformly over all proper factorizations of
+\(B^M+1\) if and only if all three conditions hold:
+\begin{enumerate}
+\item \(B\) is not a perfect odd power of exponent greater than one;
+\item \(\ell_{\rm odd}(M)\to\infty\) along \(\mathcal M\);
+\item \(B^M=4C^4\) with \(C\) a positive integer occurs only finitely
+      often in \(\mathcal M\).
+\end{enumerate}
+In this case \(R_S((D-1)(E-1))=B^{M-o(M)}\) uniformly.
+\end{theorem}
+
+For dyadic exponents, the second and third conditions always hold
+eventually. For every \(B\), write \(B=C^q\) with \(q\ge1\)
+the largest odd exponent possible. Thus \(q=1\) when there is no
+odd-power obstruction. For \(I\subseteq\{d:d\mid q\}\) set
+\[
+ F_I(X)=\prod_{d\in I}\Phi_{2d}(X).
+\]
+The complementary subset is denoted by \(I^c\).
+
+\begin{theorem}[Dyadic exponents]\label{thm:dyadic}
+Assume the truncated Vojta inequality. As \(M=2^n\to\infty\),
+the estimate \(\Lambda_B(D,E)=o(M)\) holds uniformly except for
+the factorizations
+\begin{equation}\label{eq:standard}
+ (D,E)=\bigl(F_I(C^M),F_{I^c}(C^M)\bigr),
+ \qquad \varnothing\ne I\subsetneq\{d:d\mid q\}.
+\end{equation}
+For each such subset, put \(k_I=\ord_{X=0}(F_I(X)-1)\). Then
+\[
+ \Lambda_B\bigl(F_I(C^M),F_{I^c}(C^M)\bigr)
+        =k_I M\log C+o(M),
+\]
+where \(k_I\) is a proper positive divisor of \(q\). In particular,
+if \(q>1\) and \(\ell\) is its least prime divisor, then
+\[
+ \lim_{n\to\infty}
+ \frac{1}{2^n\log B}
+ \max_{\substack{D,E>1\\DE=B^{2^n}+1}}\Lambda_B(D,E)=\frac1\ell .
+\]
+If \(q=1\), the limit is zero.
+\end{theorem}
+
+Normalization by \(\log(B^{2^n}+1)\) gives the same limit.
+For example, the limit is zero for \(B=4\), and \(1/3\) for \(B=8\).
+In the latter case the factors \(2^M+1\) and
+\(2^{2M}-2^M+1\) attain the limiting value.
+
+For \(B=2\), put \(M=2^n\). The valuations of \(a,b\) at \(2\)
+are equal: \(D(E-1)=2^M-(D-1)\), \(D\) is odd, and
+\(0<D-1<2^M\). With \(t=v_2(D-1)\), the cost in
+\eqref{eq:cost} is
+\[
+ t\log2+\sum_{\substack{p\mid ab\\p\ {\rm odd}}}
+                 (v_p(ab)-1)\log p=o(2^n).
+\]
+For comparison, Badziahin \cite[Sect.~2.1]{Bad} obtains the classical
+quarter threshold for this setting by a factorization chain.
+Silverman \cite{Silverman} develops the use of Vojta's conjecture for
+gcd estimates on blowups; related height inequalities and conditional
+estimates are developed by Yasufuku \cite{Yasufuku}. Here the
+four-line boundary gives
+\eqref{eq:cost} without blowing up; the treatment of the exceptional
+curves uses the shifted-factor relation.
+
+\medskip
+For fixed shifts \(A,C\ge1\), put \(a=D-A\), \(b=E-C\) for
+factorizations \(DE=B^M+AC\) with \(D>A\) and \(E>C\).
+The relation is \(ab+Ca+Ab=B^M\), and \(g=\gcd(a,b)\)
+still divides \(B^M\). Define
+\[
+ W_{B;A,C}(M)=
+ \frac{1}{M\log B}
+ \max_{\substack{DE=B^M+AC\\D>A,\ E>C}}
+        \log\frac{ab}{gR_S(ab)} .
+\]
+The empty maximum is zero; \(W_{B;1,1}\) is the preceding
+normalized maximum. The following theorem concerns the whole
+exponent sequence rather than a chosen subsequence.
+
+\begin{theorem}[Effective periodic profile]\label{thm:profile}
+Assume the effective truncated Vojta inequality with finite input
+codes and computable exceptional sets and constants. There is a
+unique continuous \(f_{B;A,C}:\widehat{\Z}\to[0,1]\) such that
+\[
+ W_{B;A,C}(M)=f_{B;A,C}(M)+o(1)
+ \qquad (M\longrightarrow\infty).
+\]
+For each rational \(\eta>0\) one can compute a rational periodic
+table \(P_\eta\) satisfying
+\(P_\eta\le f_{B;A,C}\le \max(\eta,P_\eta)\), as well as a
+cutoff for approximating \(W_{B;A,C}\) to any
+larger tolerance by this table. The profile is locally constant wherever it is positive. For shifts \(1,1\)
+its zero set is \eqref{eq:profile-zero}; on the entire fibre
+\(z_2=0\) it is given by \eqref{eq:profile-fibre}.
+\end{theorem}
+
+\section{Height inequalities for the factorization}
+
+We use the truncated inequality in \cite[Theorem~A]{OpenAI}.
+For a smooth projective variety \(X/\Q\), a reduced simple
+normal-crossings divisor \(\mathcal D\), and an ample divisor \(H\),
+its rational-point form is
+\begin{equation}\label{eq:v}
+ h_{K_X+\mathcal D}(P)\le
+ N^{(1)}_{S_0}(\mathcal D,P)+\epsilon h_H(P)+O_\epsilon(1)
+\end{equation}
+outside a proper closed subset, for each \(\epsilon>0\) and fixed
+finite set of places \(S_0\) containing the archimedean place.
+Each prime outside \(S_0\) is counted once if the reduction of \(P\)
+meets the boundary, even at a crossing.
+
+\begin{lemma}[Four lines]\label{lem:four}
+For each \(\epsilon>0\), outside a fixed proper closed subset of the
+\((a,b)\)-plane, every factorization under consideration satisfies
+\[
+ \Lambda_B(D,E)\le \epsilon M\log B+O_{\epsilon,B}(1).
+\]
+\end{lemma}
+\begin{proof}
+Use \(X=\PP^2\) and the four lines \(\mathcal D\) with equation
+\(uvw(u+v+w)=0\). No three meet, and \(K_X+\mathcal D\sim H\)
+for a line \(H\). Put \(P=[a:b:ab]\).
+The primitive coordinates are \((a,b,ab)/g\), with maximum \(ab/g\).
+Their sum is \(B^M/g\). At a prime \(p\notin S\), this sum
+is a unit, and the reduction is on the boundary exactly when
+\(p\mid ab\). It follows that
+\[
+ h_H(P)=\log(ab/g),
+ \qquad
+ N^{(1)}_{S\cup\{\infty\}}(\mathcal D,P)=\log R_S(ab).
+\]
+We use the displayed integral model; changing it or enlarging the
+set of excluded primes alters the count by \(O(1)\).
+Also \(\log(ab/g)\le M\log B\). Applying \eqref{eq:v} proves
+the estimate. Finally, on \(uvw\ne0\) the map
+\((a,b)\mapsto[a:b:ab]\) is invertible, with
+\((a,b)=(w/v,w/u)\), so the excluded set pulls back to a
+proper closed subset.
+\end{proof}
+
+\begin{lemma}[Fixed factors]\label{lem:fixed}
+For each fixed \(D>1\), the cost in \eqref{eq:def} is \(o(M)\)
+along factorizations with this value of \(D\).
+\end{lemma}
+\begin{proof}
+The identity \(Db+(D-1)=B^M\) gives the rational point
+\(z=-Db/(D-1)\) on the projective line. Its height is
+\(M\log B+O_{B,D}(1)\). Apply \eqref{eq:v} to
+\(\mathcal D=[0]+[1]+[\infty]\) and \(H=[\infty]\).
+Outside the primes dividing \(BD(D-1)\), the point meets this
+boundary exactly at primes dividing \(b\): \(1-z\) has numerator
+\(B^M\), and the denominator is supported on \(D-1\).
+The exceptional set consists of finitely many points, whereas
+\(|z|\to\infty\). Thus
+\[
+ \log R_S(b)\ge (1-\epsilon)M\log B+O_{\epsilon,B,D}(1).
+\]
+Since \(a=D-1\) is fixed and \(\log(ab/g)\le M\log B\), the
+claim follows by taking \(\epsilon\) arbitrarily small.
+\end{proof}
+
+\section{Exceptional curves and arbitrary exponents}
+
+\begin{lemma}[Parametrizing an exceptional curve]\label{lem:curves}
+Suppose a fixed algebraic curve in the \((a,b)\)-plane contains
+infinitely many factorization pairs with \(M\to\infty\).
+After passing to a component, there is a rational parameter \(T\)
+on its normalization and an integer \(d\ge1\) such that
+\begin{equation}\label{eq:curve}
+ a,b\in\Q[T,T^{-1}],\qquad
+ ab+a+b=B^{M_0}T^d .
+\end{equation}
+Here \(M_0\) can be chosen as the exponent of any sufficiently large
+pair on this component. At the pairs in question, \(T\) is a rational
+\(S\)-unit.
+\end{lemma}
+\begin{proof}
+We may take a geometrically irreducible component defined over
+\(\Q\): otherwise a rational point lies at the intersection of two
+distinct conjugate components, of which there are only finitely many.
+On the smooth projective normalization put \(f=ab+a+b\).
+This is nonconstant because \(f=B^M\) at the pairs.
+Remove the poles of \(a,b\) and the zeros and poles of \(f\).
+The finitely many singular points can be omitted. The remaining pairs
+lift to rational \(S_0\)-integral points on the open curve for a fixed
+finite set of places \(S_0\): the graph of \(a,b,f,1/f\) has integral
+coordinates over \(\Z[1/B]\) at the pairs, and its normalization is
+finite after enlarging the excluded set of primes.
+
+By Siegel's theorem \cite[Chap.~9]{LangDioph}, the normalization has
+genus zero and the removed set has at most two geometric points.
+The nonconstant function \(f\) has at least one zero and one pole,
+so each is unique and rational. Taking them to \(0,\infty\) gives
+\(f=cT^d\) and \(a,b\in\Q[T,T^{-1}]\). Rescale \(T\) to be \(1\)
+at the chosen pair; then \(c=B^{M_0}\).
+At any other pair \(T^d=B^{M-M_0}\), so \(T\in\Q^\times\)
+has no valuation outside \(S\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sequences}]
+Assume the three conditions. If uniform sublinearity fails, the
+four-line estimate for a sufficiently small \(\epsilon\) puts
+infinitely many of the offending pairs on one fixed curve.
+Apply Lemma~\ref{lem:curves}. Choose \(M_0\) sufficiently large that it
+is coprime to the odd part of \(d\) and that \(B^{M_0}\ne4C^4\)
+for every integer \(C\).
+
+The polynomial \(1+B^{M_0}T^d\) is irreducible over \(\Q\) by
+Capelli's binomial criterion \cite[Chap.~VI, Sect.~9]{LangAlg}.
+Indeed, \(-B^{-M_0}\) is not a square. For each odd prime
+\(\ell\mid d\), some prime exponent of \(B\) is not divisible by
+\(\ell\), and \(\ell\nmid M_0\); hence \(-B^{-M_0}\) is not
+an \(\ell\)-th power. If \(4\mid d\), the remaining exception
+would be \(-B^{-M_0}\in -4\Q^4\), equivalent to
+\(B^{M_0}=4C^4\) for some positive rational \(C\).
+Such a rational \(C\) must be an integer, since its denominator
+in lowest terms would have fourth power dividing \(4\).
+This exception is excluded by the choice of \(M_0\).
+
+Since \((a+1)(b+1)=1+B^{M_0}T^d\), one of \(D=a+1,E=b+1\)
+is therefore a Laurent monomial \(\lambda T^j\) on the curve.
+Its prime support outside \(S\) is fixed, because \(T\) is an
+\(S\)-unit. No prime in \(S\) divides \(B^M+1\). We claim that
+at each prime in the fixed support the valuation of \(B^M+1\)
+is bounded. For \(p=2\), it is zero if \(B\) is even. If \(B\)
+is odd it is \(1\) for even \(M\) and \(v_2(B+1)\) for odd \(M\).
+For an odd \(p\notin S\), write \(\ord_p(B)=2^r u\), with \(u\)
+odd. When \(p\mid B^M+1\), one has \(r\ge1\), \(u\mid M\),
+and \(v_2(M)=r-1\). The condition on \(\ell_{\rm odd}(M)\)
+eventually excludes \(u>1\), and eventually \(p\nmid M\).
+In the remaining case, the lifting-the-exponent formula gives
+\[
+ v_p(B^M+1)=v_p(B^{2^{r-1}}+1).
+\]
+Thus the Laurent-monomial factor ranges over a bounded set of
+integers. Passing to a fixed factor and using Lemma~\ref{lem:fixed}
+contradicts the choice of the offending pairs.
+
+Conversely, if \(B=C^q\) with \(q>1\) odd, take the factor
+\(D=C^M+1\). Its contribution from \(S\) is at least \(M\log C\).
+If some fixed odd prime \(\ell\) divides infinitely many \(M\),
+take \(D=B^{M/\ell}+1\), contributing at least
+\((M/\ell)\log B\); this happens whenever
+\(\ell_{\rm odd}(M)\) does not tend to infinity. If
+\(B^M=4C^4\) infinitely often, the identity
+\[
+ 4C^4+1=(2C^2-2C+1)(2C^2+2C+1)
+\]
+gives shifted factors \(2C(C-1)\) and \(2C(C+1)\).
+For large \(M\) these are proper factorizations, all primes
+of \(C\) belong to \(S\), and the contribution from \(S\)
+is at least \(\log C=\tfrac14 M\log B-O(1)\).
+Each case rules out uniform sublinearity.
+
+Finally, \(\log(ab)=M\log B+O(1)\) uniformly, since \(D,E\ge2\).
+The term \(\log g\) is bounded by the first sum in
+\eqref{eq:cost}. Together with \eqref{eq:def} this proves the
+radical assertion.
+\end{proof}
+
+\section{Dyadic exponents: the possible exceptional splits}
+
+Retain \(B=C^q\), with \(q\) the maximal odd exponent, and put
+\(X=C^M\) for \(M=2^n\). We first describe the factorizations
+that can lie on a fixed exceptional curve.
+
+\begin{lemma}\label{lem:types}
+If a fixed curve contains infinitely many dyadic factorization pairs,
+then along those pairs, after omitting finitely many and choosing a
+component,
+\begin{equation}\label{eq:lambda}
+ D=\lambda F_I(X),\qquad E=\lambda^{-1}F_{I^c}(X),
+ \qquad \lambda\in\{1,2,1/2\}.
+\end{equation}
+Here a value \(\lambda\ne1\) can occur only for odd \(C\).
+\end{lemma}
+\begin{proof}
+Use \eqref{eq:curve} with \(4\mid M_0\), let \(g_0=\gcd(d,q)\),
+and write \(r=d/g_0\), \(c=(q/g_0)M_0\). Then
+\[
+ 1+B^{M_0}T^d
+ =\prod_{e\mid g_0}\Phi_{2e}(C^c T^r).
+\]
+Each factor displayed is irreducible over \(\Q\). To see this,
+let \(\zeta\) be primitive of order \(2e\) and put \(K=\Q(\zeta)\).
+We apply Capelli's criterion over \(K\) to \(T^r-\zeta C^{-c}\).
+For an odd prime \(\ell\mid r\), we have
+\(\ell\nmid q/g_0\), and \(\ell\nmid M_0\), so \(C^c\) is not
+an \(\ell\)-th power in \(\Q\). If \(\zeta C^{-c}\) were an
+\(\ell\)-th power in \(K\), multiplying an \(\ell\)-th root by a
+suitable root of unity would put the positive real
+\(\ell\)-th root of \(C^{-c}\) in a finite abelian extension of
+\(\Q\). This is impossible: the binomial for this real root is
+irreducible of odd prime degree, and its real root field is not
+normal since the other roots are nonreal.
+
+If \(2\mid r\), then \(C^{-c}\) is a square in \(\Q\), whereas
+\(\zeta\) is not a square in \(K\). A square root of \(\zeta\)
+would have order \(4e\) and would give \(i\in K\), yet
+\(K=\Q(\zeta_e)\) with \(e\) odd is unramified at \(2\).
+If \(4\mid r\), at a prime over \(2\) the valuation of
+\(\zeta C^{-c}\) is a multiple of \(4\), whereas every element
+of \(-4K^4\) has valuation congruent to \(2\bmod4\).
+These checks give irreducibility over \(K\). A root \(\alpha\)
+of \(\Phi_{2e}(C^c T^r)\) contains the corresponding
+\(\zeta=C^c\alpha^r\) in \(\Q(\alpha)\); its degree is therefore
+\(r[K:\Q]\), proving the claimed irreducibility over \(\Q\).
+
+Consequently \(D,E\), viewed as Laurent polynomials, split the
+displayed irreducible factors up to a monomial \(\lambda T^j\)
+and its inverse. At the factorization pairs one has
+\[
+ C^c T^r=X^{q/g_0},
+\]
+since the \(g_0\)-th powers agree and \(g_0\) is odd.
+Each \(\Phi_{2e}(X^{q/g_0})\) is a product of
+\(\Phi_{2d'}(X)\) for \(d'\mid q\): a root of unity of order
+\(h\) is a zero precisely when
+\(h/\gcd(h,q/g_0)=2e\). These collections partition the
+cyclotomic factors of \(X^q+1\).
+
+At any prime \(p\mid C\) the cyclotomic values are \(p\)-adic units
+and so are \(D,E\), while
+\(v_p(T)=(M-M_0)v_p(B)/d\to\infty\). Thus the monomial exponent
+\(j\) is zero. A prime in the numerator or denominator of
+\(\lambda\) must divide \(B^M+1\) at every pair in the sequence.
+For any odd prime, this can happen for at most one dyadic \(M\),
+since the order of \(B\) is then \(2M\). There is no factor \(2\)
+if \(C\) is even, and \(v_2(B^M+1)=1\) for odd \(C\) and all
+large dyadic \(M\). Positivity and integrality of the factors
+now give \eqref{eq:lambda}.
+\end{proof}
+
+\section{Dyadic exponents: radical and exact slopes}
+
+\begin{lemma}[Radicals of polynomial values]\label{lem:polrad}
+Let \(P(X)\in\Q[X]\) be nonzero, let \(L\) be the number of its
+distinct nonzero geometric roots, and fix \(C\ge2\). At indices
+for which \(P(C^M)\) is a nonzero integer, under truncated Vojta,
+\[
+ \log R_S\bigl(|P(C^M)|\bigr)=L M\log C+o(M)
+\]
+for \(S\) the primes dividing \(C\).
+\end{lemma}
+\begin{proof}
+Use the reduced divisor on \(\PP^1\) consisting of
+\(0,\infty\) and the distinct nonzero roots of \(P\).
+Its log canonical degree is \(L\). At \(X=C^M\) and away
+from a fixed finite set of primes, the truncated count is
+\(\log R_S(|P(X)|)\): the points \(0,\infty\) account only for
+primes in \(S\), and multiplicities of the roots do not enter
+the count. The rational points \(X=C^M\) are distinct, so only
+finitely many lie in the exceptional set of \eqref{eq:v}.
+This proves the lower bound \((L-\epsilon)\log X+O_\epsilon(1)\).
+For the upper bound use the value at \(X\) of the integer
+polynomial whose simple roots are the distinct nonzero roots
+of \(P\), after clearing its fixed denominators. Away from
+a fixed finite set, every prime counted by \(R_S(|P(X)|)\)
+divides that value, which is \(O(X^L)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dyadic}]
+We begin with the types \eqref{eq:lambda} having
+\(\lambda\ne1\). After interchanging \(D,E\) we may assume
+\(\lambda=2\). For a nonconstant \(F=F_I\), the polynomial
+\(2F-1\) is squarefree: its reciprocal is Eisenstein at \(2\)
+because \(F\) is monic and \(F(0)=1\).
+For \(F=F_{I^c}\), the polynomial \(F-2\) is squarefree as well.
+Indeed, all roots of a nonconstant \(F\) are simple and have
+modulus one. No critical point has modulus at least one:
+away from the roots, for \(|z|\ge1\),
+\[
+ \operatorname{Re}\frac{zF'(z)}{F(z)}
+   =\sum_{F(\zeta)=0}\operatorname{Re}(1-\zeta/z)^{-1}
+   \ge \frac{\deg F}{2}.
+\]
+A common root of \(F-2,F'\) would therefore be a nonzero
+algebraic integer with every conjugate of modulus strictly
+less than one, contradicting the integral norm. Constant
+factors contribute no roots.
+
+The shifted factors \(a=2F_I(X)-1\) and
+\(b=F_{I^c}(X)/2-1\) have no root at \(0\). A common root
+would have to be \(0\), by \(a+b+ab=X^q\).
+Consequently \(ab\) as a polynomial in \(X\) has \(q\)
+distinct nonzero roots. Lemma~\ref{lem:polrad} gives
+\(\log R_S(ab)=qM\log C+o(M)\), and hence
+\(\Lambda_B(D,E)=o(M)\).
+
+Now suppose \(\lambda=1\) and \(I\) is nonempty and proper.
+Let \(a=F_I(X)-1\), \(b=F_{I^c}(X)-1\).
+The same algebraic-integer argument shows that both
+polynomials have simple nonzero roots, and those roots are
+disjoint. The orders of vanishing of \(a,b\) at \(0\) are
+equal: if they were unequal, the smaller order would be the
+order of \(a+b+ab=X^q\), although each polynomial has
+degree less than \(q\). Denote the common order by \(k_I\).
+For each \(p\mid C\), the lowest nonzero term at \(0\)
+gives
+\[
+ v_p(a)=k_I Mv_p(C)+O(1),\qquad
+ v_p(b)=k_I Mv_p(C)+O(1).
+\]
+Since \(\gcd(a,b)\mid B^M\), we have
+\(\log\gcd(a,b)=k_I M\log C+O(1)\). The product \(ab\)
+has \(q-2k_I\) distinct nonzero roots, so by Lemma~\ref{lem:polrad}
+\[
+ \log R_S(ab)=(q-2k_I)M\log C+o(M).
+\]
+Using \(\log(ab)=qM\log C+O(1)\) in \eqref{eq:def} proves
+the claimed slope.
+
+Uniformity outside \eqref{eq:standard} follows by contradiction.
+If a sequence outside that list had \(\Lambda_B(D,E)\ge\eta M\)
+for some \(\eta>0\), Lemma~\ref{lem:four} would put infinitely
+many pairs on a fixed curve. Lemma~\ref{lem:types} then forces
+a fixed type \eqref{eq:lambda}. For \(\lambda=1\) it is a type
+in \eqref{eq:standard}; the empty and full subsets would give a
+unit factor. For \(\lambda\ne1\) the cost is \(o(M)\), as
+proved above. Both cases contradict the chosen sequence.
+
+It remains to maximize \(k_I\). By
+\(1+X^d=\prod_{e\mid d}\Phi_{2e}(X)\) for odd \(d\),
+M\"obius inversion writes \(F_I(X)\) as
+\(\prod_{e\mid q}(1+X^e)^{c_e}\) with integer exponents \(c_e\).
+In the expansion at zero, \(k_I\) is the least \(e\) with
+\(c_e\ne0\). It divides \(q\) and is less than \(q\), since
+\(\deg F_I<q\). If \(\ell\) is the least prime divisor of
+\(q\), then \(k_I\le q/\ell\); equality is attained by
+\(I=\{d:d\mid q/\ell\}\), for which \(F_I=1+X^{q/\ell}\).
+There are only finitely many subsets \(I\), so the slopes
+and uniformity give the stated limit. When \(q=1\) the list
+of exceptions is empty.
+\end{proof}
+
+\section{Effective congruence profiles}\label{sec:profile}
+
+\subsection{Effective removal of nontoric curves}
+For this section, effective Vojta means the finite-encoding
+version of the truncated inequality: given a rational tolerance and
+finite descriptions of the height presentations and the counting
+model, it returns equations for a proper closed exception and a
+constant for those presentations \cite[Theorem~A and effective
+formulation]{OpenAI}. The calculations below are relative to this
+solver. Comparisons of heights used here are also effective. For
+example, to bound the height of a morphism \(f:C\to\PP^1\) by an
+ample height \(h_A\) on a curve, choose a very ample multiple \(J\)
+of \(A\) and choose \(r\) such that \(rJ-f^*\mathcal O(1)\)
+is generated. Multiply its generating sections by the two coordinate
+sections of \(f\). In a sufficiently large degree \(r\) these
+products are represented by homogeneous forms in projective
+coordinates of \(J\), and their projective height is at least
+\(h(f(P))\), by the Segre height formula. Comparing generating
+tuples for the same line bundle incurs effectively bounded error:
+use local generation identities at finitely many primes and a finite
+cover at infinity, or homogeneous Nullstellensatz identities.
+
+For fixed shifts \(A,C\), use \(P=[Ca:Ab:ab]\) in the same
+four-line argument. Write \(g'=\gcd(Ca,Ab,ab)\).
+Then \(g\mid g'\) and \(g'/g\mid AC\): at a prime with
+\(v_p(a)\le v_p(b)\), the excess valuation of \(g'\) is at most
+\(v_p(C)\), and the other ordering gives the bound \(v_p(A)\).
+The coordinate sum is \(B^M/g'\); off the fixed primes of \(AC\),
+the boundary test at \(p\notin S\) is again \(p\mid ab\).
+The primitive height is
+\(\log(ab/g)+O_{A,C}(1)\), since the maximum of \(Ca,Ab,ab\)
+lies between \(ab\) and \(\max(A,C,1)ab\).
+The map stays invertible on the torus, with
+\((a,b)=(Aw/v,Cw/u)\).
+Applying effective Vojta with an accuracy smaller than \(\eta\)
+therefore gives a cutoff after which the cost outside a
+computable finite collection of curves and points is at most
+\(\eta M\log B\). Finite point components, singular points, rational
+points on non-rational geometric components, and components with
+\(f=ab+Ca+Ab\) constant can each yield only finitely many computable
+exponents. On every remaining curve take the smooth projective
+normalization \(C_0\) and the reduced boundary \(\mathcal D_0\)
+consisting of the poles of \(a,b\) and the zeros and poles of \(f\).
+The factorization points extend to integral sections away from
+a computable finite set of places: take the normalization of the
+affine graph of \((a,b,f,1/f)\) and clear the denominators in its
+finite integral presentation. The coordinate values at the given
+points are integral outside the primes of \(B\). A projective
+model of \(C_0\) may be chosen to contain this open model, after
+removing finitely many more primes. Thus in \eqref{eq:v} the
+truncated count at these points is zero after enlarging the set of
+excluded places.
+
+If \(\deg(K_{C_0}+\mathcal D_0)>0\), use \(A=K_{C_0}+\mathcal D_0\)
+and \(\epsilon=1/2\) on this curve. The inequality bounds \(h_A\)
+outside a computable zero-dimensional set, and hence bounds
+\(h(f(P))=M\log B\). The omitted zero-dimensional set has
+finitely many computable rational points. This removes the entire
+curve above a computable cutoff. The only other possibility is
+\(\deg(K_{C_0}+\mathcal D_0)=0\): the nonconstant \(f\) already
+has a zero and a pole, so this forces genus zero and precisely two
+boundary points. Each of the zero and pole is unique and rational.
+As in Lemma~\ref{lem:curves}, a rational coordinate gives
+\[
+ f=cT^d,\qquad d\ge1,\quad c\in\Q^\times,\quad
+ D(T)=a(T)+A,\ E(T)=b(T)+C\in\Q[T,T^{-1}].
+\]
+
+\subsection{Residues and polynomial slopes}
+The condition \(cT^d=B^M\) for \(T\in\Q^\times\) amounts to a
+solvable sign and the finite system
+\[
+ M v_p(B)\equiv v_p(c)\pmod d\qquad(p\mid B\text{ or }v_p(c)\ne0).
+\]
+If solvable, all allowed exponents are a progression
+\(M=M_*+rj\), with a positive representative \(M_*\); thereafter
+\(T=T_*H^j\), where \(H=B^{r/d}\) is an integer greater than one.
+If \(d\) is even we treat both signs of \(T_*\) separately.
+Substitute \(T=T_*X\), \(X=H^j\), and use the shifted factors
+\(a(X),b(X)\) from this branch. If \(D(X)\) or \(E(X)\) has
+a negative lowest power, then at a prime dividing \(H\) its lowest
+term has uniquely smallest valuation for all effectively large \(j\).
+Its valuation then tends to \(-\infty\), so this branch supplies
+no large integer factorizations. Otherwise \(D,E\) are rational
+polynomials and
+\begin{equation}\label{eq:branch-pair}
+ (a+A)(b+C)=AC+B^{M_*}X^d .
+\end{equation}
+In particular their degrees sum to \(d\) if they give proper factors.
+The condition \(D(X)>A,\ E(X)>C\) is constant for large \(j\), as
+determined by the leading terms or constant values. Integrality is
+eventually exactly periodic in \(j\). To see this, clear a common
+denominator \(b_0\) and test the two numerators at \(H^j\bmod b_0\).
+For prime powers dividing \(H\) the argument eventually becomes zero;
+on the other factors of \(b_0\) the powers of \(H\) are periodic.
+All periods and onset cutoffs in this step are computable. On each
+retained residue class the polynomials give genuine proper
+factorizations for every sufficiently large exponent.
+
+Write \(u=\ord_0(a)\), \(v=\ord_0(b)\), and let \(L\) count the
+distinct nonzero geometric roots of \(ab\). The roots can be counted
+by the degree of the squarefree part after removing the zero at
+the origin. The lowest terms at \(p\mid H\) give
+\[
+ \log g=\min(u,v)\log X+O(1),
+ \qquad
+ \log(ab)=d\log X+O(1).
+\]
+Here \(\gcd(a,b)\mid B^M\), and \(H\) has precisely the same prime
+support as \(B\). Lemma~\ref{lem:polrad} gives
+\(\log R_S(ab)=L\log X+o(\log X)\), and its error bound is
+effective for each chosen tolerance: its \(\PP^1\) cut is finite,
+and the two relevant line bundles have the standard height
+presentations of degrees \(L\) and \(1\). The upper polynomial
+bound there has a computable coefficient constant.
+Since \(M\log B=d\log X+M_*\log B\), the normalized slope is
+\begin{equation}\label{eq:branch-slope}
+ s=\frac{d-\min(u,v)-L}{d}.
+\end{equation}
+This accounts for shifted factors with repeated nonzero roots,
+as well as constant factors.
+
+As a simple example with unequal shifts, take \(B=2,A=2,C=4\)
+and \(M=3j\). With \(X=2^j\) one has
+\[
+ X^3+8=(X+2)(X^2-2X+4),\qquad a=X,\qquad b=X(X-2).
+\]
+The product \(ab\) has just one distinct nonzero root and
+\(\min\{\ord_0a,\ord_0b\}=1\). Formula~\eqref{eq:branch-slope}
+gives slope \(1/3\) for this family.
+
+\begin{corollary}[Synchronization of the shifted valuations]
+\label{cor:sync}
+For fixed \(B,A,C\) under the same effective inequality, the
+numbers
+\[
+ \frac{v_p(D-A)}{M v_p(B)},\qquad
+ \frac{v_p(E-C)}{M v_p(B)}\qquad (p\mid B)
+\]
+differ by \(o(1)\) uniformly over all factorizations admissible
+for \(W_{B;A,C}(M)\), with an effective cutoff for each tolerance.
+\end{corollary}
+\begin{proof}
+On a fixed active branch in \eqref{eq:branch-pair}, the lowest
+terms give normalized limits \(u/d\) and \(v/d\), respectively,
+at every \(p\mid B\). At \(X=0\) equation \eqref{eq:branch-pair}
+implies \(a(0)=0\) if and only if \(b(0)=0\). If both vanish,
+their degrees are positive and less than \(d\). If \(u\ne v\)
+the term of smaller order in \(Ca+Ab\) survives in \(Ca+Ab+ab\),
+contrary to its order \(d\). Thus \(u=v\), also when neither
+vanishes. Outside the exceptional branches each normalized
+valuation is at most \(\eta\log B/(v_p(B)\log p)\), by the
+nonnegative contributions to the defect in \eqref{eq:cost},
+which apply unchanged since \(g\mid B^M\).
+The branch errors tend effectively to zero, and \(\eta>0\)
+can be arbitrarily small.
+\end{proof}
+
+\subsection{The function on the profinite integers}
+Take a common modulus for the finitely many retained branch
+classes, and on each class let \(P_\eta\) be the maximum of
+their slopes and \(0\). For every \(\delta>0\) there is a
+computable cutoff after which
+\begin{equation}\label{eq:profile-envelope}
+ P_\eta(M)-\delta\le W_{B;A,C}(M)
+       \le\max\{\eta,P_\eta(M)+\delta\}.
+\end{equation}
+The lower bound uses that an active branch gives proper factors
+for every sufficiently large exponent in its class; the upper
+bound adds the points outside the four-line cut. This gives
+the claimed periodic approximations with computable cutoffs.
+
+View each periodic function as continuous on
+\(\widehat{\Z}=\prod_p\Z_p\). Given two tolerances,
+every common residue class contains arbitrarily large integers.
+Letting \(\delta\to0\) in \eqref{eq:profile-envelope} on each
+common class gives
+\(\|P_\eta-P_{\eta'}\|_\infty\le\max(\eta,\eta')\).
+Hence the \(P_\eta\) converge uniformly as \(\eta\to0\) to a
+continuous \(f_{B;A,C}:\widehat{\Z}\to[0,1]\). The envelope
+shows \(W_{B;A,C}(M)-f_{B;A,C}(M)\to0\), with effective
+error for each tolerance. A continuous function with this
+property is unique, since positive integers tending ordinarily
+to infinity can converge to any profinite point.
+For all \(z\in\widehat{\Z}\), taking such limits also gives
+\begin{equation}\label{eq:profile-exact-above}
+ P_\eta(z)\le f_{B;A,C}(z)\le\max\{\eta,P_\eta(z)\}.
+\end{equation}
+In particular, above any positive level the function is
+locally constant, rational-valued, and takes only finitely many
+values. For rational \(c>0\), the sets \(f_{B;A,C}\ge c\) and
+\(f_{B;A,C}>c\) are computable unions of residue classes by
+taking \(\eta<c\); their Haar measures are rational. For the
+measured sequence \(W_{B;A,C}(M)\), the corresponding densities
+follow at levels \(c\) with empty level set \(f_{B;A,C}=c\).
+The Ces\`aro mean of \(W_{B;A,C}\) exists and can be approximated
+to any tolerance by the mean of \(P_\eta\) over a period.
+
+Return to \(A=C=1\), and abbreviate \(f_{B;1,1}\) as \(f_B\)
+and \(W_{B;1,1}\) as \(W_B\).
+If \(q_B>1\) with smallest prime divisor \(\ell\), the proper
+divisor \(B^{M/\ell}+1\) of \(B^M+1\) gives \(W_B(M)\ge1/\ell\)
+by \eqref{eq:cost}. Thus \(f_B\) is itself one finite periodic
+function by \eqref{eq:profile-exact-above}. If \(q_B=1\),
+Theorem~\ref{thm:sequences} gives
+\begin{equation}\label{eq:profile-zero}
+ \begin{split}
+ f_B(z)=0\quad\Longleftrightarrow\quad&
+ z_p\in\Z_p^\times\quad\text{for all odd }p,\quad\text{and}\\
+ &z_2\bmod4\text{ is not a Sophie Germain class for }B .
+ \end{split}
+\end{equation}
+Writing \(e_p=v_p(B)\), a Sophie Germain class occurs
+only if \(2\mid B\), and then means
+\(e_2 M\equiv2\pmod4\) and \(e_p M\equiv0\pmod4\) for all
+odd \(p\mid B\), tested on \(M\bmod4\).
+An unbounded sequence of integers converging to a point
+satisfying these two conditions has least odd prime factor
+tending to infinity and eventually avoids \(B^M=4C_1^4\).
+Conversely, an odd prime dividing \(z\), or a Sophie Germain
+class, gives a positive lower bound by the factorizations in
+the proof of Theorem~\ref{thm:sequences}. For \(q_B=1\),
+\(f_B\) cannot factor through any fixed finite modulus: take
+\(z_2=0\) and unit odd coordinates and then change a single
+odd coordinate at a prime not dividing that modulus to zero.
+The two points are congruent for that modulus but have
+different profile values.
+
+\subsection{The fibre \texorpdfstring{\(z_2=0\)}{z2=0}}
+The dyadic calculation applies also under
+\begin{equation}\label{eq:extended-dyadic}
+ v_2(M)\longrightarrow\infty,\qquad
+ \ell_{\rm odd}(M)\longrightarrow\infty ,
+\end{equation}
+with the same exceptional factorizations and slopes. In
+Lemma~\ref{lem:types} choose \(M_0\) divisible by \(4\) and
+coprime to the odd part of the fixed \(d\); these conditions
+follow from \eqref{eq:extended-dyadic}. The other use of
+dyadic exponents there was to exclude fixed odd primes.
+For each fixed odd \(p\nmid B\), the condition \(p\mid B^M+1\)
+forces \(v_2(M)=v_2(\ord_p(B))-1\), a fixed value. For \(B\)
+odd and \(M\) even, \(v_2(B^M+1)=1\). Thus the same scalar set
+\(\{1,2,1/2\}\) suffices and all slope calculations remain valid.
+
+First take \(z_2=0\) with only finitely many nonunit odd
+coordinates, each of finite valuation, and set
+\(k=\prod_{p\ {\rm odd}}p^{v_p(z_p)}\).
+As integers \(M\) tend ordinarily to infinity and profinitely
+to \(z\), eventually \(k\mid M\) and \(M/k\) satisfies
+\eqref{eq:extended-dyadic}. Replacing \((B,M)\) by
+\((B^k,M/k)\) leaves both the cost and its normalization
+unchanged. The largest odd power exponent of \(B^k\) is
+\(q_B k\). Therefore the extended dyadic calculation gives
+\begin{equation}\label{eq:profile-fibre}
+ f_B(z)=\frac1{\min\{p:\ p\text{ odd},\
+                   p\mid q_B\text{ or }z_p\in p\Z_p\}},
+ \qquad z_2=0 ,
+\end{equation}
+where the right side is \(0\) for an empty set.
+The points considered are dense in the fibre. A finite least
+prime on the right is detected by finitely many congruences,
+and the right side tends to zero as those congruences exclude
+successively more primes. Continuity now gives
+\eqref{eq:profile-fibre} in general.
+
+Two quantitative consequences illustrate the difference
+between this formula and an individual dyadic limit.
+For every \(\varepsilon>0\) one can compute \(h\) and \(M_0\)
+so that, for \(M\ge M_0\) divisible by \(2^h\),
+\[
+ \left|W_B(M)-\ell_{\rm odd}(q_B M)^{-1}\right|\le\varepsilon,
+ \qquad \infty^{-1}=0 .
+\]
+To see this, use \(P_\eta\) for small \(\eta\), take \(2^h\)
+divisible by the \(2\)-part of its modulus, and compare \(M\)
+to the profinite point with \(2\)-adic coordinate zero and all
+other coordinates those of \(M\). They are in the same class
+for the table, and \eqref{eq:profile-fibre} applies to that
+point. For example, when \(B=2\), along \(M=p\,2^n\) for
+a fixed odd prime \(p\) the limit is \(1/p\).
+
+When \(q_B=1\), the least modulus of a table approximating
+\(f_B\) on the fibre with uniform error at most \(\eta\) is
+\[
+ \prod_{\substack{p\ {\rm odd}\\p<1/(2\eta)}}p .
+\]
+For necessity, if such a prime is missing from the modulus,
+compare the point with all odd coordinates \(1\) to the point
+with that prime's coordinate zero and all other coordinates
+unchanged. Their values differ by \(1/p>2\eta\).
+For sufficiency, detect the least dividing prime in the
+displayed product; if none is found, use the midpoint of
+\([0,1/p_*]\), where \(p_*\) is the next odd prime. In
+particular, the logarithm of this least modulus is asymptotic
+to \(1/(2\eta)\) as \(\eta\to0\) by the prime number theorem.
+
+\section*{Declaration of generative AI use}
+Starting from the author's initial idea, ChatGPT (OpenAI) was used for
+exploratory mathematical discussions and to generate a preliminary draft.
+The author used this draft in writing the manuscript, with subsequent AI
+assistance for review of arguments, bibliographic checks, language editing,
+and proofreading. The author takes responsibility for the paper.
+
+\begin{thebibliography}{9}
+\bibitem{Bad}
+D.~Badziahin, \emph{Finding special factors of values of polynomials
+at integer points}, Int. J. Number Theory \textbf{13} (2017),
+no.~1, 209--228.
+\href{https://doi.org/10.1142/S1793042117500129}{DOI}.
+\bibitem{LangAlg}
+S.~Lang, \emph{Algebra}, 3rd ed., Springer, New York, 2002,
+Chap.~VI, Sect.~9.
+\href{https://doi.org/10.1007/978-1-4613-0041-0}{DOI}.
+\bibitem{LangDioph}
+S.~Lang, \emph{Fundamentals of Diophantine Geometry},
+Springer-Verlag, New York, 1983, Chap.~9.
+\href{https://doi.org/10.1007/978-1-4757-1810-2}{DOI}.
+\bibitem{OpenAI}
+OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang},
+preprint, December 11, 2026, Theorem~A.
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{Manuscript};
+\href{https://math.mit.edu/~drew/vojta/logs/EffectiveVojta.lean}{effective statement}.
+\bibitem{Yasufuku}
+Y.~Yasufuku, \emph{GCD inequalities inspired by Vojta's conjecture},
+Monatsh. Math. \textbf{206} (2025), 259--279.
+\href{https://doi.org/10.1007/s00605-024-02018-1}{DOI}.
+\bibitem{Silverman}
+J.~H.~Silverman, \emph{Generalized greatest common divisors,
+divisibility sequences, and Vojta's conjecture for blowups},
+Monatsh. Math. \textbf{145} (2005), no.~4, 333--350.
+\href{https://arxiv.org/abs/math/0407415}{arXiv:math/0407415}.
+\end{thebibliography}
+\end{document}

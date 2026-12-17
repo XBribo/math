@@ -1,6 +1,14 @@
 # History
 
-New results, revisions, and withdrawals are listed by release date. Each revised manuscript links to its earlier editions. For a withdrawal, the manuscript README explains the gap and links to the withdrawn version.
+New results, revisions, and withdrawals are listed by release date. Earlier editions can be recovered from Git history when their files are no longer in the current tree. For a withdrawal, the manuscript README explains the gap and links to the withdrawn version.
+
+## December 18, 2026
+
+**Revisions**
+
+*Exponential factorizations* ([family 001](CONTENTS.md#family-001)). Supersedes the December 17 Fermat-divisor manuscript under a new dated directory. The revision uses truncated Vojta to characterize sublinear defect, gives exact dyadic slopes, and adds effective periodic profiles and valuation synchronization for fixed shifts.
+
+- [Congruence exponents in factorizations of exponential integers](preprints/Exponential-Factorizations-December-18-2026/paper.pdf)
 
 ## December 17, 2026
 
@@ -8,7 +16,7 @@ New results, revisions, and withdrawals are listed by release date. Each revised
 
 *Fermat numbers* ([family 001](CONTENTS.md#family-001)). Uses the integer <i>abc</i> theorem to improve the asymptotic coefficient in the binary valuation bound for proper divisors of Fermat numbers from 1/4 to 5/21.
 
-- [Congruence exponents of divisors of Fermat numbers](preprints/Fermat-Divisors-December-17-2026/paper.pdf)
+- *Congruence exponents of divisors of Fermat numbers* (initial edition, superseded December 18).
 
 *Minimax determinants* ([family 002](CONTENTS.md#family-002)). Determines the order-three minimax determinant, bounds the order-four and order-five values, and classifies the first four critical break counts.
 

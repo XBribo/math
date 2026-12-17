@@ -12,14 +12,14 @@ Each result description is followed by its constituent manuscripts and their abs
 
 <a name="family-001"></a>
 
-**001. Fermat numbers.** Uses the integer <i>abc</i> theorem to improve the asymptotic coefficient in the binary valuation bound for proper divisors of Fermat numbers from 1/4 to 5/21.
+**001. Exponential factorizations.** Characterizes sublinear shifted-factor valuations and gives effective periodic profiles, including exact slopes for dyadic exponents.
 
 </td></tr></tbody>
 <tbody><tr><td>
 
-&emsp;[Congruence exponents of divisors of Fermat numbers](preprints/Fermat-Divisors-December-17-2026/paper.pdf)
+&emsp;[Congruence exponents in factorizations of exponential integers](preprints/Exponential-Factorizations-December-18-2026/paper.pdf)
 
-For each η &gt; 0 and all sufficiently large <i>n</i>, every proper nonunit divisor <i>D</i> of <i>F</i><sub><i>n</i></sub> satisfies <i>v</i><sub>2</sub>(<i>D</i>−1) ≤ (5/21 + η)2<sup><i>n</i></sup>, using the integer <i>abc</i> theorem. The paper also bounds the smaller factor, gives a finite sieve for deficit 4, and describes the boundary for other bases.
+Under the truncated Vojta inequality, the paper characterizes when shifted-factor valuations and repeated prime divisors have uniformly sublinear cost. It classifies the dyadic exceptions and their exact slopes. The effective inequality gives a computable periodic profile for factorizations with fixed shifts, and proves that the normalized local valuations synchronize at primes dividing the base.
 
 </td></tr></tbody>
 <tbody><tr><td>

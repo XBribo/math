@@ -12,6 +12,6 @@ The collection is organized by result family. A family brings together papers on
 
 ## Versions and citations
 
-Each edition has a dated directory. When a paper is revised, its earlier editions remain available through the version notes in the manuscript README.
+Manuscript directories are dated by edition. Earlier editions whose files are no longer in the current tree remain available in Git history.
 
 To cite a particular edition, use the BibTeX entry in its directory.
