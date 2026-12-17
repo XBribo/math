@@ -1,7 +1,7 @@
-# Manuscript index
+# Mathematics manuscript collection
 
-[Preprints](preprints/) · [Lean](lean/) · [History](history.md)
+**0 manuscripts covering 0 result families.**
 
-No manuscripts have been published here yet.
+## Manuscript map
 
-<!-- Group related manuscripts under a common heading. Link each title to its PDF, the dated directory to its build and citation notes, and any formal proof to its Lean module. -->
+Each result family has a numbered summary followed by its papers and their abstracts. Each paper title links to its PDF.
