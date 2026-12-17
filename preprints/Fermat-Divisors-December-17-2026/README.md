@@ -18,7 +18,13 @@ cp main.pdf ../paper.pdf
 
 ## Verification
 
-See the [verification notes](verification/README.md) for commands and scope.
+From the manuscript directory, run the standard-library check for the thirteen rows of the finite sieve in Proposition 5.1.
+
+```sh
+python3 -B verification/verify_sieve.py
+```
+
+This checks the finite sieve only. The asymptotic bound is proved in the paper.
 
 ## Citation
 

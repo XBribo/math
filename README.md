@@ -8,7 +8,6 @@ The collection is organized by result family. A family brings together papers on
 
 - Browse the [manuscript map](CONTENTS.md) for results, abstracts, and links to individual papers.
 - Open a dated directory in [`preprints/`](preprints/) for the PDF, source files, build instructions, and citation.
-- See [Lean formalizations](lean/README.md) for formal proofs and verification instructions as they become available.
 - Follow the [history](history.md) for new results, revisions, and withdrawals.
 
 ## Versions and citations

@@ -1,0 +1,613 @@
+% Compile with pdfLaTeX twice or use latexmk -pdf main.tex.
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[depth=3]{bookmark}
+\hypersetup{pdftitle={Simultaneous extraction of power sums and optimal polynomial recovery in arbitrary radices},
+  pdfauthor={Yu-Ming Wang, Zhong-Ze Yuan},pdfkeywords={power sums, polynomial functions, harmonic numbers}}
+\newcommand{\res}[2]{\left[#1\right]_{#2}}
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\title[Polynomial recovery of power sums]{\large Simultaneous extraction of power sums and optimal polynomial recovery in arbitrary radices}
+\author{Yu-Ming Wang and Zhong-Ze Yuan}
+\date{December 17, 2026}
+\makeatletter
+\let\originaltitle\@settitle
+\renewcommand{\@settitle}{\global\topskip18pt\relax\originaltitle}
+\g@addto@macro\@maketitle{\vskip-10pt}
+\let\manuscriptdate\@date
+\let\@date\@empty
+\renewcommand{\@setauthors}{%
+  \begingroup\centering\large\authors\par
+  \vskip4pt\normalfont\normalsize\manuscriptdate\par\endgroup}
+\makeatother
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\raggedbottom
+\begin{document}
+\begin{abstract}
+A normalized modular power encodes the scaled power sums of a finite
+multiset. We determine the least degree of a polynomial that recovers
+these sums from the normalized residue. An exact logarithmic truncation
+criterion separates the main term from a correction in the highest digit.
+Except at a binary factor, the minimum follows from a valuation formula
+and the number of available inputs. At that factor a finite system
+decides existence and degree. Changing the exponent parameter can alter
+the minimum degree but cannot restore a missing decoder. We give examples
+of a degree increase and of failure without a residue collision, and
+specialize the construction to generalized harmonic numbers.
+\end{abstract}
+\maketitle
+\section{Introduction}\label{e:intro}
+For positive integers $n$ and $j$, write
+\[
+ H_n^{(j)}=\sum_{k=1}^n\frac{1}{k^j},\qquad H_n=H_n^{(1)}.
+\]
+We recover the first $m$ orders from the digits of a single integer. Throughout, $[a]_q=a-q\lfloor a/q\rfloor$ denotes the least nonnegative residue for integers $a$ and $q>0$. An order-one identity posted by nczksv~\cite{e:ncz} is
+\begin{equation}\label{e:first}
+ H_n=\frac{\res{\binom{n+M}{n}-1}{(n+1)M}}{M},
+ \qquad M=(n+1)!.
+\end{equation}
+Indeed, expand $\binom{n+M}{n}=\prod_{k=1}^n(1+M/k)$. After subtracting $1$ and dividing by $M$, the linear part gives $H_n$. Every other term has the form $M^{r-1}/(k_1\cdots k_r)$ with $r\ge2$ and distinct indices. Its denominator divides $n!$, so it is a multiple of $n+1$. Now use $0<H_n<n+1$.
+
+The product has elementary symmetric functions as coefficients. Its logarithm gives power sums. Lombaers~\cite[Lemma~2]{e:lombaers} uses a $p$-adic logarithm to relate binomial coefficients to harmonic sums up to $p-1$. Kumar~\cite[proof of Lemma~3.4]{e:kumar} expands the logarithm of $\prod_{k=1}^r(1+pa/k)$ for $r<p$ and truncates modulo $p^d$ for $d<p$. For digit extraction from a polynomial with nonnegative integer coefficients, see Shunia and Sauras-Altuzarra~\cite[Theorem~2.1]{e:shunia}. Valuation estimates for logarithmic truncation also arise in $p$-adic algorithms~\cite[Section~3.1]{e:caruso}.
+
+Theorem~\ref{e:harmonic} gives the simultaneous formula.
+Theorem~\ref{e:general} separates truncation error from a correction in
+the highest digit. Our main problem is to minimize the degree of a single
+polynomial in the normalized residue, with the radix and the other
+parameters fixed. Theorem~\ref{e:degree} gives the valuation formula
+when enough inputs are available. Theorems~\ref{e:short} and~\ref{e:test}
+remove the size restriction and decide the binary exception.
+The optimization ranges over all admissible multisets. It gives no
+lower bound for a decoder required to work only on harmonic data.
+
+\section{A simultaneous formula}\label{e:encoding}
+\begin{theorem}[Harmonic numbers]\label{e:harmonic}
+For $n\ge1$ and $m\ge2$, set
+\begin{equation}\label{e:parameters}
+ L=n!,\qquad D=(m+1)!,\qquad B=1+DL^m,\qquad Y=\binom{LB-1}{n}.
+\end{equation}
+Define
+\begin{equation}\label{e:main}
+ T=\frac{\res{1-Y^{D B^{m-1}}}{B^{2m}}}{B^m}.
+\end{equation}
+Then $T$ is an integer in $[0,B^m)$ and for every $1\le j\le m$,
+\begin{equation}\label{e:read}
+ H_n^{(j)}=\frac{j}{D L^j}
+ \res{\left\lfloor T/B^{j-1}\right\rfloor}{B}.
+\end{equation}
+In particular, $H_n^{(m)}=m\lfloor T/B^{m-1}\rfloor/(B-1)$. For $m=1$, equations \eqref{e:main} and \eqref{e:read} hold with $L=n!$, $D=2$, $B=1+2nL$ and $Y=\binom{LB-1}{n}$.
+\end{theorem}
+
+\begin{example}\label{e:small}
+For $n=m=2$ one has $L=2$, $D=6$, $B=25$ and $Y=1176$. Thus
+\[
+ T=\frac{[1-1176^{150}]_{25^4}}{25^2}=393=18+15\cdot25.
+\]
+The digits give $H_2=18/12=3/2$ and $H_2^{(2)}=30/24=5/4$.
+\end{example}
+
+\begin{proof}[Proof of Theorem~\ref{e:harmonic}, assuming Theorem~\ref{e:coprime}]
+Let $u_k=L/k$ and put
+\begin{equation}\label{e:product}
+ P(x)=\prod_{k=1}^n(1-u_kx)=(-1)^n\binom{Lx-1}{n},\qquad
+ S_j=\sum_{k=1}^n u_k^j=L^j H_n^{(j)}.
+\end{equation}
+For $m\ge2$, the intended digits $A_j=DS_j/j$ are integers. If $j<m$, then $S_j\le nL^j\le L^m$. Also $S_m<2L^m$, since $\sum_{k=1}^{\infty} k^{-2}<2$. Hence $0<A_j<B$ in all cases. The exponent in \eqref{e:main} is even and $\gcd(B,(m+1)!)=1$. Theorem~\ref{e:coprime} with $h=m-1$ and $t=1$ now gives $T=\sum_{j=1}^m A_j B^{j-1}$. Reading its digits yields \eqref{e:read}. For $m=1$ use $P(B)^2\equiv 1-2BS_1\pmod{B^2}$ and $2S_1\le 2nL<B$.
+\end{proof}
+
+\section{Power sums and two recovery criteria}\label{e:criteria}
+Let $u_1,\ldots,u_N$ be positive integers, with repetitions allowed. Write $P(x)=\prod_{k=1}^N(1-u_kx)$, $S_j=\sum_{k=1}^N u_k^j$ and $\lambda_a=\operatorname{lcm}(1,\ldots,a)$. From now on suppose $m\ge2$, $D$ is a positive multiple of $\lambda_m$, and the integer $B$ satisfies
+\begin{equation}\label{e:target}
+ B>\max_{1\le j\le m} A_j,\qquad A_j=\frac{D S_j}{j},\qquad
+ T_*=\sum_{j=1}^m A_j B^{j-1}.
+\end{equation}
+We call such a radix admissible. For an integer $h\ge0$ define
+\begin{equation}\label{e:raw}
+ K=D B^h,\qquad X=\frac{1-P(B)^K}{B^{h+1}},\qquad
+ R_h=\frac{\res{1-P(B)^K}{B^{m+h+1}}}{B^{h+1}}=[X]_{B^m}.
+\end{equation}
+The quotients are integral. For each prime $p\mid B$ let $b=v_p(B)$ and $d=v_p(D)$, where $v_p$ is the usual valuation with $v_p(0)=+\infty$. If $p\mid z$, binomial expansion gives $v_p((1+z)^p-1)\ge v_p(z)+1$, including $p=2$. Since $P(B)\equiv1\pmod{p^b}$ and $v_p(K)=d+hb$, repeated application gives $v_p(1-P(B)^K)\ge(h+1)b+d$. In particular,
+\begin{equation}\label{e:bound}
+ v_p(X)\ge d \qquad(p\mid B).
+\end{equation}
+
+\begin{theorem}[Coprime denominators]\label{e:coprime}
+Suppose $\gcd(B,(m+1)!)=1$. For $1\le t\le m$ define
+\begin{equation}\label{e:ordinary}
+ U_{h,t}=\res{\sum_{r=1}^{t}\frac{B^{(r-1)(h+1)}R_h^r}{r}}{B^m},
+\end{equation}
+where division uses a modular inverse. Then
+\begin{equation}\label{e:iff}
+ U_{h,t}=T_*\quad\Longleftrightarrow\quad B^m\mid B^{t(h+1)}R_h^{\,t+1}.
+\end{equation}
+Recovery holds for every admissible input in this class if and only if $t(h+1)\ge m$.
+\end{theorem}
+
+For radices with small prime factors a correction can enter at the highest digit. Set
+\begin{equation}\label{e:gq}
+ g=\gcd(m+1,D),\qquad q=(m+1)/g.
+\end{equation}
+If $m+1$ is not a prime power, each of its prime power divisors is at most $m$ and divides $D$. If $m+1=p^a$, then $p^{a-1}\mid D$. Thus $q=1$ or $q=p$ is prime, and the latter case forces $m+1=p^a$.
+
+\begin{theorem}[One-term recovery]\label{e:single}
+For every admissible radix and $h\ge m-1$ one has
+\begin{equation}\label{e:singleterm}
+ R_h=
+ \begin{cases}
+ \res{T_*+(B^m/p)(D/g)S_1}{B^m},
+  & q=p\text{ prime},\ p\mid B,\\
+T_*,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Only the most significant digit can change. In the first case $R_h=T_*$ precisely when $p\mid S_1$. In both cases $S_1=[R_h]_B/D$.
+\end{theorem}
+We prove both theorems below as consequences of the general criterion.
+
+\section{The criterion for arbitrary radices}\label{e:all}
+In a rational expression modulo $B^m$, first cancel common factors, then invert the denominator if it is coprime to $B$. Put $s_r=\gcd(r,B^{r-1})$. For every prime $p\mid B$ we have $v_p(r)\le r-1$, so $v_p(s_r)=v_p(r)$. Thus $s_r$ removes exactly the prime powers in $r$ supported on $B$. Define
+\begin{equation}\label{e:trunc}
+ \widetilde U_{h,t}=
+ \res{\sum_{r=1}^{t}
+   \frac{B^{(r-1)(h+1)}}{s_r}\,(r/s_r)^{-1}R_h^r}{B^m},
+ \qquad 1\le t\le m,
+\end{equation}
+where the first quotient is an integer and the inverse is modulo $B^m$. With $g,q$ as in \eqref{e:gq}, let
+\begin{equation}\label{e:delta}
+ \Delta_h=
+ \begin{cases}
+ (B^m/p)(D/g)S_1,
+ & q=p\text{ prime},\ p\mid\gcd(B,K),\\
+0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+When $h=0$, a prime $q=p$ dividing $B$ can fail to divide $K$ exactly when $m+1=p$ and $p\nmid D$. This explains why \eqref{e:delta} tests both $B$ and $K$.
+
+\begin{theorem}[Exact recovery]\label{e:general}
+Under \eqref{e:target}--\eqref{e:raw}, with $\lambda_m\mid D$ and $h\ge0$, one has $[R_h]_B=A_1$ and
+\begin{equation}\label{e:full}
+ \res{\widetilde U_{h,m}-\Delta_h}{B^m}=T_*.
+\end{equation}
+For $1\le t<m$ the exact criterion is
+\begin{equation}\label{e:exact}
+ \res{\widetilde U_{h,t}-\Delta_h}{B^m}=T_*
+ \quad\Longleftrightarrow\quad
+ B^m s_{t+1}\mid B^{t(h+1)}R_h^{\,t+1}.
+\end{equation}
+For fixed $m,h,t$, the corrected formula succeeds for all admissible inputs if and only if $t(h+1)\ge m$.
+\end{theorem}
+
+For each $p\mid B$, additivity of the $p$-adic logarithm on
+$1+p\mathbb Z_p$~\cite[Theorem~8.5]{e:conrad} suggests comparing
+$-(D/B)\log_p P(B)$ with $-B^{-h-1}\log_p(1-B^{h+1}X)$.
+The finite calculation below isolates the boundary term directly.
+\begin{proof}[Proof of Theorem~\ref{e:general}]
+Put $V(x)=1-P(x)^K$, $J(x)=\sum_{r=1}^m V(x)^r/r$ and $J_j=[x^j]J(x)$. Since $-xP'(x)/P(x)=\sum_{i\ge1}S_i x^i$, formal differentiation gives
+\begin{equation}\label{e:derivative}
+ xJ'(x)=K(1-V(x)^m)\sum_{i\ge1}S_i x^i.
+\end{equation}
+It follows that $jJ_j\in K\mathbb Z$ for every $j\ge1$. As $V(x)$ has linear coefficient $KS_1$ and zero constant term, we obtain
+\begin{align}
+ J_j&=B^h A_j \qquad (1\le j\le m),\label{e:low}\\
+ (m+1)J_{m+1}&=K\big(S_{m+1}-K^m S_1^{m+1}\big).\label{e:next}
+\end{align}
+
+\emph{Terms above degree $m+1$.} Fix a prime $p\mid B$ and use $b,d$ from \eqref{e:bound}. For $j\ge m+2$ we claim that $v_p(j)-d\le j-m-1$. Write $a=v_p(j)-d$. The assertion is immediate for $a\le1$. If $a\ge2$, then $p^{d+1}>m$ because $\lambda_m\mid D$. Consequently $j\ge(m+1)2^{a-1}\ge m+1+a$. This proves the claim. Hence
+\[
+ v_p\left(J_j B^j/B^{h+1}\right)
+ \ge (j-1)b+d-v_p(j)\ge mb.
+\]
+These terms therefore vanish modulo $B^m$ after normalization.
+
+\emph{The boundary coefficient.} By \eqref{e:next}, the contribution of degree $m+1$ to $J(B)/B^{h+1}$ is
+\begin{equation}\label{e:edge}
+ \frac{B^m(D/g)}{q}\big(S_{m+1}-K^m S_1^{m+1}\big).
+\end{equation}
+This vanishes modulo $B^m$ if $\gcd(q,B)=1$. Otherwise $q=p\mid B$ and $m+1=p^a$. Fermat's congruence gives $S_{m+1}\equiv S_1$ and $S_1^{m+1}\equiv S_1\pmod p$. The parenthesis reduces to $(1-K^m)S_1$. If $p\mid K$ its residue is $S_1$. Otherwise $p-1\mid m$ implies $K^m\equiv1\pmod p$. Thus \eqref{e:edge} is congruent to $\Delta_h$ in every case. Together with \eqref{e:low} this gives
+\begin{equation}\label{e:key}
+ \frac{J(B)}{B^{h+1}}\equiv T_*+\Delta_h\pmod{B^m}.
+\end{equation}
+
+\emph{Evaluation and truncation.} Substituting $V(B)=B^{h+1}X$ into the left side of \eqref{e:key} gives
+\[
+ \frac{J(B)}{B^{h+1}}=\sum_{r=1}^m
+       \frac{B^{(r-1)(h+1)}X^r}{r}.
+\]
+After cancelling $s_r$, all coefficients have denominators coprime to $B$. We may replace $X$ by $R_h$ modulo $B^m$, which proves \eqref{e:full}. Also $X\ne0$, since $X=0$ would force $A_1\equiv0\pmod B$ in \eqref{e:key}, contrary to \eqref{e:target}.
+
+For each $p\mid B$ let $w=v_p(X)\ge d$. The valuation of the $r$th summand is
+\begin{equation}\label{e:val}
+ e_r=(r-1)(h+1)b+rw-v_p(r).
+\end{equation}
+For $1\le r<m$, we have $v_p(r+1)\le d$, so
+\[
+ e_{r+1}-e_r\ge(h+1)b+w-d\ge b.
+\]
+All terms after the first vanish modulo $B$. Since $\Delta_h$ is a multiple of $B^{m-1}$, equation \eqref{e:key} gives $[R_h]_B=A_1$. In particular the correction in \eqref{e:delta} can be computed from the raw residue alone.
+
+For $t<m$ the tail has a unique summand of least valuation, namely the term with $r=t+1$. Thus the tail vanishes modulo $B^m$ if and only if $e_{t+1}\ge mb$ for every $p\mid B$. Equivalently, the first omitted term vanishes by itself. Replacing $X$ by $R_h$ in that term and cancelling the part $s_{t+1}$ of its denominator proves \eqref{e:exact}.
+
+\emph{Uniform threshold.} If $t(h+1)\ge m$ and $t<m$, then $w\ge d\ge v_p(t+1)$ gives $e_{t+1}\ge mb$. The case $t=m$ follows from \eqref{e:full}. For necessity take $u_1=2$, $u_2=1$, $D=(m+1)!$ and $B=1+D2^m$. These are the data of \eqref{e:parameters} for $n=2$. They satisfy \eqref{e:target}, and $\gcd(A_1,B)=\gcd(3D,B)=1$ because $3\mid D$. Hence $R_h$ is a unit modulo $B$ and $s_{t+1}=1$ for $t<m$. Equation \eqref{e:exact} fails whenever $t(h+1)<m$.
+\end{proof}
+
+\begin{proof}[Proofs of Theorems~\ref{e:coprime} and~\ref{e:single}]
+Under the hypothesis of Theorem~\ref{e:coprime}, all $s_r$ with $r\le m$ equal $1$ and $\Delta_h=0$. Equation \eqref{e:exact} gives \eqref{e:iff} for $t<m$. For $t=m$ both sides of \eqref{e:iff} hold. The example with $n=2$ lies in this class.
+
+For Theorem~\ref{e:single}, take $t=1$ and $h\ge m-1$. Then $\widetilde U_{h,1}=R_h$ and $B\mid K$. The uniform threshold and \eqref{e:delta} give \eqref{e:singleterm}. In the exceptional case $p\nmid D/g$, so the correction vanishes modulo $B^m$ precisely when $p\mid S_1$.
+\end{proof}
+
+The smallest universally sufficient $h$ for fixed $m,t$ is $\lceil m/t\rceil-1$. This bound concerns the family \eqref{e:trunc}. There is also a sharp condition on $D$. Integral digits for all multisets require $\lambda_m\mid D$, by taking $u_1=1$ alone. For uncorrected one-term recovery at every sufficiently large radix with $h\ge m-1$, the necessary and sufficient condition is $\lambda_{m+1}\mid D$. Indeed, if $q=p>1$, the same singleton gives a nonzero correction for arbitrarily large multiples of $p$.
+
+\section{Minimum degree among all polynomial decoders}\label{e:optimal}
+Fix $m,h,D,B$ as in Section~\ref{e:criteria}. A decoder is a single polynomial over $\mathbb Z/B^m\mathbb Z$, evaluated only at $R_h$. Its coefficients may depend on the four fixed parameters. We consider two targets,
+\[
+ W=[T_*+\Delta_h]_{B^m},\qquad T_*.
+\]
+The first is the output before the digit correction. For every $p\mid B$, put $b_p=v_p(B)$, $d_p=v_p(D)$ and
+\begin{align}
+ k&=\left\lceil m/(h+1)\right\rceil,\notag\\
+ E_p(r)&=(r-1)(h+1)b_p+r d_p+v_p((r-1)!),\label{e:weight}\\
+ \mu&=\max\{1\le r\le k:\min_{p\mid B}(E_p(r)-mb_p)<0\}.\label{e:mu}
+\end{align}
+In \eqref{e:mu} a maximum over the empty set is taken to be zero. The factorial in \eqref{e:weight} measures the extra divisibility of consecutive products. This is the phenomenon underlying $P$-orderings in polynomial interpolation over residue rings~\cite{e:bhargava}.
+
+\begin{theorem}[Minimum polynomial degree]\label{e:degree}
+Suppose $B>(\mu+1)D$. Among all polynomial decoders valid for every admissible nonempty multiset, the minimum degree for $W$ is $\mu$. The same minimum holds for $T_*$ unless
+\begin{equation}\label{e:exception}
+ q=2,\qquad v_2(B)=1.
+\end{equation}
+If some prime dividing $B$ does not divide $D$, then $\mu=k$. In particular, for $\gcd(B,D)=1$ and $B>(k+1)D$ the minimum for both targets is $k$.
+\end{theorem}
+
+\begin{proof}
+Since $B>D$, there is a prime $p\mid B$ with $b_p>d_p$, so $\mu\ge1$. Write $b=b_p$, $d=d_p$, $M=mb$. First work locally modulo $p^M$. Theorem~\ref{e:general} represents $W$ by
+\[
+ G(Z)=\sum_{\ell=1}^{k}c_\ell Z^\ell,\qquad
+ c_\ell=B^{(\ell-1)(h+1)}/\ell .
+\]
+These coefficients are $p$-integral. Every input lies in $p^d\mathbb Z_p$ if $d<M$, by \eqref{e:bound}. If $d\ge M$, the input and output are zero locally.
+
+Expand $G$ in the monic polynomials $N_r(Z)=\prod_{i=0}^{r-1}(Z-ip^d)$. Their coefficients in this expansion are
+\[
+ a_r=\sum_{\ell=r}^{k}c_\ell p^{d(\ell-r)}
+       \left\{\begin{matrix}\ell\\r\end{matrix}\right\},
+\]
+where the braces denote Stirling numbers of the second kind. For $\ell>r$ the valuation of $c_\ell p^{d(\ell-r)}/c_r$ is
+\[
+ (\ell-r)((h+1)b+d)-v_p(\ell)+v_p(r)>0
+\]
+because $v_p(\ell)\le d$. Thus $v_p(a_r)=v_p(c_r)$. On $p^d\mathbb Z_p$ the values of $N_r$ are divisible by $p^{rd}r!$, by the integrality of binomial coefficients. Hence $a_rN_r$ vanishes modulo $p^M$ whenever
+\[
+ v_p(a_r)+rd+v_p(r!)=E_p(r)\ge M,
+\]
+so the term can be discarded. Combining the remaining coefficients prime by prime by the Chinese remainder theorem gives a polynomial of degree at most $\mu$.
+
+For the lower bound choose a prime with $E_p(\mu)<mb_p$. We can choose it odd or with $b_p\ge2$. Indeed, if $2\mid B$ and $b_2=1$, then $d_2\ge1$. A prime $l$ with $b_l>d_l$ is then odd, and
+\[
+ \frac{r d_l+v_l((r-1)!)}{b_l}<r\le r d_2+v_2((r-1)!).
+\]
+Thus any degree surviving at this factor $2$ also survives at $l$.
+
+For $i=1,\ldots,\mu+1$ take $i$ copies of $1$. They are admissible by the size assumption. Use the integer lifts $z_i=(1-(1-B)^{Ki})/B^{h+1}$ of the inputs. Then
+\begin{equation}\label{e:spacing}
+ v_p(z_i-z_j)=d+v_p(i-j)\quad(i\ne j).
+\end{equation}
+Indeed, for $v_p(u-1)=b$ with $p$ odd or $b\ge2$, the binomial expansion shows that raising $u$ to a power prime to $p$ preserves this valuation, while raising it to $p$ increases it by exactly one. Apply this to $u=1-B$.
+
+Subtract a hypothetical lower-degree decoder from $\sum_{r\le\mu}a_rN_r$. The resulting polynomial $H$ has degree $\mu$, leading coefficient $a_\mu$, and $H(z_i)\equiv0\pmod{p^M}$. Lagrange interpolation over $\mathbb Q_p$ gives
+\[
+ a_\mu=\sum_{i=1}^{\mu+1}\frac{H(z_i)}{\prod_{j\ne i}(z_i-z_j)}.
+\]
+By \eqref{e:spacing} each denominator has valuation $\mu d+v_p((i-1)!(\mu+1-i)!)\le\mu d+v_p(\mu!)$. This forces $E_p(\mu)\ge M$, a contradiction. If $d_p=0$ for some $p\mid B$, then $p>m$, so $E_p(k)=(k-1)(h+1)b_p<mb_p$.
+
+It remains to pass from $W$ to $T_*$. If \eqref{e:delta} has a nonzero branch, $m+1=p^a$, $d=a-1$. Outside \eqref{e:exception} we have
+\[
+ R_h\equiv DS_1\pmod{p^{d+1}},\qquad
+ \Delta_h\equiv \frac{B^m}{m+1}R_h\pmod{B^m}.
+\]
+For the first congruence expand $P(B)^K$ in $P(B)-1$. After normalization the terms of order $i\ge2$ have valuation at least $d+(i-1)b-v_p(i)\ge d+1$, using $i\binom Ki=K\binom{K-1}{i-1}$. The linear term gives $DS_1$ to this precision. The second congruence follows since $m+1=p^{d+1}\mid B^m$. Subtracting this linear polynomial preserves the leading coefficient when $\mu>1$. For $\mu=1$ the local linear coefficient remains a unit at the chosen prime, since $B^m/(m+1)$ is divisible by every prime dividing $B$. The same lower bound follows.
+\end{proof}
+
+For a fixed input size $N\ge\mu$ the conclusion of Theorem~\ref{e:degree} holds under $B>DN2^m$. Use $i$ copies of $2$ and $N-i$ copies of $1$, $0\le i\le\mu$. In \eqref{e:spacing} the ratio of consecutive products is $(1-2B)/(1-B)$, whose difference from $1$ has valuation $b$. For the harmonic parameters with $n\ge2$, $B=1+D(n!)^m>(k+1)D$ and $\gcd(B,D)=1$. The degree $k$ is therefore optimal on the multiset class containing these harmonic data.
+
+\begin{example}[Degree drop]
+With $m=4$, $h=0$, $D=12$, $B=128$, we have $k=4$, $b_2=7$, $d_2=2$. Since $E_2(3)=21<28$ and $E_2(4)=30\ge28$, the minimum is three. Thus allowing all polynomial coefficients yields a degree strictly below the uniform truncation threshold.
+\end{example}
+
+In this example even the cubic truncation itself fails on the singleton $1$. Indeed $v_2(R_0)=2$, so the omitted fourth term has valuation $21+8-2=27$. An optimal cubic is obtained by subtracting $c_4 Z(Z-4)(Z-8)(Z-12)$ from $G(Z)$. This removes the fourth degree without changing a single admissible value.
+
+\subsection{A collision at the prime two}
+\begin{theorem}[Incompatible residues]\label{e:failure}
+Suppose \eqref{e:exception} holds. Write $m+1=2^a$, so $a\ge2$ and $v_2(D)=a-1$. If
+\begin{equation}\label{e:large}
+ B>D\,2^{2m-a}/m ,
+\end{equation}
+then for each $h\ge0$ two admissible multisets have the same $R_h$
+modulo $2^m$ but distinct $T_*$ modulo $2^m$. In particular no
+polynomial in $R_h$ recovers $T_*$ on every admissible multiset.
+\end{theorem}
+
+\begin{proof}
+Compare a singleton $1$ with $r$ copies of $2$. For any odd $u$, $u^2\equiv1\pmod8$. Since $v_2(K)=a-1+h$, it follows that $2^a\mid X$ for the singleton after division by $B^{h+1}$. For copies of $2$, put $z_r=(1-(1-2B)^{Kr})/B^{h+1}$. Since $v_2(2B)=2$, the valuation calculation for \eqref{e:spacing} gives
+\[
+ v_2(z_r-z_s)=a+v_2(r-s)\qquad(r\ne s,\ r,s\ge0).
+\]
+Hence $1\le r\le2^{m-a}$ covers every multiple of $2^a$ modulo $2^m$ exactly once. All these multisets are admissible by \eqref{e:large} since $\max_{j\le m}2^j/j=2^m/m$. Choose $r$ matching the singleton modulo $2^m$. The two values of $W$ agree modulo $2^m$ by \eqref{e:trunc} and \eqref{e:full}. But their corrections differ by an odd multiple of $2^{m-1}$ because their first sums have opposite parity. Thus their $T_*$ values differ modulo $2^m$. Every polynomial modulo $B^m$ preserves congruence modulo $2^m$, a contradiction.
+\end{proof}
+
+\begin{example}
+Take $m=3$, $D=6$, $B=34$, $h=0$. For the singleton $1$ and two copies of $2$, the inputs are both $0$ modulo $8$, but $T_*$ is respectively $4$ and $0$ modulo $8$. In contrast, reducing $R_h$ modulo $B$ first still permits recovery by Theorem~\ref{e:general}.
+\end{example}
+
+\subsection{Short input ranges}
+We now remove the size hypothesis. Assume $B>D$ throughout, since otherwise
+there are no admissible nonempty inputs. Set $L_0=\lfloor(B-1)/D\rfloor$.
+
+\begin{theorem}[Short input ranges]\label{e:short}
+The minimum degree for $W$ is
+\[
+ \nu=\min(\mu,L_0-1)
+\]
+with just the following amendment. If $m=3$, $L_0=2$, $3B>8D$, $h=0$ and
+some $p\mid B$ satisfies $2d_p-v_p(2)<b_p$, replace $\nu$ by $2$.
+The same answer holds for $T_*$ outside \eqref{e:exception}.
+In \eqref{e:exception} the minimum for $T_*$ modulo the odd part of $B^m$
+is still $\nu$.
+\end{theorem}
+
+\begin{proof}
+The lower bound is trivial for $L_0=1$. Otherwise take
+$s=\min(\mu,L_0-1)>0$ and the first $s+1$
+all-one inputs. Choose a prime witnessing $\mu$ as in
+Theorem~\ref{e:degree}, so $E_p(s)<mb_p$ by monotonicity.
+Reduce $G$ by the monic polynomial $\prod_{i=1}^{s+1}(Z-z_i)$.
+In the remainder the coefficient of $Z^s$ has valuation $v_p(c_s)$.
+Indeed, for $\ell>s$ the corresponding coefficient from $Z^\ell$
+is homogeneous of degree $\ell-s$ in the nodes by monic division,
+hence divisible by $p^{d(\ell-s)}$. The strict valuation comparison
+in the proof of Theorem~\ref{e:degree} applies. The same Lagrange
+argument with $s$ in place of $\mu$ now proves the lower bound.
+The linear correction, when applicable, preserves it as before.
+In the binary exception the witnessing prime is odd and the correction
+vanishes there.
+
+Only $L_0\le\mu\le m$ remains for the upper bound. Every input has
+$S_1\le L_0$. If only ones occur, monic division using the $L_0$ nodes
+gives degree at most $L_0-1$, including the constant case.
+An entry at least two requires $2^m/m<B/D\le L_0+1$.
+For $m\ge5$ this is impossible since $2^m\ge m(m+1)$ by induction.
+For $m=2,3,4$ it requires $L_0=m$ or $(m,L_0)=(3,2)$.
+
+If $L_0=m=\mu$, then $k=m$ and $h=0$. Subtract
+$c_m\prod_{i=1}^m(Z-z_i)$ from $G$. At an input of first sum $i$,
+$P(B)\equiv(1-B)^i\bmod B^2$, so the factor $X-z_i$ has valuation
+at least $d+b$ by powering and normalization. Each other factor has
+valuation at least $d$. The subtracted value has valuation at least
+$(m-1)b-v_p(m)+md+b\ge mb$ at every prime. This proves the reduction.
+
+In the remaining case the only possible extra input is the singleton
+$2$, present exactly when $3B>8D$. Write $y$ for its lift. On the
+three nodes $z_1,z_2,y$, monic division gives degree at most two.
+For $k=1$ a linear decoder already exists. Otherwise the quadratic
+coefficient $A$ of the remainder has valuation $v_p(c_2)$ by the same
+homogeneity argument. Subtracting $A(Z-z_1)(Z-z_2)$ gives a line
+correct at both all-one nodes. At $y$ its error has valuation at least
+\[
+ (h+1)b-v_p(2)+2d+b,
+\]
+since the products for $y,z_2$ differ by $B^2$. For odd $p$ or $b\ge2$
+this is exact by \eqref{e:spacing} applied to the ratios of products
+(the other difference before powering is $B$ up to sign).
+At $p=2,b=1$ the bound already reaches $3b$. A line is therefore
+sufficient unless the amendment applies. At a witnessing prime
+the Lagrange denominators on these three nodes have valuation at most
+$2d+b$, so in the amended case no line works. The witness cannot be
+$2$ with $b=1$. This also proves the assertions about $T_*$.
+\end{proof}
+
+\subsection{The binary factor}
+A collision as in Theorem~\ref{e:failure} suffices to rule out a decoder.
+We now decide the question even when there is no collision.
+
+\begin{theorem}[Binary test]\label{e:test}
+Assume \eqref{e:exception}, $B>D$ and $m+1=2^a$. Put
+\[
+ t=\min\{r\ge1:ar+v_2(r!)\ge m\}.
+\]
+If $mB>tD2^m$, no polynomial recovers $T_*$. Otherwise take the
+admissible multisets of $i$ ones and $j$ twos with $1\le i+j\le t$.
+For $0\le e<t$ consider the system
+\begin{equation}\label{e:system}
+ \sum_{\ell=0}^e u_\ell R_h(i,j)^\ell\equiv T_*(i,j)\pmod{2^m}
+\end{equation}
+on these rows. If no system has a solution, there is no decoder.
+For the least feasible $e$ the global minimum is $\max(\nu,e)$.
+Existence is independent of $h$.
+\end{theorem}
+
+\begin{proof}
+Work modulo $2^m$ and put $I=2^a\mathbb Z/2^m\mathbb Z$.
+Since $P(B)$ is odd, $P(B)^2\equiv1\pmod8$. Raising to the
+remaining power and using $v_2(K)=a-1+h$ shows $R_h\in I$.
+
+\emph{Change of variable.}
+The polynomial $G$ in the proof of Theorem~\ref{e:degree} has integral
+coefficients at two, zero constant term and linear coefficient one.
+For $z,z'\in I$, the difference $G(z)-G(z')$ is $z-z'$ times an odd
+factor. Thus $G$ permutes $I$ and its inverse there is a polynomial,
+being an iterate of a finite permutation. Consequently $R_h$ and
+$W=G(R_h)$ yield the same polynomial functions on the input set.
+By \eqref{e:delta},
+\[
+ W\equiv T_*+2^{m-1}S_1\pmod{2^m}.
+\]
+This expression is additive in the entries and independent of $h$.
+Together with the odd part of Theorem~\ref{e:short} this proves
+the assertion on existence. The change of variable need not preserve
+degree, so \eqref{e:system} uses $R_h$ itself.
+
+\emph{Degree on the ideal.}
+The monic polynomial $\prod_{i=0}^{t-1}(Z-2^ai)$ vanishes on $I$,
+since every value is divisible by $2^{at}t!$. Monic division therefore
+reduces every polynomial function on $I$ to degree less than $t$.
+This bound on the full ideal is sharp. For $Z^{t-1}$ the forward
+difference of order $t-1$ at zero with step $2^a$ is
+$2^{a(t-1)}(t-1)!$, nonzero modulo $2^m$, whereas lower degrees give zero.
+
+\emph{Too many twos.}
+The input of $t$ twos is admissible exactly when $mB>tD2^m$.
+Let $w$ be $W$ for one two. The lift of $R_h$ for this singleton
+has valuation $a$ by powering $1-2B$ as in \eqref{e:spacing}.
+Hence $w$ generates $I$ additively. If a decoder existed, the correction
+$W-T_*$ would be a polynomial $H(W)$ of degree less than $t$ on the
+inputs. Then $H(jw)$ vanishes for $j=1,\ldots,t$. Its $t$th forward
+difference is zero, so these consecutive zeros propagate to every
+positive $j$. This contradicts the nonzero correction for the singleton $1$.
+
+\emph{Sufficiency of the rows.}
+In the remaining range no entry exceeds two, since
+$3^m>t2^m$ by $t\le m<(3/2)^m$ for $m\ge3$.
+For any candidate polynomial in $R_h$, change variables to $W$ and
+reduce on $I$. As $W$ and $T_*$ are linear in $i,j$, the error agrees
+with a polynomial in the two counts of total degree less than $t$
+(here $t\ge2$). Every mixed forward difference of total order $t$
+therefore vanishes. For an input of size greater than $t$, mark any
+$t$ entries. The alternating sum of errors over deletions of subsets
+of the marked entries is zero. Each nonempty deletion leaves a smaller
+admissible nonempty input. Induction proves sufficiency, and the
+Chinese remainder theorem combines the local minimum with $\nu$.
+\end{proof}
+
+The test has at most $t(t+3)/2$ rows and $t$ unknowns. For $m=7$ the
+factorial lowers the cutoff from $\lceil7/3\rceil=3$ to $2$, so at
+most five rows are needed.
+
+\begin{example}[Failure without a local collision]
+Take $m=7,D=420,B=7698,h=0$. The endpoint digits show that the inputs
+are one to eighteen copies of one, or a singleton two. We have
+$v_2(z_i)=5+v_2(i)$ since $v_2(B-2)=4$, whereas the singleton two
+has lift $y$ of valuation three. Thus the residue modulo $128$
+determines the parity of $S_1$ and hence the correction. But if $H$
+represents the correction, $H(z_1)-H(z_2)$ has valuation six and
+$v_2(z_1-z_2)=5$. All three nodes are multiples of eight, so every
+first divided difference is congruent to the linear coefficient modulo
+eight. This coefficient therefore has valuation one. It follows that
+$H(y)-H(z_2)$ has valuation four, although both corrections vanish
+modulo $128$.
+\end{example}
+
+\begin{example}[Correction raises the degree]\label{e:raise}
+Take $m=15$, $D=360360$, $h=14$ and $B=D2^{15}/15+10=787218442$.
+Again only all-one inputs and a singleton two are possible, since
+adding even one to the singleton increases the last digit by $D/15$.
+Here $k=1$ and $W=R_h$. Locally at two, write $y$ for the singleton
+two lift. Since $v_2(B-2)=3$, powering gives
+$v_2(z_i)=5+v_2(i)$ and $v_2(y)=4$. The polynomial
+\[
+ H(Z)=2^5 Z(Z-y)
+\]
+represents the correction modulo $2^{15}$. It vanishes at $y$,
+and its valuation at $z_i$ is $14+v_2(i)$. A linear correction
+would need slope of valuation nine from the pair $z_1,z_2$.
+But then its values at $y,z_2$ would differ by an element of valuation
+thirteen, although both should vanish. Combining $Z-H(Z)$ at two
+with $Z$ at every odd factor gives minimum degree two for $T_*$,
+whereas $W$ has minimum degree one.
+\end{example}
+
+\section{Examples and parameter choices}\label{e:examples}
+\subsection{Two sources of error}
+\begin{example}[A change in the highest digit]
+Take $n=3$, $m=2$, $L=6$, $D=2$, $B=51$ and $h=1$. The multiset $(6,3,2)$ gives $S_1=11$ and $S_2=49$. We find
+\[
+ R_1=787=22+15\cdot51,\qquad T_*=2521=22+49\cdot51.
+\]
+Here $q=3\mid51$, so $[787-(51^2/3)\cdot2\cdot11]_{51^2}=2521$. The discrepancy comes from degree $m+1$ in \eqref{e:edge}.
+\end{example}
+
+\begin{example}[A denominator shared with the radix]
+For the singleton $u_1=1$ take $m=4$, $D=12$, $B=16$, $h=2$, $t=1$. Then $\Delta_h=0$, the digits from lowest to highest are $(12,6,4,3)$, and
+\[
+ T_*=13420,\qquad R_h=46188,\qquad R_h-T_*=32768.
+\]
+Although $16^4\mid16^3 R_h^2$, we have $2\cdot16^4\nmid16^3 R_h^2$. The factor $s_2=2$ in \eqref{e:exact} is essential.
+\end{example}
+
+\begin{example}[Cancellation at $h=0$]
+For the singleton $u_1=1$ take $m=D=2$, $B=3$ and $h=0$. Then $R_0=8$ and $\widetilde U_{0,2}=[8+3\cdot8^2/2]_9=5=T_*$. Here $q=3$ divides $B$ but does not divide $K=2$. Applying the correction from \eqref{e:singleterm} outside its range would give the wrong result.
+\end{example}
+
+\subsection{Quadratic truncation}
+With \eqref{e:parameters}, put $h=\lceil m/2\rceil-1$, $M=B^m$ and $R=R_h$. Since $B$ is odd, the inverse of $2$ modulo $M$ is $(M+1)/2$. Theorem~\ref{e:coprime} yields
+\begin{equation}\label{e:quadratic}
+ T=\res{R+B^{h+1}\frac{M+1}{2}R^2}{M}.
+\end{equation}
+In Example~\ref{e:small}, raising $1176$ to the sixth power modulo $25^3$ gives $R=93$ after normalization, and \eqref{e:quadratic} gives $T=393$. Specific inputs may succeed below the uniform threshold. For $(u_1,u_2)=(1,4)$, $m=D=2$ and $B=25$, one has $A_1=10$, $A_2=17$. Even $h=0$, $t=1$ gives $R_0=435=T_*$ because $25\mid10^2$.
+
+\subsection{Smaller radices and shifted sums}
+Cauchy--Schwarz gives $S_j^2\le S_{j-1}S_{j+1}$. As $1/j$ is log-convex, so is $A_j$. Its maximum occurs at an endpoint, and the smallest admissible radix is $B_{\min}=1+\max(A_1,A_m)$. For harmonic data, an explicit choice independent of the unknown digits is
+\begin{equation}\label{e:compact}
+ L=\lambda_n,\qquad D=\lambda_m,\qquad
+ \widehat B=\max\left\{D+1,\left\lceil\frac{DL^m}{m}(1+3\cdot2^{-m})\right\rceil\right\}.
+\end{equation}
+Use Theorem~\ref{e:single} with its correction. To verify admissibility, note that
+\[
+ H_n^{(m)}<1+2^{-m}+\int_2^\infty x^{-m}\,dx\le1+3\cdot2^{-m}.
+\]
+For $n\ge3$, $L\ge n(n-1)$, so $L^{m-1}\ge mn$ by induction on $m$ starting at $2$. Thus $A_1\le DL^m/m$. For $n=2$ the required inequality is $3m<2^m+3$, again by induction. For $n=1$ use $D+1$. For $n\ge2$, $A_m\ge DL^m/m$ implies $\widehat B/B_{\min}\le1+3\cdot2^{-m}$ for the same $L,D$.
+
+For an integer $s\ge0$, take $L$ divisible by $s+1,\ldots,s+n$ and $u_k=L/(s+k)$. Then
+\begin{equation}\label{e:shift}
+ P(x)=(-1)^n\binom{Lx-s-1}{n}\bigg/\binom{n+s}{n}.
+\end{equation}
+Exact division before reduction gives the same recovery rules for $S_j/L^j=\sum_{k=1}^n(s+k)^{-j}$.
+
+\section*{Declaration of generative AI use}
+Starting from the authors' initial idea, ChatGPT (OpenAI) was used for
+exploratory mathematical discussions and to generate a preliminary draft.
+The authors used this draft in writing the manuscript, with subsequent AI
+assistance for review of arguments, bibliographic checks, language editing,
+and proofreading. The authors take responsibility for the paper.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{e:bhargava}
+M.~Bhargava, \href{https://doi.org/10.1515/crll.1997.490.101}{\emph{$P$-orderings and polynomial functions on arbitrary subsets of Dedekind rings}}, J. Reine Angew. Math. \textbf{490} (1997), 101--127.
+
+\bibitem{e:caruso}
+X.~Caruso, M.~Mezzarobba, N.~Takayama and T.~Vaccon,
+\emph{Fast evaluation of some $p$-adic transcendental functions},
+\href{https://arxiv.org/abs/2106.09315}{arXiv:2106.09315} (2021).
+
+\bibitem{e:conrad}
+K.~Conrad, \href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/infseriespadic.pdf}{\emph{Infinite series in $p$-adic fields}},
+expository notes, Section~8, Theorem~8.5.
+
+\bibitem{e:kumar}
+S.~Kumar, \emph{Lucas' theorem modulo $p^n$ via harmonic sums},
+\href{https://arxiv.org/abs/2610.25248}{arXiv:2610.25248} (2026).
+
+\bibitem{e:lombaers}
+P.~Lombaers, \href{https://math.colgate.edu/~integers/u42/u42.pdf}{\emph{Generalizations of Wolstenholme's theorem via the $p$-adic logarithm}},
+\emph{Integers} \textbf{20} (2020), Paper A42.
+
+\bibitem{e:ncz}
+nczksv, answer to \emph{Do harmonic numbers have a \textquotedblleft closed-form\textquotedblright{} expression?},
+Mathematics Stack Exchange, 5 April 2018,
+\href{https://math.stackexchange.com/a/2723193}{answer 2723193}.
+
+\bibitem{e:shunia}
+J.~M.~Shunia and L.~Sauras-Altuzarra,
+\emph{Arithmetic terms for multinomial coefficient sums},
+\href{https://arxiv.org/abs/2312.00301v12}{arXiv:2312.00301v12}, Theorem~2.1.
+\end{thebibliography}
+\end{document}
