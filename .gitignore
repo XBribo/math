@@ -1,0 +1,26 @@
+# Lean and Lake
+/lean/.lake/
+/lean/.lean/
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+*.trace
+
+# Local TeX output. Keep the edition's paper.pdf and build/main.tex.
+/preprints/**/build/*.pdf
+*.aux
+*.bbl.tmp
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+
+# Local caches
+__pycache__/
+*.py[cod]
+.DS_Store
