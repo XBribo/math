@@ -1,7 +1,3 @@
 # History
 
-[Manuscript index](CONTENTS.md)
-
-## December 17, 2026
-
-Established separate directories for [preprints](preprints/) and [Lean formalizations](lean/).
+New results, revisions, and withdrawals are listed by release date. Each revised manuscript links to its earlier editions. For a withdrawal, the manuscript README explains the gap and links to the withdrawn version.
